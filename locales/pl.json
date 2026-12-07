@@ -53,16 +53,19 @@
       "twitterDescription": "Klienci, programy, postępy i czat w jednej aplikacji - zamiast Excela i komunikatorów."
     },
     "hero": {
-      "sectionTitle": "Zarządzaj klientami.",
-      "gradientTitle": "Rozwijaj się w porządku.",
-      "description": "StableFit daje trenerom fitness jedną platformę do zarządzania klientami, tworzenia programów treningowych, śledzenia żywienia i monitorowania postępów.",
+      "sectionTitle": "Klienci, plany i postępy -",
+      "gradientTitle": "w jednej aplikacji",
+      "description": "Nie w Telegramie i notatkach. Ułóż plan, poprowadź trening i pokaż klientowi postępy. Klient demo już czeka w aplikacji.",
       "contentText": "Pobierz aplikację dla trenerów:",
       "store": {
         "apple": "App Store",
         "ios": "iOS",
         "google": "Google Play",
         "android": "Android"
-      }
+      },
+      "altGoogle": "Dostępne też w Google Play",
+      "altApple": "Dostępne też w App Store",
+      "note": "Do 3 klientów za darmo na zawsze · Plus do 14 dni za darmo"
     },
     "features": {
       "sectionName": "Problemy i rozwiązania",
@@ -240,27 +243,33 @@
     },
     "pricing": {
       "sectionName": "Cennik",
-      "sectionTitle": "Uczciwa cena,",
-      "gradientTitle": "bez ukrytych opłat",
-      "description": "Zacznij za darmo. Przejdź na płatny plan później.",
-      "disclaimer": "Płatność przez zakupy w aplikacji w App Store lub Google Play. Cena może się różnić w zależności od kraju i jest pobierana w walucie lokalnej.",
+      "sectionTitle": "Za darmo do 3 klientów,",
+      "gradientTitle": "potem Plus",
+      "description": "Karta nie jest potrzebna. Plus znosi limit, gdy masz więcej klientów:",
+      "disclaimer": "Płatność przez App Store lub Google Play w twojej walucie, więc cena może się nieco różnić. Darmowy okres - raz, dla nowych subskrybentów. Anulujesz w sklepie w dowolnym momencie.",
       "cards": {
         "monthly": {
-          "badge": "Optymalny",
-          "term": "miesięcznie",
-          "price": "$20",
+          "badge": "Miesięcznie",
+          "term": "Plus miesięcznie",
+          "price": "$19,99",
           "suffix": "/mies",
-          "noteLine1": "Do 3 klientów za darmo",
-          "noteLine2": "rozliczenie miesięczne"
+          "noteLine1": "Płatność co miesiąc",
+          "noteLine2": "7 dni za darmo"
         },
         "yearly": {
-          "badge": "Najkorzystniejszy",
-          "term": "rocznie",
-          "price": "$100",
-          "suffix": "/rok",
-          "noteLine1": "Do 3 klientów za darmo",
-          "noteLine2": "płatność $100 raz w roku"
+          "badge": "Oszczędzasz $139",
+          "term": "Plus rocznie",
+          "price": "$8,33",
+          "suffix": "/mies",
+          "noteLine1": "Płatność za rok - $99,99",
+          "noteLine2": "14 dni za darmo"
         }
+      },
+      "plus": {
+        "item1": "Klienci bez limitu",
+        "item2": "Żywienie klientów bez limitu",
+        "item3": "«Ostatnio» - serie z poprzedniego treningu",
+        "item4": "Prognoza wagi, % tłuszczu i BMI w pomiarach"
       }
     },
     "downloadApp": {
@@ -297,7 +306,7 @@
         },
         "price": {
           "q": "Ile to kosztuje i czy jest darmowy start?",
-          "a": "Do 3 klientów za darmo, karta nie jest potrzebna. Potem $20 miesięcznie albo $100 rocznie przez App Store lub Google Play, w walucie lokalnej. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz."
+          "a": "Do 3 klientów za darmo, karta nie jest potrzebna, klient demo się nie liczy. Potem Plus: $19,99 miesięcznie albo $99,99 rocznie ($8,33 miesięcznie) przez App Store lub Google Play, w twojej walucie. Nowi subskrybenci mają 14 dni za darmo na planie rocznym i 7 na miesięcznym. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz."
         },
         "notForStudio": {
           "q": "Czego w StableFit nie ma?",
@@ -309,7 +318,7 @@
         },
         "clientPays": {
           "q": "Czy klient płaci za aplikację?",
-          "a": "Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Pro, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta."
+          "a": "Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Plus, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta."
         },
         "invite": {
           "q": "Jak dodać klienta?",
@@ -321,7 +330,7 @@
         },
         "cancel": {
           "q": "Jak anulować subskrypcję?",
-          "a": "Przez App Store albo Google Play - tam, gdzie jest Pro. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google."
+          "a": "Przez App Store albo Google Play - tam, gdzie jest Plus. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google."
         }
       }
     },
@@ -335,22 +344,22 @@
       ]
     },
     "howToStart": {
-      "sectionName": "Jak to działa",
-      "sectionTitle": "Zacznij w ",
-      "gradientTitle": "3 prostych krokach",
-      "description": "Bez długiej konfiguracji. Dodaj pierwszego klienta już teraz.",
+      "sectionName": "Jak zacząć",
+      "sectionTitle": "Wypróbuj ",
+      "gradientTitle": "w 2 minuty",
+      "description": "Bez konfiguracji i bez własnych klientów. Najpierw zobacz wszystko na kliencie demo.",
       "steps": {
         "first": {
-          "title": "Zarejestruj się i dodaj klientów",
-          "description": "Pobierz aplikację, utwórz profil i dodaj klientów. Otrzymają zaproszenie do rejestracji, a obie aplikacje pozostaną zsynchronizowane."
+          "title": "Pobierz aplikację",
+          "description": "Rejestracja kodem z e-maila, karta nie jest potrzebna. Do 3 klientów za darmo."
         },
         "second": {
-          "title": "Dodaj programy treningowe",
-          "description": "Korzystaj z wbudowanej biblioteki treningów lub dodawaj własne. Zbuduj spersonalizowany program dla każdego klienta."
+          "title": "Otwórz klienta demo",
+          "description": "Ma już plan, treningi i pomiary. Przewodnik pokaże, co gdzie jest - klikaj wszystko, nic nie zepsujesz."
         },
         "third": {
-          "title": "Trenuj i motywuj",
-          "description": "Klienci zapisują treningi i posiłki. Śledźcie postępy razem i utrzymuj ich motywację."
+          "title": "Dodaj swojego klienta",
+          "description": "Dostanie zaproszenie do aplikacji klienta. Plan, postępy i czat synchronizują się. Możesz też prowadzić klienta bez jego aplikacji."
         }
       }
     }
@@ -566,7 +575,7 @@
       "twitterDescription": "Jak StableFit zbiera, wykorzystuje i chroni dane osobowe trenerów i klientów."
     },
     "title": "Polityka prywatności",
-    "lastUpdated": "Ostatnia aktualizacja: 9 września 2026",
+    "lastUpdated": "Ostatnia aktualizacja: 7 grudnia 2026",
     "sections": {
       "introduction": {
         "title": "1. Wstęp",
@@ -590,6 +599,7 @@
           "device": "<strong>Dane urządzenia i użytkowania:</strong> logi aplikacji, typ urządzenia, wersja systemu, dane wydajności, raporty o awariach oraz przybliżone dane diagnostyczne potrzebne do działania Serwisu.",
           "push": "<strong>Powiadomienia push:</strong> token push urządzenia (Apple Push Notification service lub Firebase Cloud Messaging), jeśli zezwolisz na powiadomienia.",
           "analytics": "<strong>Analityka:</strong> zdarzenia dotyczące sposobu korzystania z aplikacji, zbierane przez Google Firebase (Analytics, Crashlytics, Performance, Remote Config) oraz PostHog (analityka produktowa).",
+          "website": "<strong>Analityka strony:</strong> na stable-fit.com liczymy wyświetlenia stron, głębokość przewijania, kliknięcia przycisków App Store i Google Play oraz tagi UTM linku za pomocą PostHog (serwery w UE). Bez twojej zgody PostHog działa bez plików cookie i niczego nie zapisuje w przeglądarce. Jeśli klikniesz «Akceptuję» w banerze, PostHog zapisze anonimowy identyfikator w cookie i localStorage, żeby odróżniać kolejne wizyty. Nagrywanie sesji jest wyłączone. Aby zmienić wybór, wyczyść dane strony w przeglądarce - baner pojawi się ponownie.",
           "subscription": "<strong>Dane subskrypcji (Trenerzy):</strong> identyfikator produktu, sklep (App Store lub Google Play), okres rozliczeniowy, identyfikatory transakcji, status subskrypcji i powiązane znaczniki czasu. Ten status jest przechowywany na Twoim koncie StableFit, żeby dostęp Pro szedł za kontem, a nie za jednym urządzeniem. <strong>Nie</strong> otrzymujemy pełnego numeru Twojej karty płatniczej. Płatność przetwarzają Apple i Google."
         },
         "noSell": "<strong>Nie</strong> sprzedajemy Twoich danych osobowych ani zdjęć stronom trzecim i nie wykorzystujemy zdjęć postępów do reklamy."

@@ -41,9 +41,7 @@
   <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <meta name="apple-itunes-app" content="app-id=6755842178">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=optional" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>
     (function () {
@@ -57,6 +55,10 @@
         link.as = "fetch";
         link.href = "/locales/" + lang + ".json";
         document.head.appendChild(link);
+        var ua = navigator.userAgent;
+        var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        if (ios) document.documentElement.classList.add("os-ios");
+        else if (/Android/.test(ua)) document.documentElement.classList.add("os-android");
       } catch (e) {}
     })();
   </script>
@@ -131,7 +133,7 @@
       "offers": {
         "@type": "AggregateOffer",
         "lowPrice": "0",
-        "highPrice": "100",
+        "highPrice": "99.99",
         "priceCurrency": "USD"
       },
       "downloadUrl": [
@@ -182,7 +184,7 @@
           "name": "Ile to kosztuje i czy jest darmowy start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Do 3 klientów za darmo, karta nie jest potrzebna. Potem $20 miesięcznie albo $100 rocznie przez App Store lub Google Play, w walucie lokalnej. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz."
+            "text": "Do 3 klientów za darmo, karta nie jest potrzebna, klient demo się nie liczy. Potem Plus: $19,99 miesięcznie albo $99,99 rocznie ($8,33 miesięcznie) przez App Store lub Google Play, w twojej walucie. Nowi subskrybenci mają 14 dni za darmo na planie rocznym i 7 na miesięcznym. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz."
           }
         },
         {
@@ -206,7 +208,7 @@
           "name": "Czy klient płaci za aplikację?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Pro, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta."
+            "text": "Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Plus, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta."
           }
         },
         {
@@ -230,7 +232,7 @@
           "name": "Jak anulować subskrypcję?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Przez App Store albo Google Play - tam, gdzie jest Pro. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google."
+            "text": "Przez App Store albo Google Play - tam, gdzie jest Plus. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google."
           }
         }
       ]
@@ -374,26 +376,32 @@
               <span
                 class="section-title"
                 data-i18n="coach.hero.sectionTitle"
-              >Zarządzaj klientami.</span>
+              >Klienci, plany i postępy -</span>
               <span
                 class="gradient-title"
                 data-i18n="coach.hero.gradientTitle"
-              >Rozwijaj się w porządku.</span>
+              >w jednej aplikacji</span>
             </h1>
             <div
               class="section-description description"
               data-i18n="coach.hero.description"
-            >StableFit daje trenerom fitness jedną platformę do zarządzania klientami, tworzenia programów treningowych, śledzenia żywienia i monitorowania postępów.</div>
+            >Nie w Telegramie i notatkach. Ułóż plan, poprowadź trening i pokaż klientowi postępy. Klient demo już czeka w aplikacji.</div>
             <div
               class="content-text"
               data-i18n="coach.hero.contentText"
             >Pobierz aplikację dla trenerów:</div>
+            <div class="hero-cta">
+              <a href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener noreferrer" class="hero-cta-button hero-cta--ios try-button btn btn-hover-transparent" data-place="hero" data-i18n="buttons.tryFree">Wypróbuj za darmo</a>
+              <a href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener noreferrer" class="hero-cta-button hero-cta--android try-button btn btn-hover-transparent" data-place="hero" data-i18n="buttons.tryFree">Wypróbuj za darmo</a>
+              <a href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener noreferrer" class="hero-cta-alt hero-cta--ios" data-place="hero_alt" data-i18n="coach.hero.altGoogle">Dostępne też w Google Play</a>
+              <a href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener noreferrer" class="hero-cta-alt hero-cta--android" data-place="hero_alt" data-i18n="coach.hero.altApple">Dostępne też w App Store</a>
+            </div>
             <div class="card-wrp">
               <a 
                 href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="card shadow-custom"
+                class="card shadow-custom" data-place="hero"
               >
                 <div class="cart-title">
                   <div class="card-icon">
@@ -417,7 +425,7 @@
                 </div>
                 <div class="card-image-container">
                   <img
-                    loading="lazy"
+                    
                     src="/assets/images/ch/appStore_download.jpg"
                     alt="Kod QR do pobrania StableFit z App Store"
                     data-i18n-alt="meta.appStoreQr"
@@ -434,7 +442,7 @@
                 href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="card shadow-custom"
+                class="card shadow-custom" data-place="hero"
               >
                 <div class="cart-title">
                   <div class="card-icon">
@@ -458,7 +466,7 @@
                 </div>
                 <div class="card-image-container">
                   <img
-                    loading="lazy"
+                    
                     src="/assets/images/ch/googlePlay_download.jpg"
                     alt="Kod QR do pobrania StableFit z Google Play"
                     data-i18n-alt="meta.playQr"
@@ -472,11 +480,13 @@
                 </div>
               </a>
             </div>
+            <p class="hero-note" data-i18n="coach.hero.note">Do 3 klientów za darmo na zawsze · Plus do 14 dni za darmo</p>
           </div>
           <div class="content-inner">
             <div class="image-wrp">
               <img
                 src="/assets/images/ch/hero_left_iPhone.webp"
+                fetchpriority="high"
                 alt="Ekrany aplikacji StableFit dla trenera"
                 data-i18n-alt="meta.heroCoachAlt"
                 width="537"
@@ -1590,19 +1600,19 @@
             <div
               class="section-name"
               data-i18n="coach.howToStart.sectionName"
-            >Jak to działa</div>
+            >Jak zacząć</div>
             <h2 class="page-heading">
               <span
                 class="section-title"
                 data-i18n="coach.howToStart.sectionTitle"
-              >Zacznij w </span>
+              >Wypróbuj </span>
               <span
                 class="gradient-title"
                 data-i18n="coach.howToStart.gradientTitle"
-              >3 prostych krokach</span>
+              >w 2 minuty</span>
             </h2>
             <div class="section-description description-progress">
-              <p data-i18n="coach.howToStart.description">Bez długiej konfiguracji. Dodaj pierwszego klienta już teraz.</p>
+              <p data-i18n="coach.howToStart.description">Bez konfiguracji i bez własnych klientów. Najpierw zobacz wszystko na kliencie demo.</p>
             </div>
             <a
               href="#download-app"
@@ -1628,11 +1638,11 @@
                 <div
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.first.title"
-                >Zarejestruj się i dodaj klientów</div>
+                >Pobierz aplikację</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.first.description"
-                >Pobierz aplikację, utwórz profil i dodaj klientów. Otrzymają zaproszenie do rejestracji, a obie aplikacje pozostaną zsynchronizowane.</div>
+                >Rejestracja kodem z e-maila, karta nie jest potrzebna. Do 3 klientów za darmo.</div>
               </div>
             </div>
             <div class="how-to-start-card shadow-custom">
@@ -1652,11 +1662,11 @@
                 <div
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.second.title"
-                >Dodaj programy treningowe</div>
+                >Otwórz klienta demo</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.second.description"
-                >Korzystaj z wbudowanej biblioteki treningów lub dodawaj własne. Zbuduj spersonalizowany program dla każdego klienta.</div>
+                >Ma już plan, treningi i pomiary. Przewodnik pokaże, co gdzie jest - klikaj wszystko, nic nie zepsujesz.</div>
               </div>
             </div>
             <div class="how-to-start-card shadow-custom">
@@ -1676,11 +1686,11 @@
                 <div
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.third.title"
-                >Trenuj i motywuj</div>
+                >Dodaj swojego klienta</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.third.description"
-                >Klienci zapisują treningi i posiłki. Śledźcie postępy razem i utrzymuj ich motywację.</div>
+                >Dostanie zaproszenie do aplikacji klienta. Plan, postępy i czat synchronizują się. Możesz też prowadzić klienta bez jego aplikacji.</div>
               </div>
             </div>
           </div>
@@ -1688,146 +1698,108 @@
       </div>
     </section>
 
-    <section class="testimonials section-wrp">
+    <section class="pricing">
       <div class="container">
-        <div class="testimonials-wrp">
+        <div class="pricing-wrp section-wrp">
           <div class="section-content">
             <div
               class="section-name"
-              data-i18n="coach.testimonials.sectionName"
-            >Opinie trenerów</div>
+              data-i18n="coach.pricing.sectionName"
+            >Cennik</div>
             <h2 class="page-heading">
               <span
                 class="section-title"
-                data-i18n="coach.testimonials.sectionTitle"
-              >Dlaczego trenerzy</span>
+                data-i18n="coach.pricing.sectionTitle"
+              >Za darmo do 3 klientów,</span>
               <span
                 class="gradient-title"
-                data-i18n="coach.testimonials.gradientTitle"
-              >wybierają StableFit</span>
+                data-i18n="coach.pricing.gradientTitle"
+              >potem Plus</span>
             </h2>
             <div class="section-description description-testimonials">
-              <p data-i18n="coach.testimonials.description">Stworzone dla nowoczesnego trenera fitness, który chce skalować biznes bez żonglowania dodatkowymi narzędziami.</p>
+              <p data-i18n="coach.pricing.description">Karta nie jest potrzebna. Plus znosi limit, gdy masz więcej klientów:</p>
+            </div>
+            <ul class="cart-list cart-list--checks pricing-plus-list">
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item1">Klienci bez limitu</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item2">Żywienie klientów bez limitu</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item3">«Ostatnio» - serie z poprzedniego treningu</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item4">Prognoza wagi, % tłuszczu i BMI w pomiarach</li>
+            </ul>
+          </div>
+          <div class="pricing-cards">
+            <div class="pricing-card pc-cy shadow-custom">
+              <div class="pricing-card-content">
+                <div>
+                  <div
+                    class="pricing-card-badge pcb-cy"
+                    data-i18n="coach.pricing.cards.yearly.badge"
+                  >Oszczędzasz $139</div>
+                  <div
+                    class="pricing-card-term pct-cd"
+                    data-i18n="coach.pricing.cards.yearly.term"
+                  >Plus rocznie</div>
+                  <div class="pricing-card-price-row">
+                    <div
+                      class="pricing-card-price pcp-cd"
+                      data-i18n="coach.pricing.cards.yearly.price"
+                    >$8,33</div>
+                    <div
+                      class="pricing-card-price-suffix pcps-cd"
+                      data-i18n="coach.pricing.cards.yearly.suffix"
+                    >/mies</div>
+                  </div>
+                  <div class="pricing-card-note pcn-cd">
+                    <span data-i18n="coach.pricing.cards.yearly.noteLine1">Płatność za rok - $99,99</span>
+                    <br>
+                    <span data-i18n="coach.pricing.cards.yearly.noteLine2">14 dni za darmo</span>
+                  </div>
+                </div>
+                <a
+                  href="#download-app"
+                  class="pricing-card-button try-button btn btn-hover-transparent" data-place="pricing"
+                  data-i18n="buttons.tryFree"
+                >Wypróbuj za darmo</a>
+              </div>
+            </div>
+            <div class="pricing-card pc-cd shadow-custom">
+              <div class="pricing-card-content">
+                <div>
+                  <div
+                    class="pricing-card-badge pcb-cd"
+                    data-i18n="coach.pricing.cards.monthly.badge"
+                  >Miesięcznie</div>
+                  <div
+                    class="pricing-card-term pct-cd"
+                    data-i18n="coach.pricing.cards.monthly.term"
+                  >Plus miesięcznie</div>
+                  <div class="pricing-card-price-row">
+                    <div
+                      class="pricing-card-price pcp-cd"
+                      data-i18n="coach.pricing.cards.monthly.price"
+                    >$19,99</div>
+                    <div
+                      class="pricing-card-price-suffix pcps-cd"
+                      data-i18n="coach.pricing.cards.monthly.suffix"
+                    >/mies</div>
+                  </div>
+                  <div class="pricing-card-note pcn-cd">
+                    <span data-i18n="coach.pricing.cards.monthly.noteLine1">Płatność co miesiąc</span>
+                    <br>
+                    <span data-i18n="coach.pricing.cards.monthly.noteLine2">7 dni za darmo</span>
+                  </div>
+                </div>
+                <a
+                  href="#download-app"
+                  class="pricing-card-button try-button btn btn-hover-transparent" data-place="pricing"
+                  data-i18n="buttons.tryFree"
+                >Wypróbuj za darmo</a>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="testimonials-content">
-        <div
-          class="testimonials-marquee"
-          role="region"
-          data-i18n-aria="coach.testimonials.marqueeAria"
-         aria-label="Przewijany rząd kart z opiniami trenerów">
-          <div class="testimonials-marquee-track">
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.first.text"
-                  >Wreszcie jedna aplikacja zamiast Telegram, Excel i papierowego zeszytu. Polecam wszystkim kolegom.</p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-1.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.first.name"
-                      >Vadym Prytula</div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.first.role"
-                      >Trener fitness, Warszawa</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.second.text"
-                  >Klienci sami śledzą postępy i piszą z pytaniami. Ich motywacja wzrosła, a odpływ spadł o połowę.</p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-2.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.second.name"
-                      >Kateryna Sydorenko</div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.second.role"
-                      >Trenerka fitness, Kraków</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.third.text"
-                  >Wcześniej spędzałem 3 godziny dziennie na arkuszach. Teraz to 20 minut. Wziąłem 4 kolejnych klientów i zarabiam więcej.</p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-3.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.third.name"
-                      >Oleksii Melnyk</div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.third.role"
-                      >Trener personalny, Wrocław</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-          </div>
+          <p
+            class="pricing-disclaimer"
+            data-i18n="coach.pricing.disclaimer"
+          >Płatność przez App Store lub Google Play w twojej walucie, więc cena może się nieco różnić. Darmowy okres - raz, dla nowych subskrybentów. Anulujesz w sklepie w dowolnym momencie.</p>
         </div>
       </div>
     </section>
@@ -2003,7 +1975,7 @@
                   <p
                     class="faq-a"
                     data-i18n="coach.faq.items.price.a"
-                  >Do 3 klientów za darmo, karta nie jest potrzebna. Potem $20 miesięcznie albo $100 rocznie przez App Store lub Google Play, w walucie lokalnej. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz.</p>
+                  >Do 3 klientów za darmo, karta nie jest potrzebna, klient demo się nie liczy. Potem Plus: $19,99 miesięcznie albo $99,99 rocznie ($8,33 miesięcznie) przez App Store lub Google Play, w twojej walucie. Nowi subskrybenci mają 14 dni za darmo na planie rocznym i 7 na miesięcznym. Aplikacja klienta jest darmowa - płaci tylko trener. Subskrypcję anulujesz w sklepie, w którym ją opłacasz.</p>
                 </div>
               </div>
             </div>
@@ -2096,7 +2068,7 @@
                   <p
                     class="faq-a"
                     data-i18n="coach.faq.items.clientPays.a"
-                  >Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Pro, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta.</p>
+                  >Nie. Klient pobiera aplikację za darmo i trenuje według twoich programów. Ty płacisz za Plus, gdy wychodzisz poza 3 klientów. W StableFit nie ma osobnej kasy dla klienta.</p>
                 </div>
               </div>
             </div>
@@ -2189,7 +2161,7 @@
                   <p
                     class="faq-a"
                     data-i18n="coach.faq.items.cancel.a"
-                  >Przez App Store albo Google Play - tam, gdzie jest Pro. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google.</p>
+                  >Przez App Store albo Google Play - tam, gdzie jest Plus. Osobnej kasy StableFit nie ma. Anulowanie i zwroty idą według zasad Apple albo Google.</p>
                 </div>
               </div>
             </div>
@@ -2198,105 +2170,6 @@
       </div>
     </section>
 
-    <section class="pricing">
-      <div class="container">
-        <div class="pricing-wrp section-wrp">
-          <div class="section-content">
-            <div
-              class="section-name"
-              data-i18n="coach.pricing.sectionName"
-            >Cennik</div>
-            <h2 class="page-heading">
-              <span
-                class="section-title"
-                data-i18n="coach.pricing.sectionTitle"
-              >Uczciwa cena,</span>
-              <span
-                class="gradient-title"
-                data-i18n="coach.pricing.gradientTitle"
-              >bez ukrytych opłat</span>
-            </h2>
-            <div class="section-description description-testimonials">
-              <p data-i18n="coach.pricing.description">Zacznij za darmo. Przejdź na płatny plan później.</p>
-            </div>
-          </div>
-          <div class="pricing-cards">
-            <div class="pricing-card pc-cd shadow-custom">
-              <div class="pricing-card-content">
-                <div>
-                  <div
-                    class="pricing-card-badge pcb-cd"
-                    data-i18n="coach.pricing.cards.monthly.badge"
-                  >Optymalny</div>
-                  <div
-                    class="pricing-card-term pct-cd"
-                    data-i18n="coach.pricing.cards.monthly.term"
-                  >miesięcznie</div>
-                  <div class="pricing-card-price-row">
-                    <div
-                      class="pricing-card-price pcp-cd"
-                      data-i18n="coach.pricing.cards.monthly.price"
-                    >$20</div>
-                    <div
-                      class="pricing-card-price-suffix pcps-cd"
-                      data-i18n="coach.pricing.cards.monthly.suffix"
-                    >/mies</div>
-                  </div>
-                  <div class="pricing-card-note pcn-cd">
-                    <span data-i18n="coach.pricing.cards.monthly.noteLine1">Do 3 klientów za darmo</span>
-                    <br>
-                    <span data-i18n="coach.pricing.cards.monthly.noteLine2">rozliczenie miesięczne</span>
-                  </div>
-                </div>
-                <a
-                  href="#download-app"
-                  class="pricing-card-button try-button btn btn-hover-transparent"
-                  data-i18n="buttons.tryFree"
-                >Wypróbuj za darmo</a>
-              </div>
-            </div>
-            <div class="pricing-card pc-cy shadow-custom">
-              <div class="pricing-card-content">
-                <div>
-                  <div
-                    class="pricing-card-badge pcb-cy"
-                    data-i18n="coach.pricing.cards.yearly.badge"
-                  >Najkorzystniejszy</div>
-                  <div
-                    class="pricing-card-term pct-cd"
-                    data-i18n="coach.pricing.cards.yearly.term"
-                  >rocznie</div>
-                  <div class="pricing-card-price-row">
-                    <div
-                      class="pricing-card-price pcp-cd"
-                      data-i18n="coach.pricing.cards.yearly.price"
-                    >$100</div>
-                    <div
-                      class="pricing-card-price-suffix pcps-cd"
-                      data-i18n="coach.pricing.cards.yearly.suffix"
-                    >/rok</div>
-                  </div>
-                  <div class="pricing-card-note pcn-cd">
-                    <span data-i18n="coach.pricing.cards.yearly.noteLine1">Do 3 klientów za darmo</span>
-                    <br>
-                    <span data-i18n="coach.pricing.cards.yearly.noteLine2">płatność $100 raz w roku</span>
-                  </div>
-                </div>
-                <a
-                  href="#download-app"
-                  class="pricing-card-button try-button btn btn-hover-transparent"
-                  data-i18n="buttons.tryFree"
-                >Wypróbuj za darmo</a>
-              </div>
-            </div>
-          </div>
-          <p
-            class="pricing-disclaimer"
-            data-i18n="coach.pricing.disclaimer"
-          >Płatność przez zakupy w aplikacji w App Store lub Google Play. Cena może się różnić w zależności od kraju i jest pobierana w walucie lokalnej.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="download-app" id="download-app">
       <div class="container">
@@ -2322,7 +2195,7 @@
                   href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  class="card shadow-custom"
+                  class="card shadow-custom" data-place="download"
                 >
                   <div class="cart-title">
                     <div class="card-icon">
@@ -2363,7 +2236,7 @@
                   href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  class="card shadow-custom"
+                  class="card shadow-custom" data-place="download"
                 >
                   <div class="cart-title">
                     <div class="card-icon">
@@ -2617,6 +2490,6 @@
     </p>
   </noscript>
 
-  <script src="/script/main.js?v=20260923"></script>
+  <script src="/script/main.js?v=20261207"></script>
 </body>
 </html>

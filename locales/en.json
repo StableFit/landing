@@ -53,16 +53,19 @@
       "twitterDescription": "Clients, programs, progress, and chat in one app - instead of Excel and messengers."
     },
     "hero": {
-      "sectionTitle": "Manage your clients.",
-      "gradientTitle": "Grow with structure.",
-      "description": "StableFit gives fitness coaches one platform to manage clients, build training programs, track nutrition, and monitor progress.",
+      "sectionTitle": "Clients, programs and progress -",
+      "gradientTitle": "in one app",
+      "description": "Not in Telegram and notes. Build a program, run the workout and show your client the progress. A demo client is already waiting in the app.",
       "contentText": "Download the app for coaches:",
       "store": {
         "apple": "App Store",
         "ios": "iOS",
         "google": "Google Play",
         "android": "Android"
-      }
+      },
+      "altGoogle": "Also on Google Play",
+      "altApple": "Also on the App Store",
+      "note": "Up to 3 clients free forever · Plus free for up to 14 days"
     },
     "features": {
       "sectionName": "Problems and Solutions",
@@ -240,27 +243,33 @@
     },
     "pricing": {
       "sectionName": "Pricing",
-      "sectionTitle": "Fair pricing,",
-      "gradientTitle": "no hidden fees",
-      "description": "Start for free. Switch to a paid plan later.",
-      "disclaimer": "Paid through in-app purchases in the App Store or Google Play. The price may differ by country and is charged in local currency.",
+      "sectionTitle": "Free for up to 3 clients,",
+      "gradientTitle": "then Plus",
+      "description": "No card needed. Plus removes the limit when you have more clients:",
+      "disclaimer": "Paid through the App Store or Google Play in your currency, so the price may differ slightly. The free period is once, for new subscribers. Cancel in the store any time.",
       "cards": {
         "monthly": {
-          "badge": "Optimal",
-          "term": "per month",
-          "price": "$20",
+          "badge": "Monthly",
+          "term": "Plus monthly",
+          "price": "$19.99",
           "suffix": "/mo",
-          "noteLine1": "Up to 3 clients free",
-          "noteLine2": "billed monthly"
+          "noteLine1": "Billed monthly",
+          "noteLine2": "7 days free"
         },
         "yearly": {
-          "badge": "Best value",
-          "term": "per year",
-          "price": "$100",
-          "suffix": "/yr",
-          "noteLine1": "Up to 3 clients free",
-          "noteLine2": "$100 billed yearly"
+          "badge": "Save $139",
+          "term": "Plus yearly",
+          "price": "$8.33",
+          "suffix": "/mo",
+          "noteLine1": "Billed yearly - $99.99",
+          "noteLine2": "14 days free"
         }
+      },
+      "plus": {
+        "item1": "Unlimited clients",
+        "item2": "Unlimited nutrition tracking for clients",
+        "item3": "«Last time» - sets from the previous workout",
+        "item4": "Weight forecast, body fat % and BMI in measurements"
       }
     },
     "downloadApp": {
@@ -297,7 +306,7 @@
         },
         "price": {
           "q": "How much does it cost, and is there a free start?",
-          "a": "Up to 3 clients free, no card. Then $20 a month or $100 a year through the App Store or Google Play, billed in local currency. The client app is free - only the coach pays. Cancel in the store where you subscribed."
+          "a": "Up to 3 clients free, no card, the demo client doesn't count. Then Plus: $19.99 a month or $99.99 a year ($8.33 a month) through the App Store or Google Play, in your currency. New subscribers get 14 days free on yearly and 7 on monthly. The client app is free - only the coach pays. Cancel in the store where you subscribed."
         },
         "notForStudio": {
           "q": "What does StableFit not include?",
@@ -309,7 +318,7 @@
         },
         "clientPays": {
           "q": "Does the client pay for the app?",
-          "a": "No. The client downloads the app free and trains on your programs. You pay for Pro when you go past 3 clients. There is no separate client till in StableFit."
+          "a": "No. The client downloads the app free and trains on your programs. You pay for Plus when you go past 3 clients. There is no separate client till in StableFit."
         },
         "invite": {
           "q": "How do I add a client?",
@@ -321,7 +330,7 @@
         },
         "cancel": {
           "q": "How do I cancel the subscription?",
-          "a": "Through the App Store or Google Play - wherever you bought Pro. There is no separate StableFit till. Cancellation and refunds follow Apple or Google rules."
+          "a": "Through the App Store or Google Play - wherever you bought Plus. There is no separate StableFit till. Cancellation and refunds follow Apple or Google rules."
         }
       }
     },
@@ -335,22 +344,22 @@
       ]
     },
     "howToStart": {
-      "sectionName": "How it works",
-      "sectionTitle": "Get started in ",
-      "gradientTitle": "3 simple steps",
-      "description": "No lengthy setup. Add your first client right now.",
+      "sectionName": "How to start",
+      "sectionTitle": "Try it ",
+      "gradientTitle": "in 2 minutes",
+      "description": "No setup and no clients of your own needed. See everything on the demo client first.",
       "steps": {
         "first": {
-          "title": "Sign up and add clients",
-          "description": "Download the app, create your profile, and add clients. They’ll get an invite to register, and both apps stay in sync."
+          "title": "Download the app",
+          "description": "Sign up with an email code, no card needed. Up to 3 clients free."
         },
         "second": {
-          "title": "Add training programs",
-          "description": "Use the built-in workout library or add your own. Build a personalized program for each client."
+          "title": "Open the demo client",
+          "description": "It already has a program, workouts and measurements. The guide shows what is where - tap anything, you won't break it."
         },
         "third": {
-          "title": "Coach and motivate",
-          "description": "Clients log workouts and meals. Track progress together and keep them motivated."
+          "title": "Add your own client",
+          "description": "They get an invite to the client app. Program, progress and chat stay in sync. You can also coach a client without their app."
         }
       }
     }
@@ -566,7 +575,7 @@
       "twitterDescription": "How StableFit collects, uses, and protects personal data of coaches and clients."
     },
     "title": "Privacy Policy",
-    "lastUpdated": "Last Updated: 9 September 2026",
+    "lastUpdated": "Last Updated: 7 December 2026",
     "sections": {
       "introduction": {
         "title": "1. Introduction",
@@ -590,6 +599,7 @@
           "device": "<strong>Device and usage data:</strong> app logs, device type, OS version, performance data, crash reports, and approximate diagnostics needed to run the Service.",
           "push": "<strong>Push notifications:</strong> a device push token (Apple Push Notification service or Firebase Cloud Messaging) if you allow notifications.",
           "analytics": "<strong>Analytics:</strong> events about how you use the app, collected via Google Firebase (Analytics, Crashlytics, Performance, Remote Config) and PostHog (product analytics).",
+          "website": "<strong>Website analytics:</strong> on stable-fit.com we count page views, scroll depth, clicks on the App Store and Google Play buttons and the link's UTM tags with PostHog (EU servers). Without your consent PostHog runs without cookies and stores nothing in your browser. If you press «Accept» in the banner, PostHog stores an anonymous ID in a cookie and localStorage to tell repeat visits apart. Session recording is off. To change your choice, clear the site data in your browser and the banner will show again.",
           "subscription": "<strong>Subscription data (Coaches):</strong> product identifier, store (App Store or Google Play), billing period, transaction identifiers, subscription status, and related timestamps. This status is stored on your StableFit account so Pro access follows the account, not a single device. We do <strong>not</strong> receive your full payment card number. Apple and Google process the payment."
         },
         "noSell": "We do <strong>not</strong> sell your personal data or photos to third parties, and we do not use progress photos for advertising."

@@ -41,9 +41,7 @@
   <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <meta name="apple-itunes-app" content="app-id=6755842178">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=optional" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>
     (function () {
@@ -57,6 +55,10 @@
         link.as = "fetch";
         link.href = "/locales/" + lang + ".json";
         document.head.appendChild(link);
+        var ua = navigator.userAgent;
+        var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        if (ios) document.documentElement.classList.add("os-ios");
+        else if (/Android/.test(ua)) document.documentElement.classList.add("os-android");
       } catch (e) {}
     })();
   </script>
@@ -121,7 +123,7 @@
         "offers": {
           "@type": "AggregateOffer",
           "lowPrice": "0",
-          "highPrice": "100",
+          "highPrice": "99.99",
           "priceCurrency": "USD"
         },
         "downloadUrl": [
@@ -172,7 +174,7 @@
             "name": "Скільки коштує і чи є безкоштовний старт?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "До 3 клієнтів безкоштовно, картка не потрібна. Далі $20 на місяць або $100 на рік через App Store чи Google Play, у локальній валюті. Додаток клієнта безкоштовний - платить лише тренер. Скасувати підписку можна в тому сторі, де її оформлено."
+              "text": "До 3 клієнтів безкоштовно, картка не потрібна, демо-клієнт не рахується. Далі Plus: $19,99 на місяць або $99,99 на рік ($8,33 на місяць) через App Store чи Google Play, у твоїй валюті. Новим підписникам - 14 днів безкоштовно на річному і 7 на місячному. Додаток клієнта безкоштовний - платить лише тренер. Скасувати підписку можна в тому сторі, де її оформлено."
             }
           },
           {
@@ -196,7 +198,7 @@
             "name": "Чи платить клієнт за додаток?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ні. Клієнт завантажує додаток безкоштовно і тренується за твоїми програмами. Ти платиш за Pro, коли виходиш за 3 клієнтів. Окремої каси для клієнта в StableFit немає."
+              "text": "Ні. Клієнт завантажує додаток безкоштовно і тренується за твоїми програмами. Ти платиш за Plus, коли виходиш за 3 клієнтів. Окремої каси для клієнта в StableFit немає."
             }
           },
           {
@@ -220,7 +222,7 @@
             "name": "Як скасувати підписку?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Через App Store або Google Play - там, де оформлено Pro. Окремої каси StableFit немає. Скасування і повернення йдуть за правилами Apple або Google."
+              "text": "Через App Store або Google Play - там, де оформлено Plus. Окремої каси StableFit немає. Скасування і повернення йдуть за правилами Apple або Google."
             }
           }
         ]
@@ -381,35 +383,43 @@
                 class="section-title"
                 data-i18n="coach.hero.sectionTitle"
               >
-                Управляйте клієнтами.
-              </span>
+Клієнти, програми і прогрес -
+</span>
               <span
                 class="gradient-title"
                 data-i18n="coach.hero.gradientTitle"
               >
-                Зростайте організовано.
-              </span>
+в одному додатку
+</span>
             </h1>
             <div
               class="section-description description"
               data-i18n="coach.hero.description"
             >
-              StableFit дає фітнес-тренерам єдину платформу для управління
-              клієнтами, створення тренувальних програм, відстеження
-              харчування і моніторингу прогресу.
-            </div>
+Не в Telegram і нотатках. Створи програму, проведи тренування і покажи клієнту прогрес. Демо-клієнт уже чекає в додатку.
+</div>
             <div
               class="content-text"
               data-i18n="coach.hero.contentText"
             >
-              Завантажуйте додаток для тренерів:
+Завантажуй додаток для тренерів:
+</div>
+            <div class="hero-cta">
+              <a href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener noreferrer" class="hero-cta-button hero-cta--ios try-button btn btn-hover-transparent" data-place="hero" data-i18n="buttons.tryFree">Спробувати безкоштовно</a>
+              <a href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener noreferrer" class="hero-cta-button hero-cta--android try-button btn btn-hover-transparent" data-place="hero" data-i18n="buttons.tryFree">Спробувати безкоштовно</a>
+              <a href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener noreferrer" class="hero-cta-alt hero-cta--ios" data-place="hero_alt" data-i18n="coach.hero.altGoogle">
+Також є в Google Play
+</a>
+              <a href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener noreferrer" class="hero-cta-alt hero-cta--android" data-place="hero_alt" data-i18n="coach.hero.altApple">
+Також є в App Store
+</a>
             </div>
             <div class="card-wrp">
               <a 
                 href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="card shadow-custom"
+                class="card shadow-custom" data-place="hero"
               >
                 <div class="cart-title">
                   <div class="card-icon">
@@ -437,7 +447,7 @@
                 </div>
                 <div class="card-image-container">
                   <img
-                    loading="lazy"
+                    
                     src="/assets/images/ch/appStore_download.jpg"
                     alt="QR-код для завантаження StableFit з App Store"
                     data-i18n-alt="meta.appStoreQr"
@@ -456,7 +466,7 @@
                 href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                class="card shadow-custom"
+                class="card shadow-custom" data-place="hero"
               >
                 <div class="cart-title">
                   <div class="card-icon">
@@ -484,7 +494,7 @@
                 </div>
                 <div class="card-image-container">
                   <img
-                    loading="lazy"
+                    
                     src="/assets/images/ch/googlePlay_download.jpg"
                     alt="QR-код для завантаження StableFit з Google Play"
                     data-i18n-alt="meta.playQr"
@@ -500,11 +510,15 @@
                 </div>
               </a>
             </div>
+            <p class="hero-note" data-i18n="coach.hero.note">
+До 3 клієнтів - безкоштовно завжди · Plus - до 14 днів безкоштовно
+</p>
           </div>
           <div class="content-inner">
             <div class="image-wrp">
               <img
                 src="/assets/images/ch/hero_left_iPhone.webp"
+                fetchpriority="high"
                 alt="Екрани застосунку StableFit для тренера"
                 data-i18n-alt="meta.heroCoachAlt"
                 width="537"
@@ -736,9 +750,8 @@
                             class="f-slider-description-text"
                             data-i18n="coach.functionality.items.clients.description"
                           >
-                            Зберігайте всю інформацію про клієнтів в одному місці та легко керуйте нею.
-                            Додавайте нових клієнтів, фіксуйте ключові дані та ведіть персональні нотатки.
-                          </div>
+Уся інформація про клієнтів в одному місці. Додавай нових клієнтів, фіксуй ключові дані та веди персональні нотатки.
+</div>
                           <ul class="cart-list cart-list--checks">
                             <li
                               class="cart-list-item"
@@ -810,9 +823,8 @@
                             class="f-slider-description-text"
                             data-i18n="coach.functionality.items.workouts.description"
                           >
-                            Використовуйте готові тренування з додатку, адаптуйте їх під свої задачі або
-                            створюйте власні з нуля. Формуйте індивідуальні плани для клієнтів і відстежуйте їх виконання.
-                          </div>
+Бери готові тренування з додатку, адаптуй їх під свої задачі або створюй власні з нуля. Складай індивідуальні плани для клієнтів і стеж за їх виконанням.
+</div>
                           <ul class="cart-list cart-list--checks">
                             <li
                               class="cart-list-item"
@@ -884,9 +896,8 @@
                             class="f-slider-description-text"
                             data-i18n="coach.functionality.items.nutrition.description"
                           >
-                            Відстежуйте результати клієнтів у динаміці. Переглядайте зміни ваги та замірів,
-                            які вони вносять у додатку, а система нагадувань допоможе клієнтам регулярно оновлювати дані.
-                          </div>
+Стеж за результатами клієнтів у динаміці. Дивись зміни ваги та замірів, які вони вносять у додатку, а нагадування допоможуть клієнтам регулярно оновлювати дані.
+</div>
                           <ul class="cart-list cart-list--checks">
                             <li
                               class="cart-list-item"
@@ -952,9 +963,8 @@
                             class="f-slider-description-text"
                             data-i18n="coach.functionality.items.analytics.description"
                           >
-                            Контролюйте раціон клієнтів без зайвих запитів. Переглядайте харчування, 
-                            аналізуйте калорійність і баланс нутрієнтів.
-                          </div>
+Контролюй раціон клієнтів без зайвих запитів. Дивись харчування, калорійність і баланс нутрієнтів.
+</div>
                           <ul class="cart-list cart-list--checks">
                             <li
                               class="cart-list-item"
@@ -1154,8 +1164,8 @@
                       class="f-slider-description-text" 
                       data-i18n="coach.functionality.items.clients.description"
                     >
-                      Зберігайте всю інформацію про клієнтів в одному місці та легко керуйте нею.
-                    </div>
+Уся інформація про клієнтів в одному місці. Додавай нових клієнтів, фіксуй ключові дані та веди персональні нотатки.
+</div>
                     <ul class="cart-list cart-list--checks">
                       <li 
                         class="cart-list-item" 
@@ -1224,9 +1234,8 @@
                       class="f-slider-description-text" 
                       data-i18n="coach.functionality.items.workouts.description"
                     >
-                      Використовуйте готові тренування з додатку, 
-                      адаптуйте їх під свої задачі або створюйте власні з нуля.
-                    </div>
+Бери готові тренування з додатку, адаптуй їх під свої задачі або створюй власні з нуля. Складай індивідуальні плани для клієнтів і стеж за їх виконанням.
+</div>
                     <ul class="cart-list cart-list--checks">
                       <li 
                         class="cart-list-item" 
@@ -1295,8 +1304,8 @@
                       class="f-slider-description-text" 
                       data-i18n="coach.functionality.items.nutrition.description"
                     >
-                      Відстежуйте результати клієнтів у динаміці.
-                    </div>
+Стеж за результатами клієнтів у динаміці. Дивись зміни ваги та замірів, які вони вносять у додатку, а нагадування допоможуть клієнтам регулярно оновлювати дані.
+</div>
                     <ul class="cart-list cart-list--checks">
                       <li 
                         class="cart-list-item" 
@@ -1359,8 +1368,8 @@
                       class="f-slider-description-text" 
                       data-i18n="coach.functionality.items.analytics.description"
                     >
-                      Контролюйте раціон клієнтів без зайвих запитів.
-                    </div>
+Контролюй раціон клієнтів без зайвих запитів. Дивись харчування, калорійність і баланс нутрієнтів.
+</div>
                     <ul class="cart-list cart-list--checks">
                       <li 
                         class="cart-list-item" 
@@ -1477,22 +1486,22 @@
                 class="section-title"
                 data-i18n="coach.progress.sectionTitle"
               >
-                Відстежуйте кожну зміну.
-              </span>
+Відстежуй кожну зміну.
+</span>
               <span
                 class="gradient-title"
                 data-i18n="coach.progress.gradientTitle"
               >
-                Показуйте результат.
-              </span>
+Показуй результат.
+</span>
             </h2>
             <div class="section-description description-progress">
               <p data-i18n="coach.progress.description.line1">
                 Візуальні графіки вимірів, порівняння до/після та повна історія змін.
               </p>
               <p data-i18n="coach.progress.description.line2">
-                Покажіть клієнтам як далеко вони просунулись та мотивуйте їх продовжувати.
-              </p>
+Покажи клієнтам, як далеко вони просунулись, і мотивуй їх продовжувати.
+</p>
             </div>
             <a
               href="#download-app"
@@ -1516,8 +1525,8 @@
                     class="progress-cart-description"
                     data-i18n="coach.progress.cards.measurements.description"
                   >
-                    Відстежуйте зміну об’ємів в усіх зонах
-                  </div>
+Зміни об’ємів в усіх зонах
+</div>
                 </div>
                 <div class="progress-cart-image-wrp">
                   <img
@@ -1543,8 +1552,8 @@
                       class="progress-cart-description pr-description"
                       data-i18n="coach.progress.cards.numbers.description"
                     >
-                      Аналізуйте динаміку ваги
-                    </div>
+Динаміка ваги
+</div>
                   </div>
                     <img
                       loading="lazy"
@@ -1567,8 +1576,8 @@
                       class="progress-cart-description pr-description"
                       data-i18n="coach.progress.cards.photos.description"
                     >
-                      Спостерігайте реальні зміни та мотивуйте
-                    </div>
+Реальні зміни, які мотивують
+</div>
                   </div>
                   <div class="progress-cart-image">
                     <img
@@ -1621,9 +1630,8 @@
             </h2>
             <div class="section-description description-progress">
               <p data-i18n="coach.automatisation.description">
-                StableFit бере на себе адміністративну роботу, 
-                щоб ви фокусувались на процесі, а не на таблицях.
-              </p>
+StableFit бере на себе адміністративну роботу, щоб у фокусі був процес, а не таблиці.
+</p>
             </div>
           </div>
           <div class="automatisation-carts">
@@ -1640,9 +1648,8 @@
                     class="progress-cart-description"
                     data-i18n="coach.automatisation.cards.first.description"
                   >
-                    Створюйте індивідуальні програми за лічені хвилини, а додаток збиратиме
-                    фідбек після тренувань і допомагатиме коригувати навантаження без зайвої комунікації.
-                  </div>
+Створюй індивідуальні програми за лічені хвилини, а додаток збиратиме фідбек після тренувань і допомагатиме коригувати навантаження без зайвої комунікації.
+</div>
                 </div>
                 <div class="automatisation-card-image">
                   <div class="automation-mini-cards">
@@ -1788,8 +1795,8 @@
                     </span>
                     <br>
                     <span data-i18n="coach.automatisation.cards.third.description.line2">
-                      Автоматизація зменшує контроль з вашого боку та допомагає клієнтам стабільно відстежувати прогрес.
-                    </span>
+Менше контролю з твого боку, а клієнти стабільно відстежують прогрес.
+</span>
                   </div>
                 </div>
                 <div class="automatisation-card-image automation-note-card-parent">
@@ -1833,9 +1840,8 @@
                     class="progress-cart-description"
                     data-i18n="coach.automatisation.cards.fourth.description"
                   >
-                    Усі процеси працюють системно. Це підсилює ваш експертний образ,
-                    підвищує довіру клієнтів і покращує результати роботи.
-                  </div>
+Усі процеси працюють системно. Це підсилює твій експертний образ, підвищує довіру клієнтів і покращує результати роботи.
+</div>
                 </div>
                 <div class="automatisation-card-image">
                   <img
@@ -1863,26 +1869,26 @@
               class="section-name"
               data-i18n="coach.howToStart.sectionName"
             >
-              Як це працює
-            </div>
+Як почати
+</div>
             <h2 class="page-heading">
               <span
                 class="section-title"
                 data-i18n="coach.howToStart.sectionTitle"
               >
-                Почніть за
-              </span>
+Спробуй 
+</span>
               <span
                 class="gradient-title"
                 data-i18n="coach.howToStart.gradientTitle"
               >
-                3 простих кроки
-              </span>
+за 2 хвилини
+</span>
             </h2>
             <div class="section-description description-progress">
               <p data-i18n="coach.howToStart.description">
-                Без тривалого налаштування. Додай першого клієнта вже зараз.
-              </p>
+Без налаштувань і без своїх клієнтів. Спершу подивись усе на демо-клієнті.
+</p>
             </div>
             <a
               href="#download-app"
@@ -1911,15 +1917,14 @@
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.first.title"
                 >
-                  Реєструйтесь та додавайте клієнтів
-                </div>
+Завантаж додаток
+</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.first.description"
                 >
-                  Завантажуйте додаток, створюйте профіль та додавайте клієнтів. Клієнт отримає запрошення
-                  зареєструватися, і обидва додатки синхронізуються.
-                </div>
+Реєстрація за email-кодом, картка не потрібна. До 3 клієнтів - безкоштовно.
+</div>
               </div>
             </div>
             <div class="how-to-start-card shadow-custom">
@@ -1940,15 +1945,14 @@
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.second.title"
                 >
-                  Додавайте програми тренувань
-                </div>
+Відкрий демо-клієнта
+</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.second.description"
                 >
-                  Користуйтесь готовою бібліотекою тренувань або додавайте власні. Складайте персональну програму
-                  тренувань для кожного клієнта.
-                </div>
+Він уже з програмою, тренуваннями і замірами. Гайд покаже, де що, - натискай усе, нічого не зламаєш.
+</div>
               </div>
             </div>
             <div class="how-to-start-card shadow-custom">
@@ -1969,15 +1973,14 @@
                   class="progress-cart-title"
                   data-i18n="coach.howToStart.steps.third.title"
                 >
-                  Тренуйте та мотивуйте
-                </div>
+Додай свого клієнта
+</div>
                 <div
                   class="progress-cart-description"
                   data-i18n="coach.howToStart.steps.third.description"
                 >
-                  Клієнт тренується та заповнює дані про виконані активності, вносить прийоми їжі. Спостерігайте
-                  прогрес разом та мотивуйте своїх клієнтів.
-                </div>
+Він отримає запрошення в додаток клієнта. Програма, прогрес і чат синхронізуються. Можна вести клієнта і без його додатку.
+</div>
               </div>
             </div>
           </div>
@@ -1985,176 +1988,154 @@
       </div>
     </section>
 
-    <section class="testimonials section-wrp">
+    <section class="pricing">
       <div class="container">
-        <div class="testimonials-wrp">
+        <div class="pricing-wrp section-wrp">
           <div class="section-content">
             <div
               class="section-name"
-              data-i18n="coach.testimonials.sectionName"
+              data-i18n="coach.pricing.sectionName"
             >
-              Відгуки тренерів
+              Тарифи
             </div>
             <h2 class="page-heading">
               <span
                 class="section-title"
-                data-i18n="coach.testimonials.sectionTitle"
+                data-i18n="coach.pricing.sectionTitle"
               >
-                Чому тренери
-              </span>
+Безкоштовно до 3 клієнтів,
+</span>
               <span
                 class="gradient-title"
-                data-i18n="coach.testimonials.gradientTitle"
+                data-i18n="coach.pricing.gradientTitle"
               >
-                обирають StableFit
-              </span>
+далі - Plus
+</span>
             </h2>
             <div class="section-description description-testimonials">
-              <p data-i18n="coach.testimonials.description">
-                Створено для сучасного фітнес-фахівця, який хоче масштабувати
-                свій бізнес без додаткових інструментів.
-              </p>
+              <p data-i18n="coach.pricing.description">
+Картка не потрібна. Plus знімає ліміт, коли клієнтів більше:
+</p>
+            </div>
+            <ul class="cart-list cart-list--checks pricing-plus-list">
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item1">
+Клієнти без ліміту
+</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item2">
+Харчування клієнтів без ліміту
+</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item3">
+«Минулого разу» - підходи з попереднього тренування
+</li>
+              <li class="cart-list-item" data-i18n="coach.pricing.plus.item4">
+Прогноз ваги, % жиру та ІМТ у замірах
+</li>
+            </ul>
+          </div>
+          <div class="pricing-cards">
+            <div class="pricing-card pc-cy shadow-custom">
+              <div class="pricing-card-content">
+                <div>
+                  <div
+                    class="pricing-card-badge pcb-cy"
+                    data-i18n="coach.pricing.cards.yearly.badge"
+                  >
+Економія $139
+</div>
+                  <div
+                    class="pricing-card-term pct-cd"
+                    data-i18n="coach.pricing.cards.yearly.term"
+                  >
+Plus на рік
+</div>
+                  <div class="pricing-card-price-row">
+                    <div
+                      class="pricing-card-price pcp-cd"
+                      data-i18n="coach.pricing.cards.yearly.price"
+                    >
+$8,33
+</div>
+                    <div
+                      class="pricing-card-price-suffix pcps-cd"
+                      data-i18n="coach.pricing.cards.yearly.suffix"
+                    >
+/міс
+</div>
+                  </div>
+                  <div class="pricing-card-note pcn-cd">
+                    <span data-i18n="coach.pricing.cards.yearly.noteLine1">
+Оплата за рік - $99,99
+</span>
+                    <br>
+                    <span data-i18n="coach.pricing.cards.yearly.noteLine2">
+14 днів безкоштовно
+</span>
+                  </div>
+                </div>
+                <a
+                  href="#download-app"
+                  class="pricing-card-button try-button btn btn-hover-transparent" data-place="pricing"
+                  data-i18n="buttons.tryFree"
+                >
+                  Спробувати безкоштовно
+                </a>
+              </div>
+            </div>
+            <div class="pricing-card pc-cd shadow-custom">
+              <div class="pricing-card-content">
+                <div>
+                  <div
+                    class="pricing-card-badge pcb-cd"
+                    data-i18n="coach.pricing.cards.monthly.badge"
+                  >
+Щомісяця
+</div>
+                  <div
+                    class="pricing-card-term pct-cd"
+                    data-i18n="coach.pricing.cards.monthly.term"
+                  >
+Plus на місяць
+</div>
+                  <div class="pricing-card-price-row">
+                    <div
+                      class="pricing-card-price pcp-cd"
+                      data-i18n="coach.pricing.cards.monthly.price"
+                    >
+$19,99
+</div>
+                    <div
+                      class="pricing-card-price-suffix pcps-cd"
+                      data-i18n="coach.pricing.cards.monthly.suffix"
+                    >
+/міс
+</div>
+                  </div>
+                  <div class="pricing-card-note pcn-cd">
+                    <span data-i18n="coach.pricing.cards.monthly.noteLine1">
+Оплата щомісяця
+</span>
+                    <br>
+                    <span data-i18n="coach.pricing.cards.monthly.noteLine2">
+7 днів безкоштовно
+</span>
+                  </div>
+                </div>
+                <a
+                  href="#download-app"
+                  class="pricing-card-button try-button btn btn-hover-transparent" data-place="pricing"
+                  data-i18n="buttons.tryFree"
+                >
+                  Спробувати безкоштовно
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="testimonials-content">
-        <div
-          class="testimonials-marquee"
-          role="region"
-          data-i18n-aria="coach.testimonials.marqueeAria"
-        >
-          <div class="testimonials-marquee-track">
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.first.text"
-                  >
-                    Нарешті маю один додаток замість Telegram, Excel і паперового зошита. 
-                    Рекомендую всім колегам.
-                  </p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-1.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.first.name"
-                      >
-                        Вадим Притула
-                      </div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.first.role"
-                      >
-                        Фітнес-тренер, Київ
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.second.text"
-                  >
-                    Клієнти самі моніторять прогрес і пишуть з питаннями. 
-                    Мотивація у них виросла, відтік зменшився вдвічі.
-                  </p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-2.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.second.name"
-                      >
-                        Катерина Сидоренко
-                      </div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.second.role"
-                      >
-                        Фітнес-тренер, Київ
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-              <article class="testimonial-card shadow-custom">
-                <div class="testimonial-card-inner">
-                  <img
-                    loading="lazy"
-                    class="testimonial-card-quote"
-                    src="/assets/icons/marks-icon.svg"
-                    alt=""
-                    width="20"
-                    height="12"
-                  >
-                  <p
-                    class="testimonial-card-text"
-                    data-i18n="coach.testimonials.cards.third.text"
-                  >
-                    Раніше витрачав 3 години на день на таблиці. Зараз - 20 хвилин. 
-                    Взяв ще 4 клієнти і заробляю більше.
-                  </p>
-                  <div class="testimonial-card-author">
-                    <img
-                      loading="lazy"
-                      class="testimonial-card-avatar"
-                      src="/assets/images/ch/profiles/pr-ch-3.svg"
-                      alt=""
-                      width="44"
-                      height="47"
-                    >
-                    <div class="testimonial-card-meta">
-                      <div
-                        class="testimonial-card-name"
-                        data-i18n="coach.testimonials.cards.third.name"
-                      >
-                        Олексій Мельник
-                      </div>
-                      <div
-                        class="testimonial-card-role"
-                        data-i18n="coach.testimonials.cards.third.role"
-                      >
-                        Персональний тренер, Харків
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-          </div>
+          <p
+            class="pricing-disclaimer"
+            data-i18n="coach.pricing.disclaimer"
+          >
+Оплата через App Store або Google Play у твоїй валюті, тому ціна може трохи відрізнятися. Безкоштовний період - один раз, для нових підписників. Скасувати можна в сторі будь-коли.
+</p>
         </div>
       </div>
     </section>
@@ -2355,8 +2336,8 @@
                     class="faq-a"
                     data-i18n="coach.faq.items.price.a"
                   >
-                    До 3 клієнтів безкоштовно, картка не потрібна. Далі $20 на місяць або $100 на рік через App Store чи Google Play, у локальній валюті. Додаток клієнта безкоштовний - платить лише тренер. Скасувати підписку можна в тому сторі, де її оформлено.
-                  </p>
+До 3 клієнтів безкоштовно, картка не потрібна, демо-клієнт не рахується. Далі Plus: $19,99 на місяць або $99,99 на рік ($8,33 на місяць) через App Store чи Google Play, у твоїй валюті. Новим підписникам - 14 днів безкоштовно на річному і 7 на місячному. Додаток клієнта безкоштовний - платить лише тренер. Скасувати підписку можна в тому сторі, де її оформлено.
+</p>
                 </div>
               </div>
             </div>
@@ -2460,8 +2441,8 @@
                     class="faq-a"
                     data-i18n="coach.faq.items.clientPays.a"
                   >
-                    Ні. Клієнт завантажує додаток безкоштовно і тренується за твоїми програмами. Ти платиш за Pro, коли виходиш за 3 клієнтів. Окремої каси для клієнта в StableFit немає.
-                  </p>
+Ні. Клієнт завантажує додаток безкоштовно і тренується за твоїми програмами. Ти платиш за Plus, коли виходиш за 3 клієнтів. Окремої каси для клієнта в StableFit немає.
+</p>
                 </div>
               </div>
             </div>
@@ -2565,8 +2546,8 @@
                     class="faq-a"
                     data-i18n="coach.faq.items.cancel.a"
                   >
-                    Через App Store або Google Play - там, де оформлено Pro. Окремої каси StableFit немає. Скасування і повернення йдуть за правилами Apple або Google.
-                  </p>
+Через App Store або Google Play - там, де оформлено Plus. Окремої каси StableFit немає. Скасування і повернення йдуть за правилами Apple або Google.
+</p>
                 </div>
               </div>
             </div>
@@ -2575,143 +2556,6 @@
       </div>
     </section>
 
-    <section class="pricing">
-      <div class="container">
-        <div class="pricing-wrp section-wrp">
-          <div class="section-content">
-            <div
-              class="section-name"
-              data-i18n="coach.pricing.sectionName"
-            >
-              Тарифи
-            </div>
-            <h2 class="page-heading">
-              <span
-                class="section-title"
-                data-i18n="coach.pricing.sectionTitle"
-              >
-                Чесна ціна,
-              </span>
-              <span
-                class="gradient-title"
-                data-i18n="coach.pricing.gradientTitle"
-              >
-                без прихованих платежів
-              </span>
-            </h2>
-            <div class="section-description description-testimonials">
-              <p data-i18n="coach.pricing.description">
-                Починайте безкоштовно. Переходьте на платний план згодом.
-              </p>
-            </div>
-          </div>
-          <div class="pricing-cards">
-            <div class="pricing-card pc-cd shadow-custom">
-              <div class="pricing-card-content">
-                <div>
-                  <div
-                    class="pricing-card-badge pcb-cd"
-                    data-i18n="coach.pricing.cards.monthly.badge"
-                  >
-                    Оптимальний
-                  </div>
-                  <div
-                    class="pricing-card-term pct-cd"
-                    data-i18n="coach.pricing.cards.monthly.term"
-                  >
-                    На місяць
-                  </div>
-                  <div class="pricing-card-price-row">
-                    <div
-                      class="pricing-card-price pcp-cd"
-                      data-i18n="coach.pricing.cards.monthly.price"
-                    >
-                      $20
-                    </div>
-                    <div
-                      class="pricing-card-price-suffix pcps-cd"
-                      data-i18n="coach.pricing.cards.monthly.suffix"
-                    >
-                      /міс
-                    </div>
-                  </div>
-                  <div class="pricing-card-note pcn-cd">
-                    <span data-i18n="coach.pricing.cards.monthly.noteLine1">
-                      До 3 клієнтів безкоштовно
-                    </span>
-                    <br>
-                    <span data-i18n="coach.pricing.cards.monthly.noteLine2">
-                      платіж стягується щомісяця
-                    </span>
-                  </div>
-                </div>
-                <a
-                  href="#download-app"
-                  class="pricing-card-button try-button btn btn-hover-transparent"
-                  data-i18n="buttons.tryFree"
-                >
-                  Спробувати безкоштовно
-                </a>
-              </div>
-            </div>
-            <div class="pricing-card pc-cy shadow-custom">
-              <div class="pricing-card-content">
-                <div>
-                  <div
-                    class="pricing-card-badge pcb-cy"
-                    data-i18n="coach.pricing.cards.yearly.badge"
-                  >
-                    Найвигідніший
-                  </div>
-                  <div
-                    class="pricing-card-term pct-cd"
-                    data-i18n="coach.pricing.cards.yearly.term"
-                  >
-                    На рік
-                  </div>
-                  <div class="pricing-card-price-row">
-                    <div
-                      class="pricing-card-price pcp-cd"
-                      data-i18n="coach.pricing.cards.yearly.price"
-                    >
-                      $100
-                    </div>
-                    <div
-                      class="pricing-card-price-suffix pcps-cd"
-                      data-i18n="coach.pricing.cards.yearly.suffix"
-                    >
-                      /рік
-                    </div>
-                  </div>
-                  <div class="pricing-card-note pcn-cd">
-                    <span data-i18n="coach.pricing.cards.yearly.noteLine1">
-                      До 3 клієнтів безкоштовно
-                    </span>
-                    <br>
-                    <span data-i18n="coach.pricing.cards.yearly.noteLine2">
-                      платіж $100 стягується щороку
-                    </span>
-                  </div>
-                </div>
-                <a
-                  href="#download-app"
-                  class="pricing-card-button try-button btn btn-hover-transparent"
-                  data-i18n="buttons.tryFree"
-                >
-                  Спробувати безкоштовно
-                </a>
-              </div>
-            </div>
-          </div>
-          <p
-            class="pricing-disclaimer"
-            data-i18n="coach.pricing.disclaimer"
-          >
-            Оплата через вбудовані покупки в App Store або Google Play. Ціна може відрізнятися залежно від країни і списується в локальній валюті.
-          </p>
-        </div>
-      </div>
-    </section>
 
     <section class="download-app" id="download-app">
       <div class="container">
@@ -2722,12 +2566,12 @@
                 class="section-name"
                 data-i18n="coach.downloadApp.sectionName"
               >
-                Завантажуйте додаток
-              </div>
+Завантаж додаток
+</div>
               <h2 class="download-app-headline">
                 <span data-i18n="coach.downloadApp.headline.line1">
-                  Почніть користуватись
-                </span>
+Почни користуватись
+</span>
                 <br>
                 <span data-i18n="coach.downloadApp.headline.line2">
                   StableFit вже сьогодні
@@ -2735,19 +2579,19 @@
               </h2>
               <div class="section-description download-app-description">
                 <span data-i18n="coach.downloadApp.description.line1">
-                  Завантажте додаток для тренерів. Спробуйте безкоштовно.
-                </span>
+Завантаж додаток для тренерів і спробуй безкоштовно.
+</span>
                 <br>
                 <span data-i18n="coach.downloadApp.description.line2">
-                  Весь ваш фітнес-процес в одному місці.
-                </span>
+Уся твоя робота з клієнтами в одному місці.
+</span>
               </div>
               <div class="card-wrp">
                 <a 
                   href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  class="card shadow-custom"
+                  class="card shadow-custom" data-place="download"
                 >
                   <div class="cart-title">
                     <div class="card-icon">
@@ -2794,7 +2638,7 @@
                   href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  class="card shadow-custom"
+                  class="card shadow-custom" data-place="download"
                 >
                   <div class="cart-title">
                     <div class="card-icon">
@@ -3094,6 +2938,6 @@
     </p>
   </noscript>
 
-  <script src="/script/main.js?v=20260923"></script>
+  <script src="/script/main.js?v=20261207"></script>
 </body>
 </html>

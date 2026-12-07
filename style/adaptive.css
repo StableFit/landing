@@ -1577,3 +1577,150 @@ body.nav-open .header-burger .header-burger-line:nth-child(3) {
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
   }
 }
+
+/* Landing conversion (owner 07.12): on phones one store button by OS instead of two badges.
+   html.os-ios / html.os-android are set by the inline script in <head>; unknown OS keeps the badges. */
+.hero-cta {
+  display: none;
+}
+
+/* the hero title is longer now: let it wrap instead of running under the phone images */
+.hero .page-heading .section-title,
+.hero .page-heading .gradient-title {
+  white-space: normal;
+}
+
+.hero-note {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-gray-1);
+}
+
+.pricing-plus-list {
+  margin-top: 20px;
+}
+
+@media (max-width: 1023px) {
+  /* text now comes first, so it needs to clear the fixed header (bottom at ~70px) */
+  .hero {
+    margin-top: 96px;
+  }
+
+  .hero .content-inner {
+    order: 1;
+  }
+
+  .hero .content-inner:last-child {
+    order: 2;
+  }
+
+  .hero-note {
+    text-align: center;
+  }
+
+  .os-ios .hero-cta,
+  .os-android .hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .hero .hero-cta .hero-cta-button.try-button,
+  .hero .hero-cta .hero-cta-alt {
+    display: none;
+  }
+
+  .os-ios .hero .hero-cta .hero-cta--ios,
+  .os-android .hero .hero-cta .hero-cta--android {
+    display: inline-flex;
+  }
+
+  .hero-cta .try-button.btn.btn-hover-transparent {
+    margin-top: 0;
+  }
+
+  .hero-cta-alt {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-gray-1);
+    text-decoration: underline;
+  }
+
+  .os-ios .hero .card-wrp,
+  .os-android .hero .card-wrp,
+  .os-ios .hero .content-text,
+  .os-android .hero .content-text {
+    display: none;
+  }
+}
+
+/* Cookie consent bar (script/main.js, owner 07.12). Does not block the page. */
+.consent-bar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-gray-bg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.consent-bar-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-gray-1);
+}
+
+.consent-bar-text a {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.consent-bar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.consent-bar-btn {
+  padding: 10px 16px;
+  border-radius: 40px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.consent-bar-btn--primary {
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--color-gradient-primary) 0%, var(--color-gradient-secondary) 100%);
+}
+
+@media (max-width: 600px) {
+  .consent-bar {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .consent-bar-actions .consent-bar-btn {
+    flex: 1;
+  }
+}
