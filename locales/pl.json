@@ -253,7 +253,9 @@
         "doneTitle": "Teraz z prawdziwym klientem",
         "doneText": "Klient demo już czeka w aplikacji. Do 3 klientów za darmo.",
         "modules": "Moduły StableFit",
-        "restart": "Od początku"
+        "restart": "Od początku",
+        "coach": "Trener",
+        "client": "Klient"
       },
       "clients": {
         "title": "Klienci",
@@ -268,15 +270,14 @@
       "workouts": {
         "title": "Treningi",
         "value": "Prowadź trening z klientem albo pozwól mu trenować samemu - wynik widzisz od razu.",
-        "s1": "Zacznij trening z klientem",
-        "s2": "Odhacz serię - „Ostatnio” podpowie ciężar (Plus)",
-        "s3": "Tak to wygląda u klienta, gdy trenuje sam",
-        "s4": "Klient odhacza serie, timer przerwy działa sam",
-        "s5": "Widzisz jego trening na żywo",
         "d1": "Kreator: superserie, tabata, RIR, tempo, przerwy",
         "d2": "„Ostatnio” podpowiada ciężar i powtórzenia (Plus)",
         "d3": "Filmy z techniką do ćwiczeń",
-        "d4": "Bez internetu na siłowni wszystko się zapisuje i synchronizuje samo"
+        "d4": "Bez internetu na siłowni wszystko się zapisuje i synchronizuje samo",
+        "s1": "Klient zaczyna trening, kiedy mu pasuje",
+        "s2": "Klient odhacza serie, timer przerwy działa sam",
+        "s3": "Od razu widzisz: właśnie trenuje",
+        "s4": "Otwórz - każda seria na żywo, „Ostatnio” podpowie ciężar (Plus)"
       },
       "nutrition": {
         "title": "Odżywianie",
@@ -301,12 +302,12 @@
       "chat": {
         "title": "Czat",
         "value": "Głosówki, wideo-kółka i odpowiedź na konkretny posiłek lub ćwiczenie.",
-        "s1": "Odsłuchaj głosówkę od klienta",
-        "s2": "Odpowiadaj na konkretny posiłek lub ćwiczenie",
         "d1": "Głosówki i wideo-kółka",
         "d2": "Odpowiedź na posiłek lub ćwiczenie",
         "d3": "Przypięte wiadomości",
-        "d4": "Czaty grupowe"
+        "d4": "Czaty grupowe",
+        "s1": "Odsłuchaj głosówkę od klienta",
+        "s2": "Odpowiadaj na konkretny posiłek lub ćwiczenie - klient widzi, o co chodzi"
       },
       "surveys": {
         "title": "Ankiety",

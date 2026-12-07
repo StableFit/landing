@@ -253,7 +253,9 @@
         "doneTitle": "Now with a real client",
         "doneText": "A demo client is already waiting in the app. Up to 3 clients for free.",
         "modules": "StableFit modules",
-        "restart": "Start over"
+        "restart": "Start over",
+        "coach": "Coach",
+        "client": "Client"
       },
       "clients": {
         "title": "Clients",
@@ -268,15 +270,14 @@
       "workouts": {
         "title": "Workouts",
         "value": "Run a workout with your client or let them train alone - you see the result right away.",
-        "s1": "Start a workout with your client",
-        "s2": "Tick a set - “Last time” suggests the weight (Plus)",
-        "s3": "This is what your client sees when training alone",
-        "s4": "The client ticks sets, the rest timer runs by itself",
-        "s5": "You see their workout live",
         "d1": "Builder: supersets, tabata, RIR, tempo, rest",
         "d2": "“Last time” suggests weight and reps (Plus)",
         "d3": "Technique videos for exercises",
-        "d4": "No internet in the gym: everything is saved and syncs by itself"
+        "d4": "No internet in the gym: everything is saved and syncs by itself",
+        "s1": "Your client starts a workout whenever it suits them",
+        "s2": "The client ticks sets, the rest timer runs by itself",
+        "s3": "You see it right away: they are training now",
+        "s4": "Open it - every set live, “Last time” suggests the weight (Plus)"
       },
       "nutrition": {
         "title": "Nutrition",
@@ -301,12 +302,12 @@
       "chat": {
         "title": "Chat",
         "value": "Voice, video notes and replies to a specific meal or exercise.",
-        "s1": "Listen to a voice message from your client",
-        "s2": "Reply to a specific meal or exercise",
         "d1": "Voice and video notes",
         "d2": "Reply to a meal or an exercise",
         "d3": "Pinned messages",
-        "d4": "Group chats"
+        "d4": "Group chats",
+        "s1": "Listen to a voice message from your client",
+        "s2": "Reply to a specific meal or exercise - your client sees what you mean"
       },
       "surveys": {
         "title": "Surveys",

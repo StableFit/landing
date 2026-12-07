@@ -1,4 +1,5 @@
 // «Додаток зсередини»: swipe through modules; «Спробувати сам» plays a storyboard of real app screens.
+// A module has a coach face (t) and, if it has one, a client face (k): mobile flips the phone, desktop shows both.
 // Tap the pulsing spot (or wait STEP_MS) for the next frame; the last frame shows the store buttons.
 (() => {
   const root = document.querySelector(".modules");
@@ -17,8 +18,10 @@
   const report = (event, props) => window.sfTrack && window.sfTrack(event, props);
   const nameOf = (i) => phones[i].dataset.module;
   const framesOf = (i) => [...phones[i].querySelectorAll(".mod-frame")];
+  const facesOf = (i) => [...phones[i].querySelectorAll(".mod-face")];
+  const sideOf = (face) => (face.classList.contains("mod-face--k") ? "k" : "t");
   const stepsOf = (i) => [...panels[i].querySelectorAll(".mod-steps li")];
-  const hotOf = (i) => phones[i].querySelector(".mod-hot");
+  const hotsOf = (i) => [...phones[i].querySelectorAll(".mod-hot")];
 
   let active = 0;
   let demo = null; // { i, step, timer }
@@ -73,24 +76,39 @@
     }).join("");
   };
 
-  const show = (i, step) => {
-    framesOf(i).forEach((f, j) => {
-      f.classList.toggle("is-on", j === step);
-      f.classList.toggle("is-out", j < step);
-    });
+  // Each step names the side that acts (data-side) and the frame on each face (data-t / data-k).
+  const show = (i, step, playing = true) => {
     const steps = stepsOf(i);
-    steps.forEach((li, j) => li.classList.toggle("is-now", j === step));
-    const hot = hotOf(i);
     const cur = steps[step];
-    caption.textContent = cur ? cur.textContent : "";
-    if (cur && cur.dataset.x) {
-      // keep the whole ring inside the screen
-      hot.style.left = `${clamp(Number(cur.dataset.x), 9, 91)}%`;
-      hot.style.top = `${clamp(Number(cur.dataset.y), 5, 95)}%`;
-      hot.hidden = false;
-    } else {
-      hot.hidden = true;
-    }
+    const side = cur.dataset.side;
+    const dual = phones[i].classList.contains("is-dual");
+    phones[i].classList.toggle("show-k", side === "k");
+    facesOf(i).forEach((face) => {
+      const s = sideOf(face);
+      const at = Number(cur.dataset[s]);
+      face.querySelectorAll(".mod-frame").forEach((f, j) => {
+        f.classList.toggle("is-on", j === at);
+        f.classList.toggle("is-out", j < at);
+      });
+      const acts = s === side;
+      // desktop: the face that acts lights up, the other one steps back
+      if (dual && playing && acts && face.classList.contains("is-idle")) {
+        face.classList.remove("is-ping"); void face.offsetWidth; face.classList.add("is-ping");
+      }
+      face.classList.toggle("is-idle", dual && playing && !acts);
+      const hot = face.querySelector(".mod-hot");
+      if (playing && acts && cur.dataset.x) {
+        // keep the whole ring inside the screen
+        hot.style.left = `${clamp(Number(cur.dataset.x), 9, 91)}%`;
+        hot.style.top = `${clamp(Number(cur.dataset.y), 5, 95)}%`;
+        hot.hidden = false;
+      } else {
+        hot.hidden = true;
+      }
+    });
+    if (!playing) return;
+    steps.forEach((li, j) => li.classList.toggle("is-now", j === step));
+    caption.textContent = cur.textContent;
     renderBars(i, step);
   };
 
@@ -126,7 +144,7 @@
     show(i, 0);
     schedule();
     // the phone, the bars and the caption on screen together
-    const r = stage.getBoundingClientRect();
+    const r = track.getBoundingClientRect();
     if (r.top < 80 || r.bottom + 120 > innerHeight) stage.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     report("demo_start", { module: nameOf(i) });
   };
@@ -139,9 +157,9 @@
     root.classList.remove("is-playing");
     panels[i].classList.remove("is-demo");
     panels[i].querySelector(".mod-done").hidden = true;
-    hotOf(i).hidden = true;
     stepsOf(i).forEach((li) => li.classList.remove("is-now"));
-    framesOf(i).forEach((f, j) => { f.classList.toggle("is-on", j === 0); f.classList.remove("is-out"); });
+    facesOf(i).forEach((face) => face.classList.remove("is-idle", "is-ping"));
+    show(i, 0, false);
     bars.innerHTML = "";
     caption.textContent = "";
   }
@@ -161,8 +179,8 @@
     if (i !== active) { setActive(i, true); return; }
     if (!demo) { startDemo(i); return; }
     if (event.target.closest(".mod-hot")) { next(); return; }
-    const hot = hotOf(i);
-    if (!hot.hidden) { // tapped beside the spot: show where to tap
+    const hot = hotsOf(i).find((h) => !h.hidden);
+    if (hot) { // tapped beside the spot: show where to tap
       hot.classList.remove("is-nudge"); void hot.offsetWidth; hot.classList.add("is-nudge");
     }
   });
@@ -193,7 +211,7 @@
   });
 
   root.addEventListener("keydown", (event) => {
-    if (!event.target.closest(".mod-tabs, .mod-stage, .mod-controls")) return;
+    if (!event.target.closest(".mod-tabs, .mod-track, .mod-controls")) return;
     if (event.key === "ArrowLeft") { event.preventDefault(); setActive(active - 1, true); }
     if (event.key === "ArrowRight") { event.preventDefault(); setActive(active + 1, true); }
   });
