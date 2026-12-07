@@ -773,6 +773,8 @@ def build_page(page: dict, dict_lang: str, dictionary: dict) -> None:
     html = rewrite_head_locale(html, page, dict_lang)
     html = update_json_ld(html, page, dict_lang, title, desc, dictionary)
     html = replace_lang_switchers(html, page, dict_lang)
+    # EN/PL text has no Cyrillic: skip preloading that font file.
+    html = html.replace('  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>\n', "")
     dest_rel = dest_for(page["uk"], dict_lang)
     dest = ROOT / dest_rel
     dest.parent.mkdir(parents=True, exist_ok=True)
