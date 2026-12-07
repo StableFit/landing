@@ -11,6 +11,9 @@
   const tabs = [...root.querySelectorAll(".mod-tab")];
   const panels = [...root.querySelectorAll(".mod-panel")];
   const bars = root.querySelector(".mod-bars");
+  const caption = root.querySelector(".mod-caption");
+  const stage = root.querySelector(".mod-stage");
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const report = (event, props) => window.sfTrack && window.sfTrack(event, props);
   const nameOf = (i) => phones[i].dataset.module;
   const framesOf = (i) => [...phones[i].querySelectorAll(".mod-frame")];
@@ -50,7 +53,7 @@
     if (i !== active) stopDemo();
     active = i;
     phones.forEach((p, j) => p.classList.toggle("is-active", j === i));
-    tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === i)));
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(j === i)); t.tabIndex = j === i ? 0 : -1; });
     panels.forEach((p, j) => { p.hidden = j !== i; });
     const tabRow = tabs[i].parentElement;
     if (tabRow.scrollWidth > tabRow.clientWidth) {
@@ -79,9 +82,11 @@
     steps.forEach((li, j) => li.classList.toggle("is-now", j === step));
     const hot = hotOf(i);
     const cur = steps[step];
+    caption.textContent = cur ? cur.textContent : "";
     if (cur && cur.dataset.x) {
-      hot.style.left = `${cur.dataset.x}%`;
-      hot.style.top = `${cur.dataset.y}%`;
+      // keep the whole ring inside the screen
+      hot.style.left = `${clamp(Number(cur.dataset.x), 9, 91)}%`;
+      hot.style.top = `${clamp(Number(cur.dataset.y), 5, 95)}%`;
       hot.hidden = false;
     } else {
       hot.hidden = true;
@@ -120,6 +125,9 @@
     panels[i].querySelector(".mod-done").hidden = true;
     show(i, 0);
     schedule();
+    // the phone, the bars and the caption on screen together
+    const r = stage.getBoundingClientRect();
+    if (r.top < 80 || r.bottom + 120 > innerHeight) stage.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     report("demo_start", { module: nameOf(i) });
   };
 
@@ -135,6 +143,7 @@
     stepsOf(i).forEach((li) => li.classList.remove("is-now"));
     framesOf(i).forEach((f, j) => { f.classList.toggle("is-on", j === 0); f.classList.remove("is-out"); });
     bars.innerHTML = "";
+    caption.textContent = "";
   }
 
   // Scroll / swipe picks the module in the middle once the track settles.
@@ -165,7 +174,12 @@
   panels.forEach((panel, i) => {
     panel.querySelector(".mod-try").addEventListener("click", () => startDemo(i));
     panel.querySelector(".mod-again").addEventListener("click", () => startDemo(i));
-    panel.querySelector(".mod-next").addEventListener("click", () => setActive(i + 1, true));
+    const nextBtn = panel.querySelector(".mod-next");
+    if (i === panels.length - 1) { // the last module goes back to the first
+      nextBtn.querySelector(".mod-next-on").hidden = true;
+      nextBtn.querySelector(".mod-next-off").hidden = false;
+    }
+    nextBtn.addEventListener("click", () => setActive(i + 1, true));
     const more = panel.querySelector(".mod-more");
     const details = panel.querySelector(".mod-details");
     more.addEventListener("click", () => {
@@ -179,7 +193,7 @@
   });
 
   root.addEventListener("keydown", (event) => {
-    if (!event.target.closest(".mod-tabs, .mod-stage")) return;
+    if (!event.target.closest(".mod-tabs, .mod-stage, .mod-controls")) return;
     if (event.key === "ArrowLeft") { event.preventDefault(); setActive(active - 1, true); }
     if (event.key === "ArrowRight") { event.preventDefault(); setActive(active + 1, true); }
   });
@@ -198,6 +212,7 @@
   }
 
   phones.forEach((p, i) => p.classList.toggle("is-active", i === 0));
+  tabs.forEach((t, j) => { t.tabIndex = j === 0 ? 0 : -1; });
   paint();
   addEventListener("resize", () => { paint(); scrollToPhone(active); }, { passive: true });
 })();

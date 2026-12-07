@@ -252,7 +252,8 @@
         "again": "Jeszcze raz",
         "doneTitle": "Teraz z prawdziwym klientem",
         "doneText": "Klient demo już czeka w aplikacji. Do 3 klientów za darmo.",
-        "modules": "Moduły StableFit"
+        "modules": "Moduły StableFit",
+        "restart": "Od początku"
       },
       "clients": {
         "title": "Klienci",
@@ -260,7 +261,7 @@
         "s1": "Otwórz klienta z listy",
         "s2": "Pełny obraz klienta na jednym ekranie",
         "d1": "Cel, zdrowie, kontuzje i notatki w karcie",
-        "d2": "Foldery dla grup i siłowni",
+        "d2": "Foldery dla grup i siłowni (Plus)",
         "d3": "Klienta można prowadzić nawet bez jego aplikacji",
         "d4": "Klient demo, żeby wypróbować wszystko od razu"
       },
@@ -268,12 +269,12 @@
         "title": "Treningi",
         "value": "Prowadź trening z klientem albo pozwól mu trenować samemu - wynik widzisz od razu.",
         "s1": "Zacznij trening z klientem",
-        "s2": "Odhacz serię - «Ostatnio» podpowie ciężar",
+        "s2": "Odhacz serię - „Ostatnio” podpowie ciężar (Plus)",
         "s3": "Tak to wygląda u klienta, gdy trenuje sam",
         "s4": "Klient odhacza serie, timer przerwy działa sam",
         "s5": "Widzisz jego trening na żywo",
         "d1": "Kreator: superserie, tabata, RIR, tempo, przerwy",
-        "d2": "«Ostatnio» podpowiada ciężar i powtórzenia",
+        "d2": "„Ostatnio” podpowiada ciężar i powtórzenia (Plus)",
         "d3": "Filmy z techniką do ćwiczeń",
         "d4": "Bez internetu na siłowni wszystko się zapisuje i synchronizuje samo"
       },

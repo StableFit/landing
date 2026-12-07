@@ -252,7 +252,8 @@
         "again": "Again",
         "doneTitle": "Now with a real client",
         "doneText": "A demo client is already waiting in the app. Up to 3 clients for free.",
-        "modules": "StableFit modules"
+        "modules": "StableFit modules",
+        "restart": "Start over"
       },
       "clients": {
         "title": "Clients",
@@ -260,7 +261,7 @@
         "s1": "Open a client from the list",
         "s2": "The whole picture of a client on one screen",
         "d1": "Goal, health, injuries and notes in the card",
-        "d2": "Folders for groups and gyms",
+        "d2": "Folders for groups and gyms (Plus)",
         "d3": "Coach a client even without their app",
         "d4": "A demo client to try everything at once"
       },
@@ -268,12 +269,12 @@
         "title": "Workouts",
         "value": "Run a workout with your client or let them train alone - you see the result right away.",
         "s1": "Start a workout with your client",
-        "s2": "Tick a set - \"Last time\" suggests the weight",
+        "s2": "Tick a set - “Last time” suggests the weight (Plus)",
         "s3": "This is what your client sees when training alone",
         "s4": "The client ticks sets, the rest timer runs by itself",
         "s5": "You see their workout live",
         "d1": "Builder: supersets, tabata, RIR, tempo, rest",
-        "d2": "\"Last time\" suggests weight and reps",
+        "d2": "“Last time” suggests weight and reps (Plus)",
         "d3": "Technique videos for exercises",
         "d4": "No internet in the gym: everything is saved and syncs by itself"
       },
