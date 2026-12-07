@@ -6,6 +6,9 @@
   if (!root) return;
 
   const STEP_MS = 4000;
+  const desk = matchMedia("(min-width: 1024px)");
+  // long captions get more time to be read
+  const stepMs = (li) => Math.max(STEP_MS, li.textContent.length * 75);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const track = root.querySelector(".mod-track");
   const phones = [...root.querySelectorAll(".mod-phone")];
@@ -46,9 +49,9 @@
     return nearest;
   };
 
-  const scrollToPhone = (i) => {
+  const scrollToPhone = (i, instant) => {
     const p = phones[i];
-    track.scrollTo({ left: p.offsetLeft - (track.clientWidth - p.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    track.scrollTo({ left: p.offsetLeft - (track.clientWidth - p.offsetWidth) / 2, behavior: reduce || instant ? "auto" : "smooth" });
   };
 
   const setActive = (i, scroll) => {
@@ -69,7 +72,7 @@
 
   const renderBars = (i, step) => {
     const n = stepsOf(i).length;
-    bars.style.setProperty("--step-ms", `${STEP_MS}ms`);
+    bars.style.setProperty("--step-ms", `${stepMs(stepsOf(i)[step])}ms`);
     bars.innerHTML = Array.from({ length: n }, (_, j) => {
       const cls = j < step || (j === step && j === n - 1) ? "done" : j === step && !reduce ? "now" : "";
       return `<span class="${cls}"><i></i></span>`;
@@ -115,12 +118,19 @@
   const schedule = () => {
     clearTimeout(demo.timer);
     if (reduce || !visible || document.hidden) return;
-    demo.timer = setTimeout(next, STEP_MS);
+    demo.timer = setTimeout(next, stepMs(stepsOf(demo.i)[demo.step]));
   };
 
   const finish = () => {
     clearTimeout(demo.timer);
-    panels[demo.i].querySelector(".mod-done").hidden = false;
+    const done = panels[demo.i].querySelector(".mod-done");
+    done.hidden = false;
+    // keyboard users land on the store links; on mobile the card sits below the phone
+    if (root.contains(document.activeElement) || !desk.matches) {
+      const link = [...done.querySelectorAll("a, button")].find((el) => el.offsetParent);
+      if (link) link.focus({ preventScroll: true });
+    }
+    if (!desk.matches) done.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
     report("demo_complete", { module: nameOf(demo.i) });
   };
 
@@ -143,9 +153,14 @@
     panels[i].querySelector(".mod-done").hidden = true;
     show(i, 0);
     schedule();
-    // the phone, the bars and the caption on screen together
-    const r = track.getBoundingClientRect();
-    if (r.top < 80 || r.bottom + 120 > innerHeight) stage.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    // mobile shrinks the phone while playing (CSS): keep it centred in the turntable
+    if (!desk.matches) scrollToPhone(i, true);
+    const hot = hotsOf(i).find((h) => !h.hidden);
+    if (hot) hot.focus({ preventScroll: true });
+    // the phone, the bars and the caption on screen together; desktop keeps the tabs in view too
+    const target = desk.matches ? tabs[0].parentElement : stage;
+    const r = (desk.matches ? target : track).getBoundingClientRect();
+    if (r.top < 80 || r.bottom + 120 > innerHeight) target.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
     report("demo_start", { module: nameOf(i) });
   };
 
@@ -162,6 +177,7 @@
     show(i, 0, false);
     bars.innerHTML = "";
     caption.textContent = "";
+    if (!desk.matches) { paint(); scrollToPhone(i, true); }
   }
 
   // Scroll / swipe picks the module in the middle once the track settles.

@@ -54,10 +54,9 @@
   display: block; width: max-content; margin: 0 auto 12px; padding: 4px 12px; border-radius: 40px;
   background: #141414; color: var(--sf-muted, #808289); font: 500 13px/18px var(--sf-font);
 }
-.mod-face--k .mod-label { color: #fff; background: var(--sf-coach-1, #5037c8); }
+.mod-phone.is-dual .mod-face:not(.is-idle) .mod-label { color: #fff; background: var(--sf-coach-1, #5037c8); }
 .mod-phone:not(.is-dual) .mod-label { visibility: hidden; }
-.mod-face.is-ping .mod-screen { animation: mod-ping .9s ease-out; }
-@keyframes mod-ping { 0% { box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 0 0 8px rgba(130, 91, 252, .9); } 100% { box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 0 0 40px rgba(130, 91, 252, 0); } }
+@keyframes mod-ping { 0% { box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 0 60px 10px rgba(130, 91, 252, .6); } 100% { box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 0 80px 0 rgba(130, 91, 252, 0); } }
 .mod-screen {
   position: relative; aspect-ratio: 600 / 1304; border-radius: 40px; overflow: hidden; background: #000;
   box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 40px 90px -30px var(--sf-glow, #6341e161);
@@ -169,6 +168,10 @@
   .mod-tab { flex: 0 0 auto; }
   .mod-panels { padding: 0 20px; }
   .mod-screen { border-radius: 32px; }
+  /* while playing, the phone, the bars and the caption fit one screen (even 667 / 740 tall) */
+  .modules.is-playing { --slot: min(62vw, 300px, calc((100svh - 270px) * 600 / 1304)); }
+  .modules.is-playing .mod-track { padding-bottom: 16px; }
+  .modules.is-playing .mod-label { margin-bottom: 8px; }
 }
 
 /* desktop: only the active module, its coach face left, client face right, text in the middle */
@@ -188,12 +191,14 @@
   .mod-face { width: var(--slot); backface-visibility: visible; -webkit-backface-visibility: visible; }
   .mod-face--k { position: static; transform: none; }
   .mod-face.is-idle { opacity: .45; transform: scale(.94); }
+  .mod-face.is-ping .mod-screen { animation: mod-ping .9s ease-out; }
+  .mod-tabs { scroll-margin-top: 100px; }
   .mod-phone:not(.is-dual) .mod-label { visibility: visible; }
   .mod-start { display: none !important; }
-  .mod-controls { order: 3; margin-top: 24px; }
+  .mod-controls { order: 1; margin: 16px 0 24px; }
   .mod-caption { order: 0; max-width: none; min-height: 0; margin: 0; font: 600 22px/30px var(--sf-font); }
   .modules:not(.is-playing) .mod-caption { display: none; }
-  .mod-panels { order: 1; margin: 0; max-width: none; }
+  .mod-panels { order: 2; margin: 0; max-width: none; }
   .modules.is-playing .mod-panel .mod-title, .modules.is-playing .mod-panel .mod-value { display: none; }
   .mod-bars { width: 200px; }
 }

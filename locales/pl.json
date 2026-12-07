@@ -274,16 +274,16 @@
         "d2": "„Ostatnio” podpowiada ciężar i powtórzenia (Plus)",
         "d3": "Filmy z techniką do ćwiczeń",
         "d4": "Bez internetu na siłowni wszystko się zapisuje i synchronizuje samo",
-        "s1": "Klient zaczyna trening, kiedy mu pasuje",
+        "s1": "Klient zaczyna trening, kiedy chce",
         "s2": "Klient odhacza serie, timer przerwy działa sam",
-        "s3": "Od razu widzisz: właśnie trenuje",
+        "s3": "Od razu widzisz: klient właśnie trenuje",
         "s4": "Otwórz - każda seria na żywo, „Ostatnio” podpowie ciężar (Plus)"
       },
       "nutrition": {
         "title": "Odżywianie",
         "value": "Klient zapisuje jedzenie, ty widzisz kalorie i makro względem normy.",
         "s1": "Klient dodaje posiłek",
-        "s2": "Widzisz jego dzień i normę",
+        "s2": "Widzisz dzień klienta i normę",
         "d1": "Norma kalorii i makro od ciebie",
         "d2": "Dziennik klienta dzień po dniu",
         "d3": "Jedzenie ze zdjęcia, kodu kreskowego lub ręcznie",
@@ -307,7 +307,7 @@
         "d3": "Przypięte wiadomości",
         "d4": "Czaty grupowe",
         "s1": "Odsłuchaj głosówkę od klienta",
-        "s2": "Odpowiadaj na konkretny posiłek lub ćwiczenie - klient widzi, o co chodzi"
+        "s2": "Klient widzi, na jaki posiłek lub ćwiczenie odpowiadasz"
       },
       "surveys": {
         "title": "Ankiety",
