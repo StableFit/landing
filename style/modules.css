@@ -1,0 +1,134 @@
+/* «Додаток зсередини»: module turntable + tap-through storyboards of real app screens. */
+.modules { --slot: clamp(220px, 62vw, 300px); --gap: 28px; --accent: var(--sf-coach-2, #825bfc); }
+.modules-wrp { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.modules .section-content { margin-bottom: 32px; }
+
+.mod-tabs {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  max-width: 100%; margin-bottom: 32px;
+}
+.mod-tab {
+  border: 0; border-radius: 40px; padding: 9px 16px;
+  background: #141414; color: var(--sf-muted, #808289);
+  font: 500 15px/20px var(--sf-font); cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.mod-tab:hover { color: #fff; }
+.mod-tab[aria-selected="true"] { background: var(--sf-coach-1, #5037c8); color: #fff; }
+
+.mod-stage { position: relative; width: 100%; }
+.mod-track {
+  display: flex; gap: var(--gap); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 24px calc(50% - var(--slot) / 2) 40px;
+}
+.mod-track::-webkit-scrollbar { display: none; }
+.mod-phone {
+  flex: 0 0 var(--slot); scroll-snap-align: center; cursor: pointer;
+  transform: scale(var(--s, 1)); opacity: var(--o, 1); transform-origin: 50% 60%;
+  will-change: transform, opacity;
+}
+.mod-phone.is-active { cursor: default; }
+.mod-screen {
+  position: relative; aspect-ratio: 600 / 1304; border-radius: 40px; overflow: hidden; background: #000;
+  box-shadow: 0 0 0 7px #1b1b1e, 0 0 0 8px rgba(255, 255, 255, .08), 0 40px 90px -30px var(--sf-glow, #6341e161);
+}
+.mod-frame {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: translateX(22%);
+  transition: transform .45s cubic-bezier(.2, .9, .3, 1), opacity .3s ease;
+}
+.mod-frame.is-on { opacity: 1; transform: none; }
+.mod-frame.is-out { opacity: 0; transform: translateX(-10%); }
+
+.mod-hot {
+  position: absolute; width: 52px; height: 52px; margin: -26px 0 0 -26px; padding: 0;
+  border-radius: 50%; border: 2px solid #fff; background: rgba(130, 91, 252, .35); cursor: pointer;
+}
+.mod-hot::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #fff;
+  animation: mod-pulse 1.4s ease-out infinite;
+}
+.mod-hot.is-nudge { animation: mod-nudge .5s ease; }
+@keyframes mod-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes mod-nudge { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.25); } }
+
+.mod-arrow {
+  position: absolute; top: calc(50% - 28px); z-index: 2; width: 48px; height: 48px;
+  display: none; align-items: center; justify-content: center;
+  border: 1px solid var(--sf-border, rgba(255, 255, 255, .08)); border-radius: 50%;
+  background: #141414; color: #fff; cursor: pointer;
+}
+.mod-arrow:hover { background: #1f1f1f; }
+.mod-arrow--prev { left: max(8px, calc(50% - var(--slot) * 1.5 - var(--gap) - 72px)); }
+.mod-arrow--next { right: max(8px, calc(50% - var(--slot) * 1.5 - var(--gap) - 72px)); }
+
+.mod-bars {
+  display: flex; gap: 4px; width: var(--slot); margin: 0 auto; height: 3px; visibility: hidden;
+}
+.modules.is-playing .mod-bars { visibility: visible; }
+.mod-bars span { flex: 1; border-radius: 2px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.mod-bars i { display: block; height: 100%; width: 0; background: #fff; }
+.mod-bars .done i { width: 100%; }
+.mod-bars .now i { animation: mod-fill var(--step-ms, 4s) linear forwards; }
+.mod-bars.is-paused .now i { animation-play-state: paused; }
+@keyframes mod-fill { to { width: 100%; } }
+
+.mod-panels { width: 100%; max-width: 560px; margin: 24px auto 0; text-align: center; }
+.mod-title { font: 600 24px/32px var(--sf-font); color: #fff; margin: 0 0 8px; }
+.mod-value { font: 400 16px/24px var(--sf-font); color: var(--sf-muted, #808289); margin: 0 0 20px; }
+.mod-steps {
+  counter-reset: step; display: inline-flex; flex-direction: column; gap: 8px;
+  text-align: left; margin: 0 0 24px; padding: 0;
+}
+.mod-steps li {
+  counter-increment: step; display: flex; gap: 12px; align-items: flex-start;
+  font: 400 15px/22px var(--sf-font); color: var(--sf-muted, #808289); transition: color .2s ease;
+}
+.mod-steps li::before {
+  content: counter(step); flex: 0 0 22px; height: 22px; border-radius: 50%;
+  background: #141414; color: #fff; font: 600 12px/22px var(--sf-font); text-align: center;
+  transition: background-color .2s ease;
+}
+.mod-panel.is-demo .mod-steps li.is-now { color: #fff; }
+.mod-panel.is-demo .mod-steps li.is-now::before { background: var(--sf-coach-1, #5037c8); }
+
+.mod-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.mod-panel.is-demo .mod-actions { display: none; }
+.mod-try { padding: 14px 28px; font: 600 16px/20px var(--sf-font); cursor: pointer; }
+.mod-more, .mod-again, .mod-next {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .16); border-radius: 40px; background: transparent;
+  color: #fff; font: 500 16px/20px var(--sf-font);
+}
+.mod-more:hover, .mod-again:hover, .mod-next:hover { background: #141414; }
+.mod-details { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin: 20px auto 0; text-align: left; color: #fff; }
+.mod-details[hidden] { display: none; }
+
+.mod-done { margin-top: 8px; padding: 20px; border-radius: 24px; background: #141414; }
+.mod-done-title { font: 600 20px/28px var(--sf-font); color: #fff; margin: 0 0 4px; }
+.mod-done-text { font: 400 15px/22px var(--sf-font); color: var(--sf-muted, #808289); margin: 0 0 16px; }
+.mod-done-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.mod-store { display: inline-flex; align-items: center; padding: 13px 24px; font: 600 16px/20px var(--sf-font); }
+.os-ios .mod-store--android, .os-android .mod-store--ios { display: none; }
+
+.modules :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (min-width: 1024px) {
+  .mod-arrow { display: inline-flex; }
+}
+
+@media (max-width: 1023px) {
+  .modules .container { width: 100%; padding: 0; }
+  .modules .section-content { width: 100%; padding: 0 20px; }
+  .mod-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 20px; width: 100%; }
+  .mod-tabs::-webkit-scrollbar { display: none; }
+  .mod-tab { flex: 0 0 auto; }
+  .mod-panels { padding: 0 20px; }
+  .mod-screen { border-radius: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mod-frame, .mod-tab, .mod-steps li { transition: none; }
+  .mod-hot::after, .mod-hot.is-nudge, .mod-bars .now i { animation: none; }
+}

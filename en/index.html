@@ -65,6 +65,7 @@
   <link rel="stylesheet" href="/style/normalize.css">
   <link rel="stylesheet" href="/style/style.css">
   <link rel="stylesheet" href="/style/adaptive.css">
+  <link rel="stylesheet" href="/style/modules.css?v=20261207">
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -505,6 +506,287 @@
       </div>
     </section>
 
+    <section class="modules" id="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <div class="modules-wrp section-wrp">
+          <div class="section-content">
+            <div class="section-name" data-i18n="coach.modules.sectionName">Inside the app</div>
+            <h2 class="page-heading" id="modules-title">
+              <span class="gradient-title" data-i18n="coach.modules.gradientTitle">Swipe the modules</span>
+              <span class="section-title" data-i18n="coach.modules.sectionTitle">and tap through</span>
+            </h2>
+            <div class="section-description" data-i18n="coach.modules.description">Real StableFit screens. Pick a module and walk through it in half a minute.</div>
+          </div>
+          <div class="mod-tabs" role="tablist" aria-label="StableFit modules" data-i18n-aria="coach.modules.ui.modules">
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-clients" aria-controls="mod-panel-clients" aria-selected="true" data-index="0" data-i18n="coach.modules.clients.title">Clients</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-workouts" aria-controls="mod-panel-workouts" aria-selected="false" data-index="1" data-i18n="coach.modules.workouts.title">Workouts</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-nutrition" aria-controls="mod-panel-nutrition" aria-selected="false" data-index="2" data-i18n="coach.modules.nutrition.title">Nutrition</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-progress" aria-controls="mod-panel-progress" aria-selected="false" data-index="3" data-i18n="coach.modules.progress.title">Measurements and progress</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-chat" aria-controls="mod-panel-chat" aria-selected="false" data-index="4" data-i18n="coach.modules.chat.title">Chat</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-surveys" aria-controls="mod-panel-surveys" aria-selected="false" data-index="5" data-i18n="coach.modules.surveys.title">Surveys</button>
+            <button class="mod-tab" type="button" role="tab" id="mod-tab-finance" aria-controls="mod-panel-finance" aria-selected="false" data-index="6" data-i18n="coach.modules.finance.title">Finance</button>
+          </div>
+          <div class="mod-stage">
+            <button class="mod-arrow mod-arrow--prev" type="button" aria-label="Previous module" data-i18n-aria="coach.modules.ui.prev"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div class="mod-track">
+              <div class="mod-phone" data-module="clients" data-index="0">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/01_coach_clients.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Open a client from the list" data-i18n-alt="coach.modules.clients.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/02_coach_client_overview.webp" width="600" height="1304" decoding="async" alt="The whole picture of a client on one screen" data-i18n-alt="coach.modules.clients.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="workouts" data-index="1">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/03_coach_client_workouts.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Start a workout with your client" data-i18n-alt="coach.modules.workouts.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/04_coach_workout_run.webp" width="600" height="1304" decoding="async" alt="Tick a set - &quot;Last time&quot; suggests the weight" data-i18n-alt="coach.modules.workouts.s2">
+                  <img class="mod-frame" data-src="/assets/images/demo/13_client_home.webp" width="600" height="1304" decoding="async" alt="This is what your client sees when training alone" data-i18n-alt="coach.modules.workouts.s3">
+                  <img class="mod-frame" data-src="/assets/images/demo/14_client_workout_run.webp" width="600" height="1304" decoding="async" alt="The client ticks sets, the rest timer runs by itself" data-i18n-alt="coach.modules.workouts.s4">
+                  <img class="mod-frame" data-src="/assets/images/demo/05_coach_workout_live.webp" width="600" height="1304" decoding="async" alt="You see their workout live" data-i18n-alt="coach.modules.workouts.s5">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="nutrition" data-index="2">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/16_client_nutrition.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Your client adds a meal" data-i18n-alt="coach.modules.nutrition.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/09_coach_client_nutrition.webp" width="600" height="1304" decoding="async" alt="You see their day and the target" data-i18n-alt="coach.modules.nutrition.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="progress" data-index="3">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/15_client_progress.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Your client adds new measurements" data-i18n-alt="coach.modules.progress.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/07_coach_measurements.webp" width="600" height="1304" decoding="async" alt="You see how far they are to the goal" data-i18n-alt="coach.modules.progress.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="chat" data-index="4">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/12_coach_chat.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Listen to a voice message from your client" data-i18n-alt="coach.modules.chat.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/12b_coach_chat_quotes.webp" width="600" height="1304" decoding="async" alt="Reply to a specific meal or exercise" data-i18n-alt="coach.modules.chat.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="surveys" data-index="5">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/02_coach_client_overview.webp" loading="lazy" width="600" height="1304" decoding="async" alt="Open the client&#x27;s surveys" data-i18n-alt="coach.modules.surveys.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/06_coach_survey_answers.webp" width="600" height="1304" decoding="async" alt="The client&#x27;s answers before the start" data-i18n-alt="coach.modules.surveys.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+              <div class="mod-phone" data-module="finance" data-index="6">
+                <div class="mod-screen">
+                  <img class="mod-frame is-on" src="/assets/images/demo/10_coach_finance.webp" loading="lazy" width="600" height="1304" decoding="async" alt="See who is waiting to pay" data-i18n-alt="coach.modules.finance.s1">
+                  <img class="mod-frame" data-src="/assets/images/demo/08_coach_client_finance.webp" width="600" height="1304" decoding="async" alt="The client&#x27;s package and payment status" data-i18n-alt="coach.modules.finance.s2">
+                  <button class="mod-hot" type="button" hidden aria-label="Next" data-i18n-aria="coach.modules.ui.next"></button>
+                </div>
+              </div>
+            </div>
+            <button class="mod-arrow mod-arrow--next" type="button" aria-label="Next module" data-i18n-aria="coach.modules.ui.nextModule"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <div class="mod-bars" aria-hidden="true"></div>
+          <div class="mod-panels">
+            <div class="mod-panel" id="mod-panel-clients" role="tabpanel" aria-labelledby="mod-tab-clients">
+              <h3 class="mod-title" data-i18n="coach.modules.clients.title">Clients</h3>
+              <p class="mod-value" data-i18n="coach.modules.clients.value">All clients in one list: who trains, who falls behind, who needs a reply.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="45" data-y="55" data-i18n="coach.modules.clients.s1">Open a client from the list</li>
+                <li data-i18n="coach.modules.clients.s2">The whole picture of a client on one screen</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-clients"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-clients" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.clients.d1">Goal, health, injuries and notes in the card</li>
+                <li class="cart-list-item" data-i18n="coach.modules.clients.d2">Folders for groups and gyms</li>
+                <li class="cart-list-item" data-i18n="coach.modules.clients.d3">Coach a client even without their app</li>
+                <li class="cart-list-item" data-i18n="coach.modules.clients.d4">A demo client to try everything at once</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_clients">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_clients">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-workouts" role="tabpanel" aria-labelledby="mod-tab-workouts" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.workouts.title">Workouts</h3>
+              <p class="mod-value" data-i18n="coach.modules.workouts.value">Run a workout with your client or let them train alone - you see the result right away.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="78" data-y="56" data-i18n="coach.modules.workouts.s1">Start a workout with your client</li>
+                <li data-x="93" data-y="70.5" data-i18n="coach.modules.workouts.s2">Tick a set - &quot;Last time&quot; suggests the weight</li>
+                <li data-x="50" data-y="34.5" data-i18n="coach.modules.workouts.s3">This is what your client sees when training alone</li>
+                <li data-x="50" data-y="92" data-i18n="coach.modules.workouts.s4">The client ticks sets, the rest timer runs by itself</li>
+                <li data-i18n="coach.modules.workouts.s5">You see their workout live</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-workouts"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-workouts" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.workouts.d1">Builder: supersets, tabata, RIR, tempo, rest</li>
+                <li class="cart-list-item" data-i18n="coach.modules.workouts.d2">&quot;Last time&quot; suggests weight and reps</li>
+                <li class="cart-list-item" data-i18n="coach.modules.workouts.d3">Technique videos for exercises</li>
+                <li class="cart-list-item" data-i18n="coach.modules.workouts.d4">No internet in the gym: everything is saved and syncs by itself</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_workouts">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_workouts">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-nutrition" role="tabpanel" aria-labelledby="mod-tab-nutrition" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.nutrition.title">Nutrition</h3>
+              <p class="mod-value" data-i18n="coach.modules.nutrition.value">Your client logs food, you see calories and macros against the target.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="87" data-y="68" data-i18n="coach.modules.nutrition.s1">Your client adds a meal</li>
+                <li data-i18n="coach.modules.nutrition.s2">You see their day and the target</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-nutrition"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-nutrition" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.nutrition.d1">Calorie and macro targets from you</li>
+                <li class="cart-list-item" data-i18n="coach.modules.nutrition.d2">The client&#x27;s food diary by day</li>
+                <li class="cart-list-item" data-i18n="coach.modules.nutrition.d3">Log food by photo, barcode or by hand</li>
+                <li class="cart-list-item" data-i18n="coach.modules.nutrition.d4">Reply to a specific meal in chat</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_nutrition">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_nutrition">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-progress" role="tabpanel" aria-labelledby="mod-tab-progress" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.progress.title">Measurements and progress</h3>
+              <p class="mod-value" data-i18n="coach.modules.progress.value">Weight, body measurements and photos with charts - your client sees the result.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="87" data-y="12" data-i18n="coach.modules.progress.s1">Your client adds new measurements</li>
+                <li data-i18n="coach.modules.progress.s2">You see how far they are to the goal</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-progress"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-progress" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.progress.d1">9 measurements and before / after photos</li>
+                <li class="cart-list-item" data-i18n="coach.modules.progress.d2">Body map with measurements by zone</li>
+                <li class="cart-list-item" data-i18n="coach.modules.progress.d3">Forecast to the goal weight (Plus)</li>
+                <li class="cart-list-item" data-i18n="coach.modules.progress.d4">Measurement reminders for the client</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_progress">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_progress">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-chat" role="tabpanel" aria-labelledby="mod-tab-chat" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.chat.title">Chat</h3>
+              <p class="mod-value" data-i18n="coach.modules.chat.value">Voice, video notes and replies to a specific meal or exercise.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="11.6" data-y="57" data-i18n="coach.modules.chat.s1">Listen to a voice message from your client</li>
+                <li data-i18n="coach.modules.chat.s2">Reply to a specific meal or exercise</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-chat"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-chat" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.chat.d1">Voice and video notes</li>
+                <li class="cart-list-item" data-i18n="coach.modules.chat.d2">Reply to a meal or an exercise</li>
+                <li class="cart-list-item" data-i18n="coach.modules.chat.d3">Pinned messages</li>
+                <li class="cart-list-item" data-i18n="coach.modules.chat.d4">Group chats</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_chat">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_chat">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-surveys" role="tabpanel" aria-labelledby="mod-tab-surveys" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.surveys.title">Surveys</h3>
+              <p class="mod-value" data-i18n="coach.modules.surveys.value">An intro survey before the start: goal, limitations, favourite exercises.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="50" data-y="30" data-i18n="coach.modules.surveys.s1">Open the client&#x27;s surveys</li>
+                <li data-i18n="coach.modules.surveys.s2">The client&#x27;s answers before the start</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-surveys"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-surveys" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.surveys.d1">Your own surveys with different question types</li>
+                <li class="cart-list-item" data-i18n="coach.modules.surveys.d2">Answers stay in the client&#x27;s card</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_surveys">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_surveys">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+            <div class="mod-panel" id="mod-panel-finance" role="tabpanel" aria-labelledby="mod-tab-finance" hidden>
+              <h3 class="mod-title" data-i18n="coach.modules.finance.title">Finance</h3>
+              <p class="mod-value" data-i18n="coach.modules.finance.value">Client packages, payments and debts without spreadsheets.</p>
+              <ol class="mod-steps" aria-live="polite">
+                <li data-x="50" data-y="68" data-i18n="coach.modules.finance.s1">See who is waiting to pay</li>
+                <li data-i18n="coach.modules.finance.s2">The client&#x27;s package and payment status</li>
+              </ol>
+              <div class="mod-actions">
+                <button class="mod-try btn" type="button" data-i18n="coach.modules.ui.try">Try it</button>
+                <button class="mod-more" type="button" aria-expanded="false" aria-controls="mod-more-finance"><span class="mod-more-on" data-i18n="coach.modules.ui.more">Details</span><span class="mod-more-off" data-i18n="coach.modules.ui.less" hidden>Hide</span></button>
+              </div>
+              <ul class="mod-details cart-list cart-list--checks" id="mod-more-finance" hidden>
+                <li class="cart-list-item" data-i18n="coach.modules.finance.d1">Packages and plans for clients</li>
+                <li class="cart-list-item" data-i18n="coach.modules.finance.d2">Who is waiting to pay, who is overdue</li>
+                <li class="cart-list-item" data-i18n="coach.modules.finance.d3">Monthly income in different currencies</li>
+              </ul>
+              <div class="mod-done" hidden>
+                <p class="mod-done-title" data-i18n="coach.modules.ui.doneTitle">Now with a real client</p>
+                <p class="mod-done-text" data-i18n="coach.modules.ui.doneText">A demo client is already waiting in the app. Up to 3 clients for free.</p>
+                <div class="mod-done-actions">
+                  <a class="mod-store mod-store--ios btn" href="https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178" target="_blank" rel="noopener" data-place="demo_finance">App Store</a>
+                  <a class="mod-store mod-store--android btn" href="https://play.google.com/store/apps/details?id=com.fit.stable.pro" target="_blank" rel="noopener" data-place="demo_finance">Google Play</a>
+                  <button class="mod-again" type="button"><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="coach.modules.ui.again">Again</span></button>
+                  <button class="mod-next" type="button"><span data-i18n="coach.modules.ui.nextModule">Next module</span><svg class="mod-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="features">
       <div class="container">
         <div class="features-wrp section-wrp">
@@ -592,1001 +874,6 @@
                   data-i18n="coach.features.withItems.item5"
                 >Built-in chat</li>
               </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="functionality">
-      <div class="container">
-        <div class="functionality-wrp section-wrp">
-          <div class="section-content">
-            <div
-              class="section-name"
-              data-i18n="coach.functionality.sectionName"
-            >Key features</div>
-            <h2 class="page-heading">
-              <span
-                class="gradient-title"
-                data-i18n="coach.functionality.gradientTitle"
-              >Everything needed</span>
-              <span
-                class="section-title"
-                data-i18n="coach.functionality.sectionTitle"
-              >for a personal trainer</span>
-            </h2>
-            <div
-              class="section-description description-functionality"
-              data-i18n="coach.functionality.description"
-            >StableFit combines the functionality of several apps and significantly speeds up and simplifies coaches&#x27; work.</div>
-          </div>
-          <div class="f-slider-wrp">
-            <div
-              class="f-slider-item"
-              data-f-slider-scroll-sync
-            >
-              <div class="content-left">
-                <div
-                  class="f-slider-accordion"
-                  data-f-slider-accordion
-                >
-                  <div class="f-slider-accordion-item is-open">
-                    <button
-                      type="button"
-                      class="f-slider-accordion-trigger"
-                      aria-expanded="true"
-                      id="f-acc-trigger-1"
-                      aria-controls="f-acc-panel-1"
-                    >
-                      <span class="f-slider-title">
-                        <img
-                          loading="lazy"
-                          class="f-slider-title-icon"
-                          src="/assets/icons/manage_clients_icon.svg"
-                          alt=""
-                          width="20"
-                          height="20"
-                        >
-                        <span
-                          class="f-slider-title-text"
-                          data-i18n="coach.functionality.items.clients.title"
-                        >Client management</span>
-                      </span>
-                      <span
-                        class="f-slider-accordion-chevron"
-                        aria-hidden="true"
-                      ></span>
-                    </button>
-                    <div
-                      class="f-slider-accordion-panel"
-                      id="f-acc-panel-1"
-                      role="region"
-                      aria-labelledby="f-acc-trigger-1"
-                    >
-                      <div class="f-slider-accordion-panel-inner">
-                        <div class="f-slider-description">
-                          <div
-                            class="f-slider-description-text"
-                            data-i18n="coach.functionality.items.clients.description"
-                          >Keep all client information in one place and manage it easily. Add new clients, record key data, and keep personal notes.</div>
-                          <ul class="cart-list cart-list--checks">
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.clients.points.item1"
-                            >Full client list</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.clients.points.item2"
-                            >Personal information and goals</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.clients.points.item3"
-                            >Health and injury data</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.clients.points.item4"
-                            >Individual notes</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="f-slider-accordion-item">
-                    <button
-                      type="button"
-                      class="f-slider-accordion-trigger"
-                      aria-expanded="false"
-                      id="f-acc-trigger-2"
-                      aria-controls="f-acc-panel-2"
-                    >
-                      <span class="f-slider-title">
-                        <img
-                          loading="lazy"
-                          class="f-slider-title-icon"
-                          src="/assets/icons/train-lib-icon.svg"
-                          alt=""
-                          width="20"
-                          height="20"
-                        >
-                        <span
-                          class="f-slider-title-text"
-                          data-i18n="coach.functionality.items.workouts.title"
-                        >Workout library</span>
-                      </span>
-                      <span
-                        class="f-slider-accordion-chevron"
-                        aria-hidden="true"
-                      ></span>
-                    </button>
-                    <div
-                      class="f-slider-accordion-panel"
-                      id="f-acc-panel-2"
-                      role="region"
-                      aria-labelledby="f-acc-trigger-2"
-                    >
-                      <div class="f-slider-accordion-panel-inner">
-                        <div class="f-slider-description">
-                          <div
-                            class="f-slider-description-text"
-                            data-i18n="coach.functionality.items.workouts.description"
-                          >Use ready-made workouts from the app, adapt them to your goals, or create your own from scratch. Build individual plans for clients and track completion.</div>
-                          <ul class="cart-list cart-list--checks">
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.workouts.points.item1"
-                            >Ready-made workouts in the app</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.workouts.points.item2"
-                            >Edit and create your own programs</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.workouts.points.item3"
-                            >Individual plans for clients</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.workouts.points.item4"
-                            >View completed workouts</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="f-slider-accordion-item">
-                    <button
-                      type="button"
-                      class="f-slider-accordion-trigger"
-                      aria-expanded="false"
-                      id="f-acc-trigger-3"
-                      aria-controls="f-acc-panel-3"
-                    >
-                      <span class="f-slider-title">
-                        <img
-                          loading="lazy"
-                          class="f-slider-title-icon"
-                          src="/assets/icons/progress-icon.svg"
-                          alt=""
-                          width="20"
-                          height="20"
-                        >
-                        <span
-                          class="f-slider-title-text"
-                          data-i18n="coach.functionality.items.nutrition.title"
-                        >Progress tracking</span>
-                      </span>
-                      <span
-                        class="f-slider-accordion-chevron"
-                        aria-hidden="true"
-                      ></span>
-                    </button>
-                    <div
-                      class="f-slider-accordion-panel"
-                      id="f-acc-panel-3"
-                      role="region"
-                      aria-labelledby="f-acc-trigger-3"
-                    >
-                      <div class="f-slider-accordion-panel-inner">
-                        <div class="f-slider-description">
-                          <div
-                            class="f-slider-description-text"
-                            data-i18n="coach.functionality.items.nutrition.description"
-                          >Track clients’ results over time. Review changes in weight and measurements they enter in the app, and the reminder system will help clients update data regularly.</div>
-                          <ul class="cart-list cart-list--checks">
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.nutrition.points.item1"
-                            >Weight and measurement trends</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.nutrition.points.item2"
-                            >Before/after photos for visual progress tracking</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.nutrition.points.item3"
-                            >Automatic measurement reminders</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="f-slider-accordion-item">
-                    <button
-                      type="button"
-                      class="f-slider-accordion-trigger"
-                      aria-expanded="false"
-                      id="f-acc-trigger-4"
-                      aria-controls="f-acc-panel-4"
-                    >
-                      <span class="f-slider-title">
-                        <img
-                          loading="lazy"
-                          class="f-slider-title-icon"
-                          src="/assets/icons/monitoring-icon.svg"
-                          alt=""
-                          width="20"
-                          height="20"
-                        >
-                        <span
-                          class="f-slider-title-text"
-                          data-i18n="coach.functionality.items.analytics.title"
-                        >Nutrition monitoring</span>
-                      </span>
-                      <span
-                        class="f-slider-accordion-chevron"
-                        aria-hidden="true"
-                      ></span>
-                    </button>
-                    <div
-                      class="f-slider-accordion-panel"
-                      id="f-acc-panel-4"
-                      role="region"
-                      aria-labelledby="f-acc-trigger-4"
-                    >
-                      <div class="f-slider-accordion-panel-inner">
-                        <div class="f-slider-description">
-                          <div
-                            class="f-slider-description-text"
-                            data-i18n="coach.functionality.items.analytics.description"
-                          >Monitor clients’ diet without extra check-ins. Review meals, analyze calories, and nutrient balance.</div>
-                          <ul class="cart-list cart-list--checks">
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.analytics.points.item1"
-                            >Automatic calorie &amp; macros targets based on client data and goals</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.analytics.points.item2"
-                            >Clients can easily track meals (manual, photo, or barcode)</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.analytics.points.item3"
-                            >AI-powered calorie and macro calculation for foods</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.analytics.points.item4"
-                            >Macros monitoring</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="f-slider-accordion-item">
-                    <button
-                      type="button"
-                      class="f-slider-accordion-trigger"
-                      aria-expanded="false"
-                      id="f-acc-trigger-5"
-                      aria-controls="f-acc-panel-5"
-                    >
-                      <span class="f-slider-title">
-                        <img
-                          loading="lazy"
-                          class="f-slider-title-icon"
-                          src="/assets/icons/communicate-icon.svg"
-                          alt=""
-                          width="20"
-                          height="20"
-                        >
-                        <span
-                          class="f-slider-title-text"
-                          data-i18n="coach.functionality.items.communication.title"
-                        >Easy communication</span>
-                      </span>
-                      <span
-                        class="f-slider-accordion-chevron"
-                        aria-hidden="true"
-                      ></span>
-                    </button>
-                    <div
-                      class="f-slider-accordion-panel"
-                      id="f-acc-panel-5"
-                      role="region"
-                      aria-labelledby="f-acc-trigger-5"
-                    >
-                      <div class="f-slider-accordion-panel-inner">
-                        <div class="f-slider-description">
-                          <div
-                            class="f-slider-description-text"
-                            data-i18n="coach.functionality.items.communication.description"
-                          >Chat with clients directly in the app. All communication is in one place - without switching between different messengers.</div>
-                          <ul class="cart-list cart-list--checks">
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.communication.points.item1"
-                            >Chat with clients in one app</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.communication.points.item2"
-                            >Fast and convenient communication</li>
-                            <li
-                              class="cart-list-item"
-                              data-i18n="coach.functionality.items.communication.points.item3"
-                            >All conversations at hand</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="content-right">
-                <div class="content-right-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-1-l.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-1-r.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                </div>
-                <div class="content-right-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-2-l.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-2-r.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                </div>
-                <div class="content-right-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-3-l.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-3-r.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                </div>
-                <div class="content-right-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-4.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                </div>
-                <div class="content-right-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/ch/slider/sl-5.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    width="280"
-                    height="570"
-                  >
-                </div>
-              </div>
-              <div class="f-slider-mobile-layout">
-                <article class="f-slider-mobile-item">
-                  <span class="f-slider-title">
-                    <img 
-                      loading="lazy" 
-                      class="f-slider-title-icon" 
-                      src="/assets/icons/manage_clients_icon.svg" 
-                      alt="" 
-                      width="20" 
-                      height="20"
-                    >
-                    <span 
-                      class="f-slider-title-text" 
-                      data-i18n="coach.functionality.items.clients.title"
-                    >Client management</span>
-                  </span>
-                  <div class="f-slider-description">
-                    <div 
-                      class="f-slider-description-text" 
-                      data-i18n="coach.functionality.items.clients.description"
-                    >Keep all client information in one place and manage it easily. Add new clients, record key data, and keep personal notes.</div>
-                    <ul class="cart-list cart-list--checks">
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.clients.points.item1"
-                      >Full client list</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.clients.points.item2"
-                      >Personal information and goals</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.clients.points.item3"
-                      >Health and injury data</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.clients.points.item4"
-                      >Individual notes</li>
-                    </ul>
-                  </div>
-                  <div class="content-right-image-wrp">
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-1-l.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-1-r.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                  </div>
-                </article>
-                <article class="f-slider-mobile-item">
-                  <span class="f-slider-title">
-                    <img 
-                      loading="lazy" 
-                      class="f-slider-title-icon" 
-                      src="/assets/icons/train-lib-icon.svg" 
-                      alt="" 
-                      width="20" 
-                      height="20"
-                    >
-                    <span 
-                      class="f-slider-title-text" 
-                      data-i18n="coach.functionality.items.workouts.title"
-                    >Workout library</span>
-                  </span>
-                  <div class="f-slider-description">
-                    <div 
-                      class="f-slider-description-text" 
-                      data-i18n="coach.functionality.items.workouts.description"
-                    >Use ready-made workouts from the app, adapt them to your goals, or create your own from scratch. Build individual plans for clients and track completion.</div>
-                    <ul class="cart-list cart-list--checks">
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.workouts.points.item1"
-                      >Ready-made workouts in the app</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.workouts.points.item2"
-                      >Edit and create your own programs</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.workouts.points.item3"
-                      >Individual plans for clients</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.workouts.points.item4"
-                      >View completed workouts</li>
-                    </ul>
-                  </div>
-                  <div class="content-right-image-wrp">
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-2-l.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-2-r.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                  </div>
-                </article>
-                <article class="f-slider-mobile-item">
-                  <span class="f-slider-title">
-                    <img 
-                      loading="lazy" 
-                      class="f-slider-title-icon" 
-                      src="/assets/icons/progress-icon.svg" 
-                      alt="" 
-                      width="20" 
-                      height="20"
-                    >
-                    <span 
-                      class="f-slider-title-text" 
-                      data-i18n="coach.functionality.items.nutrition.title"
-                    >Progress tracking</span>
-                  </span>
-                  <div class="f-slider-description">
-                    <div 
-                      class="f-slider-description-text" 
-                      data-i18n="coach.functionality.items.nutrition.description"
-                    >Track clients’ results over time. Review changes in weight and measurements they enter in the app, and the reminder system will help clients update data regularly.</div>
-                    <ul class="cart-list cart-list--checks">
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.nutrition.points.item1"
-                      >Weight and measurement trends</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.nutrition.points.item2"
-                      >Before/after photos for visual progress tracking</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.nutrition.points.item3"
-                      >Automatic measurement reminders</li>
-                    </ul>
-                  </div>
-                  <div class="content-right-image-wrp">
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-3-l.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-3-r.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                  </div>
-                </article>
-                <article class="f-slider-mobile-item">
-                  <span class="f-slider-title">
-                    <img 
-                      loading="lazy" 
-                      class="f-slider-title-icon" 
-                      src="/assets/icons/monitoring-icon.svg" 
-                      alt="" 
-                      width="20" 
-                      height="20"
-                    >
-                    <span 
-                      class="f-slider-title-text" 
-                      data-i18n="coach.functionality.items.analytics.title"
-                    >Nutrition monitoring</span>
-                  </span>
-                  <div class="f-slider-description">
-                    <div 
-                      class="f-slider-description-text" 
-                      data-i18n="coach.functionality.items.analytics.description"
-                    >Monitor clients’ diet without extra check-ins. Review meals, analyze calories, and nutrient balance.</div>
-                    <ul class="cart-list cart-list--checks">
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.analytics.points.item1"
-                      >Automatic calorie &amp; macros targets based on client data and goals</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.analytics.points.item2"
-                      >Clients can easily track meals (manual, photo, or barcode)</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.analytics.points.item3"
-                      >AI-powered calorie and macro calculation for foods</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.analytics.points.item4"
-                      >Macros monitoring</li>
-                    </ul>
-                  </div>
-                  <div class="content-right-image-wrp">
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-4.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                  </div>
-                </article>
-                <article class="f-slider-mobile-item">
-                  <span class="f-slider-title">
-                    <img 
-                      loading="lazy" 
-                      class="f-slider-title-icon" 
-                      src="/assets/icons/communicate-icon.svg" 
-                      alt="" 
-                      width="20"
-                      height="20"
-                    >
-                    <span 
-                      class="f-slider-title-text" 
-                      data-i18n="coach.functionality.items.communication.title"
-                    >Easy communication</span>
-                  </span>
-                  <div class="f-slider-description">
-                    <div 
-                      class="f-slider-description-text" 
-                      data-i18n="coach.functionality.items.communication.description"
-                    >Chat with clients directly in the app. All communication is in one place - without switching between different messengers.</div>
-                    <ul class="cart-list cart-list--checks">
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.communication.points.item1"
-                      >Chat with clients in one app</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.communication.points.item2"
-                      >Fast and convenient communication</li>
-                      <li 
-                        class="cart-list-item" 
-                        data-i18n="coach.functionality.items.communication.points.item3"
-                      >All conversations at hand</li>
-                    </ul>
-                  </div>
-                  <div class="content-right-image-wrp">
-                    <img 
-                      loading="lazy" 
-                      src="/assets/images/ch/slider/sl-5.webp" 
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt" 
-                      width="280" 
-                      height="570"
-                    >
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="progress">
-      <div class="container">
-        <div class="progress-wrp section-wrp">
-          <div class="section-content">
-            <div
-              class="section-name"
-              data-i18n="coach.progress.sectionName"
-            >Real progress</div>
-            <h2 class="page-heading">
-              <span
-                class="section-title"
-                data-i18n="coach.progress.sectionTitle"
-              >Track every change.</span>
-              <span
-                class="gradient-title"
-                data-i18n="coach.progress.gradientTitle"
-              >Show results.</span>
-            </h2>
-            <div class="section-description description-progress">
-              <p data-i18n="coach.progress.description.line1">Visual measurement charts, before/after comparisons, and complete change history.</p>
-              <p data-i18n="coach.progress.description.line2">Show clients how far they&#x27;ve come and motivate them to continue.</p>
-            </div>
-            <a
-              href="#download-app"
-              class="try-button btn btn-hover-transparent"
-              data-i18n="buttons.tryFree"
-            >Try for free</a>
-          </div>
-          <div class="progress-carts">
-            <div class="progress-carts">
-              <div class="progress-cart progress-l shadow-custom">
-                <div class="progress-cart-content">
-                  <div
-                    class="progress-cart-title"
-                    data-i18n="coach.progress.cards.measurements.title"
-                  >Body measurements</div>
-                  <div
-                    class="progress-cart-description"
-                    data-i18n="coach.progress.cards.measurements.description"
-                  >Track changes in volume across all zones</div>
-                </div>
-                <div class="progress-cart-image-wrp">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/progress/full-body-img.webp"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                  >
-                </div>
-              </div>
-            </div>
-            <div class="progress-r">
-              <div class="progress-cart shadow-custom">
-                <div class="progress-cart-wrp">
-                  <div class="progress-cart-content">
-                    <div
-                      class="progress-cart-title"
-                      data-i18n="coach.progress.cards.numbers.title"
-                    >Progress in numbers</div>
-                    <div
-                      class="progress-cart-description pr-description"
-                      data-i18n="coach.progress.cards.numbers.description"
-                    >Analyze weight dynamics</div>
-                  </div>
-                    <img
-                      loading="lazy"
-                      src="/assets/images/progress/table-img.svg"
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    >
-                </div>
-              </div>
-              <div class="progress-cart shadow-custom">
-                <div class="progress-cart-wrp">
-                  <div class="progress-cart-content">
-                    <div
-                      class="progress-cart-title"
-                      data-i18n="coach.progress.cards.photos.title"
-                    >Progress photos</div>
-                    <div
-                      class="progress-cart-description pr-description"
-                      data-i18n="coach.progress.cards.photos.description"
-                    >Observe real changes and motivate</div>
-                  </div>
-                  <div class="progress-cart-image">
-                    <img
-                      loading="lazy"
-                      src="/assets/images/progress/result-img.webp"
-                      alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    >
-                    <p
-                      class="progress-cart-image-text progress-cart-image-text--before"
-                      data-i18n="coach.progress.cards.photos.before"
-                    >Before</p>
-                    <p
-                      class="progress-cart-image-text progress-cart-image-text--after"
-                      data-i18n="coach.progress.cards.photos.after"
-                    >After</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="automatisation">
-      <div class="container">
-        <div class="automatisation-wrp section-wrp">
-          <div class="section-content">
-            <div class="section-name section-name--nowrap">
-              <span data-i18n="coach.automatisation.sectionName">Automation and efficiency</span>
-            </div>
-            <h2 class="page-heading">
-              <span class="section-title">
-                <span data-i18n="coach.automatisation.sectionTitle">Less routine -</span>
-              </span>
-              <span class="gradient-title">
-                <span data-i18n="coach.automatisation.gradientTitle">more results</span>
-              </span>
-            </h2>
-            <div class="section-description description-progress">
-              <p data-i18n="coach.automatisation.description">StableFit takes over administrative work so you can focus on coaching, not spreadsheets.</p>
-            </div>
-          </div>
-          <div class="automatisation-carts">
-            <div class="automatisation-card">
-              <div class="automatisation-card-frame">
-                <div class="automatisation-card-content">
-                  <div
-                    class="progress-cart-title"
-                    data-i18n="coach.automatisation.cards.first.title"
-                  >Efficient training workflow</div>
-                  <div
-                    class="progress-cart-description"
-                    data-i18n="coach.automatisation.cards.first.description"
-                  >Create individual programs in minutes, while the app collects feedback after workouts and helps adjust load without extra messaging.</div>
-                </div>
-                <div class="automatisation-card-image">
-                  <div class="automation-mini-cards">
-                    <div class="automation-mini-card">
-                      <div class="automation-mini-card-icon-wrap automation-mini-card-icon-wrap--heart">
-                        <img
-                          loading="lazy"
-                          src="/assets/icons/hearth-Icon.svg"
-                          alt=""
-                          width="17"
-                          height="17"
-                        >
-                        <span class="automation-mini-card-check" aria-hidden="true"></span>
-                      </div>
-                      <div class="automation-mini-card-info">
-                        <div
-                          class="automation-mini-card-title"
-                          data-i18n="coach.automatisation.cards.first.mini.first.title"
-                        >Treadmill run x1</div>
-                        <div class="automation-mini-card-status automation-mini-card-status--easy">
-                          <img
-                            loading="lazy"
-                            src="/assets/icons/easy-icon.svg"
-                            alt=""
-                            width="11"
-                            height="11"
-                          >
-                          <span data-i18n="coach.automatisation.cards.first.mini.first.status">Easy</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="automation-mini-card">
-                      <div class="automation-mini-card-icon-wrap automation-mini-card-icon-wrap--book">
-                        <img
-                          loading="lazy"
-                          src="/assets/icons/book-Icon.svg"
-                          alt=""
-                          width="17"
-                          height="17"
-                        >
-                        <span class="automation-mini-card-check" aria-hidden="true"></span>
-                      </div>
-                      <div class="automation-mini-card-info">
-                        <div
-                          class="automation-mini-card-title"
-                          data-i18n="coach.automatisation.cards.first.mini.second.title"
-                        >Booklet x3</div>
-                        <div class="automation-mini-card-status automation-mini-card-status--normal">
-                          <img
-                            loading="lazy"
-                            src="/assets/icons/nrm-icon.svg"
-                            alt=""
-                            width="11"
-                            height="11"
-                          >
-                          <span data-i18n="coach.automatisation.cards.first.mini.second.status">Normal</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="automatisation-card">
-              <div class="automatisation-card-frame">
-                <div class="automatisation-card-content">
-                  <div
-                    class="progress-cart-title"
-                    data-i18n="coach.automatisation.cards.second.title"
-                  >Client motivation support</div>
-                  <div
-                    class="progress-cart-description"
-                    data-i18n="coach.automatisation.cards.second.description"
-                  >The system helps track measurements and workout results, building clear progress visibility.<br>Clients see changes and stay engaged without additional reminders.</div>
-                </div>
-                <div class="automatisation-card-image">
-                  <div class="automation-feature-card">
-                    <img
-                      loading="lazy"
-                      src="/assets/icons/medal-icon.svg"
-                      alt=""
-                      class="automation-feature-icon"
-                      width="45"
-                      height="53"
-                    >
-                    <div
-                      class="automation-feature-title"
-                      data-i18n="coach.automatisation.cards.second.feature.title"
-                    >Workout completed!</div>
-                    <div
-                      class="automation-feature-subtitle"
-                      data-i18n="coach.automatisation.cards.second.feature.subtitle"
-                    >Shoulders, arms, abs</div>
-                    <ul class="automation-feature-points">
-                      <li
-                        class="automation-feature-points-item"
-                        data-i18n="coach.automatisation.cards.second.feature.point1"
-                      >10/11 exercises completed</li>
-                      <li
-                        class="automation-feature-points-item"
-                        data-i18n="coach.automatisation.cards.second.feature.point2"
-                      >30/33 sets completed</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="automatisation-card">
-              <div class="automatisation-card-frame">
-                <div class="automatisation-card-content">
-                  <div
-                    class="progress-cart-title"
-                    data-i18n="coach.automatisation.cards.third.title"
-                  >Automatic reminders for measurements and metrics</div>
-                  <div class="progress-cart-description">
-                    <span data-i18n="coach.automatisation.cards.third.description.line1">The app reminds clients about measurements at the right time.</span>
-                    <br>
-                    <span data-i18n="coach.automatisation.cards.third.description.line2">Automation reduces your manual control and helps clients track progress consistently.</span>
-                  </div>
-                </div>
-                <div class="automatisation-card-image automation-note-card-parent">
-                  <div class="automation-note-card">
-                    <div class="automation-note-card-head">
-                      <img
-                        loading="lazy"
-                        src="/assets/icons/remember-Icon.svg"
-                        alt=""
-                        class="automation-note-card-icon"
-                        width="14"
-                        height="14"
-                      >
-                      <div
-                        class="automation-note-card-title"
-                        data-i18n="coach.automatisation.cards.third.noteTitle"
-                      >Time to add measurements!</div>
-                    </div>
-                    <div
-                      class="automation-note-card-description"
-                      data-i18n="coach.automatisation.cards.third.noteDescription"
-                    >Update your metrics to see progress.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="automatisation-card">
-              <div class="automatisation-card-frame">
-                <div class="automatisation-card-content">
-                  <div
-                    class="progress-cart-title"
-                    data-i18n="coach.automatisation.cards.fourth.title"
-                  >Tools that make you a pro</div>
-                  <div
-                    class="progress-cart-description"
-                    data-i18n="coach.automatisation.cards.fourth.description"
-                  >All processes run systematically. This strengthens your expert image, increases client trust, and improves work results.</div>
-                </div>
-                <div class="automatisation-card-image">
-                  <img
-                    loading="lazy"
-                    src="/assets/images/graf-result-img.svg"
-                    alt="StableFit app screenshot"
-                    data-i18n-alt="meta.screenshotAlt"
-                    class="automation-efficiency-image"
-                    width="218"
-                    height="170"
-                  >
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -2491,5 +1778,6 @@
   </noscript>
 
   <script src="/script/main.js?v=20261207"></script>
+  <script src="/script/modules.js?v=20261207" defer></script>
 </body>
 </html>

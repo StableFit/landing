@@ -1007,6 +1007,7 @@
     ph().register({ site_lang: lang, site_os: os });
   }
   const track = (event, props) => { if (LIVE) ph().capture(event, props); };
+  window.sfTrack = track; // used by script/modules.js
 
   // Cookie banner: only until the visitor chooses.
   const COPY = {

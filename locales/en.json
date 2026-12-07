@@ -91,132 +91,6 @@
         "item5": "Built-in chat"
       }
     },
-    "functionality": {
-      "sectionName": "Key features",
-      "gradientTitle": "Everything needed",
-      "sectionTitle": "for a personal trainer",
-      "description": "StableFit combines the functionality of several apps and significantly speeds up and simplifies coaches' work.",
-      "items": {
-        "clients": {
-          "title": "Client management",
-          "description": "Keep all client information in one place and manage it easily. Add new clients, record key data, and keep personal notes.",
-          "points": {
-            "item1": "Full client list",
-            "item2": "Personal information and goals",
-            "item3": "Health and injury data",
-            "item4": "Individual notes"
-          }
-        },
-        "workouts": {
-          "title": "Workout library",
-          "description": "Use ready-made workouts from the app, adapt them to your goals, or create your own from scratch. Build individual plans for clients and track completion.",
-          "points": {
-            "item1": "Ready-made workouts in the app",
-            "item2": "Edit and create your own programs",
-            "item3": "Individual plans for clients",
-            "item4": "View completed workouts"
-          }
-        },
-        "nutrition": {
-          "title": "Progress tracking",
-          "description": "Track clients’ results over time. Review changes in weight and measurements they enter in the app, and the reminder system will help clients update data regularly.",
-          "points": {
-            "item1": "Weight and measurement trends",
-            "item2": "Before/after photos for visual progress tracking",
-            "item3": "Automatic measurement reminders"
-          }
-        },
-        "analytics": {
-          "title": "Nutrition monitoring",
-          "description": "Monitor clients’ diet without extra check-ins. Review meals, analyze calories, and nutrient balance.",
-          "points": {
-            "item1": "Automatic calorie & macros targets based on client data and goals",
-            "item2": "Clients can easily track meals (manual, photo, or barcode)",
-            "item3": "AI-powered calorie and macro calculation for foods",
-            "item4": "Macros monitoring"
-          }
-        },
-        "communication": {
-          "title": "Easy communication",
-          "description": "Chat with clients directly in the app. All communication is in one place - without switching between different messengers.",
-          "points": {
-            "item1": "Chat with clients in one app",
-            "item2": "Fast and convenient communication",
-            "item3": "All conversations at hand"
-          }
-        }
-      }
-    },
-    "progress": {
-      "sectionName": "Real progress",
-      "sectionTitle": "Track every change.",
-      "gradientTitle": "Show results.",
-      "description": {
-        "line1": "Visual measurement charts, before/after comparisons, and complete change history.",
-        "line2": "Show clients how far they've come and motivate them to continue."
-      },
-      "cards": {
-        "measurements": {
-          "title": "Body measurements",
-          "description": "Track changes in volume across all zones"
-        },
-        "numbers": {
-          "title": "Progress in numbers",
-          "description": "Analyze weight dynamics"
-        },
-        "photos": {
-          "title": "Progress photos",
-          "description": "Observe real changes and motivate",
-          "before": "Before",
-          "after": "After"
-        }
-      }
-    },
-    "automatisation": {
-      "sectionName": "Automation and efficiency",
-      "sectionTitle": "Less routine -",
-      "gradientTitle": "more results",
-      "description": "StableFit takes over administrative work so you can focus on coaching, not spreadsheets.",
-      "cards": {
-        "first": {
-          "title": "Efficient training workflow",
-          "description": "Create individual programs in minutes, while the app collects feedback after workouts and helps adjust load without extra messaging.",
-          "mini": {
-            "first": {
-              "title": "Treadmill run x1",
-              "status": "Easy"
-            },
-            "second": {
-              "title": "Booklet x3",
-              "status": "Normal"
-            }
-          }
-        },
-        "second": {
-          "title": "Client motivation support",
-          "description": "The system helps track measurements and workout results, building clear progress visibility.\nClients see changes and stay engaged without additional reminders.",
-          "feature": {
-            "title": "Workout completed!",
-            "subtitle": "Shoulders, arms, abs",
-            "point1": "10/11 exercises completed",
-            "point2": "30/33 sets completed"
-          }
-        },
-        "third": {
-          "title": "Automatic reminders for measurements and metrics",
-          "description": {
-            "line1": "The app reminds clients about measurements at the right time.",
-            "line2": "Automation reduces your manual control and helps clients track progress consistently."
-          },
-          "noteTitle": "Time to add measurements!",
-          "noteDescription": "Update your metrics to see progress."
-        },
-        "fourth": {
-          "title": "Tools that make you a pro",
-          "description": "All processes run systematically. This strengthens your expert image, increases client trust, and improves work results."
-        }
-      }
-    },
     "testimonials": {
       "sectionName": "Coach reviews",
       "sectionTitle": "Why coaches",
@@ -361,6 +235,94 @@
           "title": "Add your own client",
           "description": "They get an invite to the client app. Program, progress and chat stay in sync. You can also coach a client without their app."
         }
+      }
+    },
+    "modules": {
+      "sectionName": "Inside the app",
+      "gradientTitle": "Swipe the modules",
+      "sectionTitle": "and tap through",
+      "description": "Real StableFit screens. Pick a module and walk through it in half a minute.",
+      "ui": {
+        "try": "Try it",
+        "more": "Details",
+        "less": "Hide",
+        "next": "Next",
+        "prev": "Previous module",
+        "nextModule": "Next module",
+        "again": "Again",
+        "doneTitle": "Now with a real client",
+        "doneText": "A demo client is already waiting in the app. Up to 3 clients for free.",
+        "modules": "StableFit modules"
+      },
+      "clients": {
+        "title": "Clients",
+        "value": "All clients in one list: who trains, who falls behind, who needs a reply.",
+        "s1": "Open a client from the list",
+        "s2": "The whole picture of a client on one screen",
+        "d1": "Goal, health, injuries and notes in the card",
+        "d2": "Folders for groups and gyms",
+        "d3": "Coach a client even without their app",
+        "d4": "A demo client to try everything at once"
+      },
+      "workouts": {
+        "title": "Workouts",
+        "value": "Run a workout with your client or let them train alone - you see the result right away.",
+        "s1": "Start a workout with your client",
+        "s2": "Tick a set - \"Last time\" suggests the weight",
+        "s3": "This is what your client sees when training alone",
+        "s4": "The client ticks sets, the rest timer runs by itself",
+        "s5": "You see their workout live",
+        "d1": "Builder: supersets, tabata, RIR, tempo, rest",
+        "d2": "\"Last time\" suggests weight and reps",
+        "d3": "Technique videos for exercises",
+        "d4": "No internet in the gym: everything is saved and syncs by itself"
+      },
+      "nutrition": {
+        "title": "Nutrition",
+        "value": "Your client logs food, you see calories and macros against the target.",
+        "s1": "Your client adds a meal",
+        "s2": "You see their day and the target",
+        "d1": "Calorie and macro targets from you",
+        "d2": "The client's food diary by day",
+        "d3": "Log food by photo, barcode or by hand",
+        "d4": "Reply to a specific meal in chat"
+      },
+      "progress": {
+        "title": "Measurements and progress",
+        "value": "Weight, body measurements and photos with charts - your client sees the result.",
+        "s1": "Your client adds new measurements",
+        "s2": "You see how far they are to the goal",
+        "d1": "9 measurements and before / after photos",
+        "d2": "Body map with measurements by zone",
+        "d3": "Forecast to the goal weight (Plus)",
+        "d4": "Measurement reminders for the client"
+      },
+      "chat": {
+        "title": "Chat",
+        "value": "Voice, video notes and replies to a specific meal or exercise.",
+        "s1": "Listen to a voice message from your client",
+        "s2": "Reply to a specific meal or exercise",
+        "d1": "Voice and video notes",
+        "d2": "Reply to a meal or an exercise",
+        "d3": "Pinned messages",
+        "d4": "Group chats"
+      },
+      "surveys": {
+        "title": "Surveys",
+        "value": "An intro survey before the start: goal, limitations, favourite exercises.",
+        "s1": "Open the client's surveys",
+        "s2": "The client's answers before the start",
+        "d1": "Your own surveys with different question types",
+        "d2": "Answers stay in the client's card"
+      },
+      "finance": {
+        "title": "Finance",
+        "value": "Client packages, payments and debts without spreadsheets.",
+        "s1": "See who is waiting to pay",
+        "s2": "The client's package and payment status",
+        "d1": "Packages and plans for clients",
+        "d2": "Who is waiting to pay, who is overdue",
+        "d3": "Monthly income in different currencies"
       }
     }
   },

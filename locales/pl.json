@@ -91,132 +91,6 @@
         "item5": "Wbudowany czat"
       }
     },
-    "functionality": {
-      "sectionName": "Kluczowe funkcje",
-      "gradientTitle": "Wszystko, czego potrzeba",
-      "sectionTitle": "trenerowi personalnemu",
-      "description": "StableFit łączy funkcje kilku aplikacji i znacząco przyspiesza oraz upraszcza pracę trenerów.",
-      "items": {
-        "clients": {
-          "title": "Zarządzanie klientami",
-          "description": "Przechowuj wszystkie informacje o klientach w jednym miejscu i łatwo nimi zarządzaj. Dodawaj nowych klientów, zapisuj kluczowe dane i prowadź osobiste notatki.",
-          "points": {
-            "item1": "Pełna lista klientów",
-            "item2": "Dane osobowe i cele",
-            "item3": "Dane o zdrowiu i kontuzjach",
-            "item4": "Indywidualne notatki"
-          }
-        },
-        "workouts": {
-          "title": "Biblioteka treningów",
-          "description": "Korzystaj z gotowych treningów z aplikacji, dostosowuj je do swoich celów lub twórz własne od zera. Buduj indywidualne plany dla klientów i śledź ich realizację.",
-          "points": {
-            "item1": "Gotowe treningi w aplikacji",
-            "item2": "Edycja i tworzenie własnych programów",
-            "item3": "Indywidualne plany dla klientów",
-            "item4": "Podgląd ukończonych treningów"
-          }
-        },
-        "nutrition": {
-          "title": "Śledzenie postępów",
-          "description": "Śledź wyniki klientów w czasie. Przeglądaj zmiany wagi i pomiarów, które wpisują w aplikacji, a system przypomnień pomoże im regularnie aktualizować dane.",
-          "points": {
-            "item1": "Trendy wagi i pomiarów",
-            "item2": "Zdjęcia przed/po do wizualnego śledzenia postępów",
-            "item3": "Automatyczne przypomnienia o pomiarach"
-          }
-        },
-        "analytics": {
-          "title": "Monitorowanie żywienia",
-          "description": "Monitoruj dietę klientów bez dodatkowych zgłoszeń. Przeglądaj posiłki, analizuj kalorie i bilans makroskładników.",
-          "points": {
-            "item1": "Automatyczne cele kalorii i makro na podstawie danych i celów klienta",
-            "item2": "Klienci łatwo śledzą posiłki (ręcznie, ze zdjęcia lub kodu kreskowego)",
-            "item3": "Obliczanie kalorii i makro produktów z pomocą AI",
-            "item4": "Monitorowanie makroskładników"
-          }
-        },
-        "communication": {
-          "title": "Łatwa komunikacja",
-          "description": "Rozmawiaj z klientami bezpośrednio w aplikacji. Cała komunikacja jest w jednym miejscu - bez przełączania się między komunikatorami.",
-          "points": {
-            "item1": "Czat z klientami w jednej aplikacji",
-            "item2": "Szybka i wygodna komunikacja",
-            "item3": "Wszystkie rozmowy pod ręką"
-          }
-        }
-      }
-    },
-    "progress": {
-      "sectionName": "Prawdziwy postęp",
-      "sectionTitle": "Śledź każdą zmianę.",
-      "gradientTitle": "Pokazuj wyniki.",
-      "description": {
-        "line1": "Wizualne wykresy pomiarów, porównania przed/po i pełna historia zmian.",
-        "line2": "Pokaż klientom, jak daleko zaszli, i motywuj ich do dalszej pracy."
-      },
-      "cards": {
-        "measurements": {
-          "title": "Pomiary ciała",
-          "description": "Śledź zmiany obwodów we wszystkich strefach"
-        },
-        "numbers": {
-          "title": "Postęp w liczbach",
-          "description": "Analizuj dynamikę wagi"
-        },
-        "photos": {
-          "title": "Zdjęcia postępów",
-          "description": "Obserwuj realne zmiany i motywuj",
-          "before": "Przed",
-          "after": "Po"
-        }
-      }
-    },
-    "automatisation": {
-      "sectionName": "Automatyzacja i efektywność",
-      "sectionTitle": "Mniej rutyny -",
-      "gradientTitle": "więcej wyników",
-      "description": "StableFit przejmuje pracę administracyjną, żebyś mógł skupić się na treningu, a nie na arkuszach.",
-      "cards": {
-        "first": {
-          "title": "Sprawny proces treningowy",
-          "description": "Twórz indywidualne programy w kilka minut, a aplikacja zbiera informację zwrotną po treningach i pomaga korygować obciążenie bez dodatkowych wiadomości.",
-          "mini": {
-            "first": {
-              "title": "Bieg na bieżni x1",
-              "status": "Łatwo"
-            },
-            "second": {
-              "title": "Książeczka x3",
-              "status": "Normalnie"
-            }
-          }
-        },
-        "second": {
-          "title": "Wsparcie motywacji klientów",
-          "description": "System pomaga śledzić pomiary i wyniki treningów, budując jasny obraz postępów.\nKlienci widzą zmiany i pozostają zaangażowani bez dodatkowych przypomnień.",
-          "feature": {
-            "title": "Trening ukończony!",
-            "subtitle": "Barki, ramiona, brzuch",
-            "point1": "10/11 ćwiczeń ukończonych",
-            "point2": "30/33 serii ukończonych"
-          }
-        },
-        "third": {
-          "title": "Automatyczne przypomnienia o pomiarach i wskaźnikach",
-          "description": {
-            "line1": "Aplikacja przypomina klientom o pomiarach we właściwym czasie.",
-            "line2": "Automatyzacja zmniejsza Twoją ręczną kontrolę i pomaga klientom regularnie śledzić postępy."
-          },
-          "noteTitle": "Czas dodać pomiary!",
-          "noteDescription": "Zaktualizuj wskaźniki, aby zobaczyć postęp."
-        },
-        "fourth": {
-          "title": "Narzędzia, które robią z Ciebie profesjonalistę",
-          "description": "Wszystkie procesy działają systemowo. To wzmacnia Twój wizerunek eksperta, zwiększa zaufanie klientów i poprawia wyniki pracy."
-        }
-      }
-    },
     "testimonials": {
       "sectionName": "Opinie trenerów",
       "sectionTitle": "Dlaczego trenerzy",
@@ -361,6 +235,94 @@
           "title": "Dodaj swojego klienta",
           "description": "Dostanie zaproszenie do aplikacji klienta. Plan, postępy i czat synchronizują się. Możesz też prowadzić klienta bez jego aplikacji."
         }
+      }
+    },
+    "modules": {
+      "sectionName": "Aplikacja od środka",
+      "gradientTitle": "Przewijaj moduły",
+      "sectionTitle": "i klikaj sam",
+      "description": "Prawdziwe ekrany StableFit. Wybierz moduł i przejdź go w pół minuty.",
+      "ui": {
+        "try": "Wypróbuj",
+        "more": "Szczegóły",
+        "less": "Zwiń",
+        "next": "Dalej",
+        "prev": "Poprzedni moduł",
+        "nextModule": "Następny moduł",
+        "again": "Jeszcze raz",
+        "doneTitle": "Teraz z prawdziwym klientem",
+        "doneText": "Klient demo już czeka w aplikacji. Do 3 klientów za darmo.",
+        "modules": "Moduły StableFit"
+      },
+      "clients": {
+        "title": "Klienci",
+        "value": "Wszyscy klienci na jednej liście: kto trenuje, kto odpuszcza, komu trzeba odpisać.",
+        "s1": "Otwórz klienta z listy",
+        "s2": "Pełny obraz klienta na jednym ekranie",
+        "d1": "Cel, zdrowie, kontuzje i notatki w karcie",
+        "d2": "Foldery dla grup i siłowni",
+        "d3": "Klienta można prowadzić nawet bez jego aplikacji",
+        "d4": "Klient demo, żeby wypróbować wszystko od razu"
+      },
+      "workouts": {
+        "title": "Treningi",
+        "value": "Prowadź trening z klientem albo pozwól mu trenować samemu - wynik widzisz od razu.",
+        "s1": "Zacznij trening z klientem",
+        "s2": "Odhacz serię - «Ostatnio» podpowie ciężar",
+        "s3": "Tak to wygląda u klienta, gdy trenuje sam",
+        "s4": "Klient odhacza serie, timer przerwy działa sam",
+        "s5": "Widzisz jego trening na żywo",
+        "d1": "Kreator: superserie, tabata, RIR, tempo, przerwy",
+        "d2": "«Ostatnio» podpowiada ciężar i powtórzenia",
+        "d3": "Filmy z techniką do ćwiczeń",
+        "d4": "Bez internetu na siłowni wszystko się zapisuje i synchronizuje samo"
+      },
+      "nutrition": {
+        "title": "Odżywianie",
+        "value": "Klient zapisuje jedzenie, ty widzisz kalorie i makro względem normy.",
+        "s1": "Klient dodaje posiłek",
+        "s2": "Widzisz jego dzień i normę",
+        "d1": "Norma kalorii i makro od ciebie",
+        "d2": "Dziennik klienta dzień po dniu",
+        "d3": "Jedzenie ze zdjęcia, kodu kreskowego lub ręcznie",
+        "d4": "Odpowiedź na konkretny posiłek w czacie"
+      },
+      "progress": {
+        "title": "Pomiary i postęp",
+        "value": "Waga, obwody i zdjęcia z wykresami - klient widzi swój wynik.",
+        "s1": "Klient dodaje nowe pomiary",
+        "s2": "Widzisz, ile zostało do celu",
+        "d1": "9 pomiarów i zdjęcia przed / po",
+        "d2": "Sylwetka z obwodami według stref",
+        "d3": "Prognoza do wagi docelowej (Plus)",
+        "d4": "Przypomnienia o pomiarach dla klienta"
+      },
+      "chat": {
+        "title": "Czat",
+        "value": "Głosówki, wideo-kółka i odpowiedź na konkretny posiłek lub ćwiczenie.",
+        "s1": "Odsłuchaj głosówkę od klienta",
+        "s2": "Odpowiadaj na konkretny posiłek lub ćwiczenie",
+        "d1": "Głosówki i wideo-kółka",
+        "d2": "Odpowiedź na posiłek lub ćwiczenie",
+        "d3": "Przypięte wiadomości",
+        "d4": "Czaty grupowe"
+      },
+      "surveys": {
+        "title": "Ankiety",
+        "value": "Ankieta na start: cel, ograniczenia, ulubione ćwiczenia.",
+        "s1": "Otwórz ankiety klienta",
+        "s2": "Odpowiedzi klienta przed startem",
+        "d1": "Własne ankiety z różnymi typami pytań",
+        "d2": "Odpowiedzi zostają w karcie klienta"
+      },
+      "finance": {
+        "title": "Finanse",
+        "value": "Pakiety, płatności i długi klientów bez arkuszy.",
+        "s1": "Zobacz, kto czeka na płatność",
+        "s2": "Pakiet klienta i status płatności",
+        "d1": "Pakiety i taryfy dla klientów",
+        "d2": "Kto czeka na płatność, kto zalega",
+        "d3": "Przychód za miesiąc w różnych walutach"
       }
     }
   },
