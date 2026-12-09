@@ -566,7 +566,7 @@
       "twitterDescription": "Jak StableFit zbiera, wykorzystuje i chroni dane osobowe trenerów i klientów."
     },
     "title": "Polityka prywatności",
-    "lastUpdated": "Ostatnia aktualizacja: 9 września 2026",
+    "lastUpdated": "Ostatnia aktualizacja: 10 grudnia 2026",
     "sections": {
       "introduction": {
         "title": "1. Wstęp",
@@ -577,29 +577,35 @@
         "title": "2. Role (Trener i Klient)",
         "items": {
           "item1": "<strong>StableFit</strong> jest administratorem Twojego konta, uwierzytelniania, danych urządzenia i użytkowania, tokenów push, analityki i danych o awariach oraz statusu subskrypcji Trenera (zapisy billingowe, które przechowujemy na naszych serwerach).",
-          "item2": "<strong>Twój Trener</strong> jest niezależnym administratorem danych osobowych, które przetwarza w ramach działalności trenerskiej (plany treningowe, notatki, ankiety, które wysyła, oraz dane postępów, które przegląda). Przetwarzamy te treści, aby świadczyć platformę.",
-          "item3": "Akceptując zaproszenie Trenera, Klient rozumie, że przypisany Trener może widzieć dane postępów Klienta i zdjęcia w Serwisie. Trenerzy nie mogą usuwać Klientów; Klient, który chce usunąć dane, powinien skontaktować się z nami (i może też poprosić Trenera o zaprzestanie korzystania z danych we własnych zapisach)."
+          "item2": "<strong>Twój Trener</strong> jest niezależnym administratorem danych osobowych, które przetwarza w ramach swojej działalności trenerskiej (plany treningowe, notatki, ankiety, które wysyła, dane postępów, które przegląda, zapisy pakietów i płatności Klientów oraz dane Klienta bez konta, które Trener wprowadza sam). Przetwarzamy te treści, aby świadczyć platformę.",
+          "item3": "Dołączając do Trenera, Klient rozumie, że Trener może widzieć dane postępów Klienta, zdjęcia, treningi, żywienie oraz, za odrębną zgodą, kroki i sen. Jeśli Klient przejdzie do innego Trenera, nowy Trener widzi historię treningów Klienta, w tym część z poprzednim Trenerem (tylko do odczytu). Trener może usunąć Klienta, a Klient może usunąć swoje konto w aplikacji (zob. Sekcja 9) i może też poprosić Trenera o zaprzestanie korzystania z danych w jego własnych zapisach."
         }
       },
       "info": {
         "title": "3. Informacje, które zbieramy",
         "items": {
-          "account": "<strong>Dane konta:</strong> imię i nazwisko, adres e-mail, rola (Trener lub Klient), identyfikatory uwierzytelniania. Możesz logować się przez Apple lub Google; ci dostawcy udostępniają identyfikatory, na które wyrażasz zgodę.",
+          "account": "<strong>Dane konta:</strong> imię, adres e-mail, rola (Trener lub Klient), identyfikatory uwierzytelniania. Możesz logować się kodem, który wysyłamy na Twój e-mail, albo przez Apple lub Google; ci dostawcy przekazują identyfikatory, na które wyrażasz zgodę.",
           "health": "<strong>Dane o zdrowiu i fitness (szczególna kategoria):</strong> jeśli zdecydujesz się je podać - pomiary ciała (na przykład waga i obwody), zdjęcia postępów, dzienniki treningów, dzienniki żywienia i wody oraz odpowiedzi z ankiet o treningu lub diecie. Przetwarzanie tych danych wymaga Twojej wyraźnej zgody. Niektóre funkcje nie będą działać, jeśli ich nie podasz.",
+          "healthSync": "<strong>Kroki i sen z Apple Health i Health Connect (szczególna kategoria):</strong> tylko za Twoją wyraźną zgodą odczytujemy kroki i sen, począwszy od 7 dni przed utworzeniem Twojego profilu, i przechowujemy dzienne podsumowania. Tylko odczytujemy te dane i niczego nie zapisujemy w Apple Health ani Health Connect. Na Androidzie dane mogą odświeżać się w tle mniej więcej raz na godzinę. Widzisz je tylko Ty i Twój obecny Trener, a Trener wyłącznie po wyrażeniu przez Ciebie zgody dla tego Trenera. Po zmianie Trenera dane pozostają, ale nowy Trener zobaczy je dopiero po ponownej zgodzie. Możesz wyłączyć dostęp w ustawieniach aplikacji: zapisane dane są usuwane natychmiast, a na telefonie nic się nie zmienia. Jeśli usuniesz wpis w Apple Health lub Health Connect, zaktualizujemy tylko ostatnie 7 dni, a starsze dane pozostaną do czasu wyłączenia dostępu. Używamy tych danych wyłącznie po to, aby pokazać je Tobie i Twojemu Trenerowi, zgodnie z zasadami Apple (HealthKit) i Google Play (Health Connect): nie używamy ich do reklamy ani marketingu, nie sprzedajemy ich, nie używamy ich do trenowania AI i nie przekazujemy ich nikomu innemu, poza podmiotami przetwarzającymi potrzebnymi do działania Usługi.",
+          "meals": "<strong>Zdjęcia i opisy posiłków dla AI:</strong> aby zapisać posiłek, możesz wysłać zdjęcie posiłku lub etykiety produktu albo opis tekstowy. Przekazujemy zdjęcie, tekst i skład edytowanego posiłku dostawcom AI (zob. Sekcja 6), aby rozpoznać posiłek i podpowiedzieć jego wartości odżywcze, a wynik zapisujemy w Twoim dzienniku żywienia. Dostawcy nie otrzymują Twojego imienia ani adresu e-mail. Aby wyszukać produkt po kodzie kreskowym, wysyłamy do Open Food Facts wyłącznie numer kodu kreskowego.",
+          "media": "<strong>Nagrania wideo i wiadomości głosowe:</strong> jeśli zezwolisz na dostęp do aparatu i mikrofonu, możesz nagrywać wideo wykonywanych serii (na przykład, aby Trener ocenił technikę) i wysyłać wiadomości głosowe na czacie. Aparat i mikrofon są używane tylko wtedy, gdy sam nagrywasz. Pliki te są przechowywane w Supabase i dostępne dla Ciebie i Twojego rozmówcy (Trenera lub Klienta). Dostęp możesz wyłączyć w ustawieniach urządzenia.",
+          "finance": "<strong>Finanse Trenera:</strong> Trener może prowadzić ewidencję pakietów i płatności swoich Klientów (nazwa pakietu, kwota, waluta, daty, status płatności), a Klient może zgłosić Trenerowi płatność w aplikacji. StableFit nie przyjmuje i nie przetwarza tych płatności, a jedynie przechowuje zapisy Trenera. Kursy walut pobieramy automatycznie z publicznych źródeł (Europejski Bank Centralny i Narodowy Bank Ukrainy); nie przekazujemy im żadnych danych osobowych.",
+          "offline": "<strong>Dane na urządzeniu:</strong> dane treningu są przechowywane na Twoim urządzeniu, aby aplikacja działała bez internetu, i są przesyłane na nasze serwery, gdy tylko pojawi się połączenie.",
           "communications": "<strong>Komunikacja:</strong> czat w aplikacji i podobne wiadomości między Trenerem a Klientem.",
           "device": "<strong>Dane urządzenia i użytkowania:</strong> logi aplikacji, typ urządzenia, wersja systemu, dane wydajności, raporty o awariach oraz przybliżone dane diagnostyczne potrzebne do działania Serwisu.",
           "push": "<strong>Powiadomienia push:</strong> token push urządzenia (Apple Push Notification service lub Firebase Cloud Messaging), jeśli zezwolisz na powiadomienia.",
+          "email": "<strong>Wiadomości e-mail:</strong> wysyłamy na Twój adres kody logowania i wiadomości serwisowe (na przykład o subskrypcji), a także wiadomości z poradami i przypomnieniami o korzystaniu z aplikacji. Rejestrujemy doręczenie, otwarcia i kliknięcia w linki, a na adresy, na które wiadomości nie docierają lub które zgłosiły spam, przestajemy wysyłać.",
           "analytics": "<strong>Analityka:</strong> zdarzenia dotyczące sposobu korzystania z aplikacji, zbierane przez Google Firebase (Analytics, Crashlytics, Performance, Remote Config) oraz PostHog (analityka produktowa).",
-          "subscription": "<strong>Dane subskrypcji (Trenerzy):</strong> identyfikator produktu, sklep (App Store lub Google Play), okres rozliczeniowy, identyfikatory transakcji, status subskrypcji i powiązane znaczniki czasu. Ten status jest przechowywany na Twoim koncie StableFit, żeby dostęp Pro szedł za kontem, a nie za jednym urządzeniem. <strong>Nie</strong> otrzymujemy pełnego numeru Twojej karty płatniczej. Płatność przetwarzają Apple i Google."
+          "subscription": "<strong>Dane subskrypcji (Trenerzy):</strong> identyfikator produktu, sklep (App Store lub Google Play), okres rozliczeniowy, okres próbny i kod promocyjny, jeśli są, identyfikatory transakcji, status subskrypcji i powiązane znaczniki czasu. Ten status jest przechowywany na Twoim koncie StableFit, aby dostęp do Plus był powiązany z kontem, a nie z jednym urządzeniem. <strong>Nie</strong> otrzymujemy pełnego numeru Twojej karty płatniczej. Płatności obsługują Apple i Google."
         },
         "noSell": "<strong>Nie</strong> sprzedajemy Twoich danych osobowych ani zdjęć stronom trzecim i nie wykorzystujemy zdjęć postępów do reklamy."
       },
       "legalBases": {
         "title": "4. Podstawy prawne (RODO)",
         "items": {
-          "contract": "<strong>Umowa</strong> (art. 6 ust. 1 lit. b): tworzenie i prowadzenie Twojego konta, świadczenie Serwisu, przechowywanie statusu subskrypcji Trenera, wsparcie klienta.",
-          "consent": "<strong>Zgoda</strong> (art. 6 ust. 1 lit. a oraz, dla danych o zdrowiu, art. 9 ust. 2 lit. a): dane o zdrowiu i fitness, zdjęcia postępów, opcjonalne powiadomienia push. Możesz wycofać zgodę w dowolnym momencie (na przykład usuwając zdjęcia lub pomiary, wyłączając powiadomienia lub wnioskując o usunięcie konta). Wycofanie nie wpływa na przetwarzanie już dokonane.",
-          "legitimate": "<strong>Prawnie uzasadnione interesy</strong> (art. 6 ust. 1 lit. f): bezpieczeństwo, zapobieganie oszustwom, naprawianie błędów oraz rozumienie korzystania z produktu (Firebase i PostHog) w sposób proporcjonalny i nieprzeważający Twoich interesów.",
+          "contract": "<strong>Umowa</strong> (Art. 6(1)(b)): utworzenie i prowadzenie Twojego konta, kody logowania i wiadomości serwisowe, świadczenie Usługi (w tym synchronizacja treningów, czat, nagrania wideo i wiadomości głosowe, ewidencja płatności prowadzona przez Trenera), przechowywanie statusu subskrypcji Trenera, obsługa klienta.",
+          "consent": "<strong>Zgoda</strong> (Art. 6(1)(a) oraz, w przypadku danych o zdrowiu, Art. 9(2)(a)): dane o zdrowiu i sprawności, zdjęcia postępów, kroki i sen z Apple Health / Health Connect, zdjęcia i opisy posiłków wysyłane do rozpoznania przez AI, opcjonalne powiadomienia push. Możesz wycofać zgodę w dowolnym momencie (na przykład usuwając zdjęcia lub pomiary, wyłączając dostęp do kroków i snu lub powiadomienia, przestając korzystać z rozpoznawania AI albo usuwając konto). Wycofanie zgody nie wpływa na przetwarzanie, które już nastąpiło.",
+          "legitimate": "<strong>Prawnie uzasadnione interesy</strong> (Art. 6(1)(f)): bezpieczeństwo, zapobieganie oszustwom, naprawianie błędów, zrozumienie korzystania z produktu (Firebase i PostHog), wiadomości z poradami i przypomnieniami oraz statystyki ich doręczenia (z linkiem do wypisania się w każdej takiej wiadomości), w sposób proporcjonalny i niepodważający Twoich interesów.",
           "obligation": "<strong>Obowiązek prawny</strong> (art. 6 ust. 1 lit. c): gdy musimy przechowywać ograniczone zapisy billingowe lub księgowe albo odpowiadać na zgodne z prawem żądania."
         }
       },
@@ -608,19 +614,23 @@
         "items": {
           "item1": "Aby świadczyć i utrzymywać Serwis, w tym dopasowywać Klienta do przypisanego Trenera.",
           "item2": "Aby Trenerzy mogli przeglądać postępy Klienta po jego przypisaniu.",
-          "item3": "Aby stosować limity planu Trenera (plan darmowy do trzech Klientów; Pro przez subskrypcję w aplikacji) i przechowywać status subskrypcji na koncie Trenera na wszystkich urządzeniach.",
-          "item4": "Aby wysyłać powiadomienia transakcyjne oraz (jeśli włączone) powiadomienia push.",
-          "item5": "Aby monitorować użycie, diagnozować awarie i ulepszać Serwis."
+          "item3": "Aby stosować limity planu Trenera (plan darmowy do trzech Klientów; Plus przez subskrypcję w aplikacji) i przechowywać status subskrypcji na koncie Trenera na wszystkich urządzeniach.",
+          "item4": "Aby wysyłać kody logowania, wiadomości serwisowe, wiadomości z poradami i przypomnieniami (z których można się wypisać) oraz, jeśli są włączone, powiadomienia push.",
+          "item5": "Aby monitorować użycie, diagnozować awarie i ulepszać Serwis.",
+          "item6": "Aby rozpoznawać posiłki i podpowiadać ich wartości odżywcze za pomocą AI, gdy sam korzystasz z tej funkcji."
         }
       },
       "sharing": {
         "title": "6. Udostępnianie i podmioty przetwarzające",
         "lead": "Udostępniamy dane wyłącznie w zakresie potrzebnym do działania Serwisu:",
         "items": {
-          "coach": "<strong>Z Twoim Trenerem:</strong> przypisany Trener ma dostęp do Twoich danych postępów i zdjęć w aplikacji. Nasza aplikacja nie ma osobnego przycisku „Pobierz”, ale Trener korzystający z przeglądarki internetowej nadal może zapisać obrazy standardowymi funkcjami przeglądarki.",
+          "coach": "<strong>Z Twoim Trenerem:</strong> przypisany Trener ma dostęp do Twoich danych postępów, zdjęć, treningów (w tym nagrań wideo serii), żywienia, wiadomości na czacie z nim oraz, za Twoją zgodą, kroków i snu. W naszej aplikacji nie ma osobnego przycisku \"Download\", ale Trener korzystający z przeglądarki internetowej nadal może zapisywać obrazy za pomocą standardowych funkcji przeglądarki.",
           "supabase": "<strong>Supabase</strong> - baza danych, uwierzytelnianie i przechowywanie plików. Lokalizacja danych: EU (North).",
           "firebase": "<strong>Google Firebase</strong> (Google Ireland Limited / Google LLC) - Analytics, Crashlytics, Performance, Remote Config, Cloud Messaging.",
           "posthog": "<strong>PostHog</strong> - analityka produktowa.",
+          "ai": "<strong>Google (Gemini API)</strong> i <strong>Anthropic</strong> - rozpoznawanie posiłków i wartości odżywczych ze zdjęć lub tekstu, które wysyłasz (Gemini to główny dostawca, Anthropic zapasowy). Zgodnie z warunkami ich płatnych API dane te nie są używane do trenowania modeli; dostawcy mogą je przechowywać przez ograniczony czas w celu zapobiegania nadużyciom (Anthropic - do 30 dni).",
+          "openfoodfacts": "<strong>Open Food Facts</strong> - wyszukiwanie produktu po kodzie kreskowym. Wysyłamy wyłącznie numer kodu kreskowego, bez danych o Tobie.",
+          "resend": "<strong>Resend</strong> - wysyłka wiadomości e-mail (kody logowania, wiadomości serwisowe, porady i przypomnienia) oraz statystyki ich doręczenia. Wiadomości są wysyłane z infrastruktury w UE. Z porad i przypomnień możesz się wypisać za pomocą linku w każdej takiej wiadomości; kody logowania i ważne wiadomości serwisowe (na przykład o płatności za subskrypcję) nadal będą przychodzić.",
           "revenuecat": "<strong>RevenueCat</strong> - status subskrypcji i walidacja paragonów App Store / Google Play. Sam zakup przetwarzają Apple i Google.",
           "appleGoogle": "<strong>Apple / Google</strong> - logowanie przez Apple, Google Sign-In, dostarczanie powiadomień push i zakupy w aplikacji, gdy korzystasz z tych usług.",
           "cloudflare": "<strong>Cloudflare</strong> - hosting i bezpieczeństwo tej strony internetowej.",
@@ -629,15 +639,18 @@
       },
       "transfers": {
         "title": "7. Przekazywanie danych za granicę",
-        "text": "Niektóre podmioty przetwarzające (w tym Google, PostHog, RevenueCat i Apple) mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. Gdy to robimy, opieramy się na decyzji o odpowiednim stopniu ochrony (w tym EU-US Data Privacy Framework, gdy podmiot jest certyfikowany) i/lub Standardowych Klauzulach Umownych oraz dodatkowych środkach, gdy jest to stosowne."
+        "text": "Niektóre podmioty przetwarzające (w tym Google, Anthropic, Resend, PostHog, RevenueCat i Apple) mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym, w tym w Stanach Zjednoczonych. W takich przypadkach opieramy się na decyzjach stwierdzających odpowiedni stopień ochrony (w tym EU-US Data Privacy Framework, jeśli podmiot przetwarzający posiada certyfikację) i/lub Standardowych Klauzulach Umownych, wraz z dodatkowymi środkami, jeśli są właściwe."
       },
       "storage": {
         "title": "8. Przechowywanie danych i bezpieczeństwo",
-        "text": "Dane konta i treści (w tym zdjęcia) są przechowywane przy użyciu Supabase. Dostęp do zdjęć mają wyłącznie uprawniony Klient i jego przypisany Trener oraz nasze podmioty przetwarzające w zakresie potrzebnym do działania przechowywania. Żadna metoda przesyłania ani przechowywania nie jest w 100% bezpieczna; stosujemy komercyjnie uzasadnione środki techniczne i organizacyjne."
+        "text": "Dane konta i treści (w tym zdjęcia, nagrania wideo i wiadomości głosowe) są przechowywane za pomocą Supabase. Dostęp do zdjęć i nagrań wideo jest ograniczony do uprawnionego Klienta i jego przypisanego Trenera, do plików czatu - do uczestników czatu, a także do naszych podmiotów przetwarzających w zakresie potrzebnym do działania magazynu. Dane treningu, które nie zostały jeszcze przesłane na serwer, są tymczasowo przechowywane na Twoim urządzeniu. Żadna metoda przesyłania ani przechowywania nie jest w 100% bezpieczna; stosujemy uzasadnione handlowo środki techniczne i organizacyjne."
       },
       "retention": {
         "title": "9. Okres przechowywania",
-        "text": "Przechowujemy dane osobowe, dopóki Twoje konto jest aktywne i tak długo, jak jest to potrzebne do celów określonych w tej Polityce. Po przetworzeniu wniosku o usunięcie konta usuwamy dane z aktywnych baz. Ograniczone kopie mogą pozostać w kopiach zapasowych przez krótki czas, aż te kopie zostaną wymienione. Identyfikatory subskrypcji i transakcji mogą być przechowywane tak długo, jak wymagają Apple, Google lub właściwe przepisy księgowe. Jeśli Trener jest w trybie tylko do odczytu z powodu limitów planu, nie usuwamy danych Klientów wyłącznie z tego powodu."
+        "text": "Przechowujemy dane osobowe, dopóki Twoje konto jest aktywne, i w zakresie niezbędnym do celów tej Polityki. Możesz usunąć konto w ustawieniach aplikacji Trenera lub Klienta albo pisząc do nas; po usunięciu usuwamy dane z naszych aktywnych baz danych i magazynu plików, usuwamy Twój profil w analityce PostHog (zachowując jedynie zanonimizowane zdarzenia techniczne) oraz, w przypadku Trenera, klienta w RevenueCat. Ograniczone kopie mogą pozostać w kopiach zapasowych przez krótki czas, do ich rotacji. Identyfikatory subskrypcji i transakcji mogą być przechowywane tak długo, jak wymagają tego Apple, Google lub obowiązujące przepisy księgowe. Jeśli Trener ma dostęp tylko do odczytu z powodu limitów planu, nie usuwamy danych Klientów wyłącznie z tego powodu.",
+        "clientDeletes": "<strong>Klient usuwa konto:</strong> usuwane są profil, treningi, pomiary, zdjęcia, nagrania wideo, żywienie, kroki i sen, wiadomości i inne treści Klienta. Zapisy pakietów i płatności tego Klienta pozostają w finansach Trenera pod nazwą, pod którą Trener prowadził Klienta, ponieważ są to własne zapisy Trenera; otwarte zaległości są w nich zamykane.",
+        "coachDeletes": "<strong>Trener usuwa konto:</strong> usuwane są profil Trenera, jego ćwiczenia, szablony, notatki, finanse, czaty (wraz z wiadomościami Klientów) oraz Klienci bez konta ze wszystkimi ich danymi. Klienci z kontem są jedynie odłączani od Trenera: ich konta, historia treningów i odpowiedzi na ankiety pozostają u nich (ćwiczenia Trenera w tych treningach zachowują tylko nazwy) i mogą oni dołączyć do innego Trenera.",
+        "coachRemoves": "<strong>Trener usuwa Klienta:</strong> Klient bez konta jest usuwany wraz ze wszystkimi danymi wprowadzonymi przez Trenera. Klient z kontem zostaje odłączony od Trenera i zachowuje swoje konto i historię; prywatny czat z tym Trenerem jest usuwany, a u Trenera pozostają wyłącznie zapisy pakietów i płatności tego Klienta."
       },
       "rights": {
         "title": "10. Twoje prawa",
@@ -645,11 +658,11 @@
         "items": {
           "access": "<strong>Uzyskać dostęp</strong> do kopii danych osobowych, które o Tobie posiadamy.",
           "rectify": "<strong>Sprostować</strong> nieprawidłowe dane.",
-          "erase": "<strong>Usunąć</strong> swoje konto i powiązane dane (zdjęcia, pomiary i inne treści, które przechowujemy), z zastrzeżeniem prawnego obowiązku przechowywania.",
+          "erase": "<strong>Usunąć</strong> swoje konto i powiązane dane (zdjęcia, pomiary i inne przechowywane przez nas treści) w ustawieniach aplikacji lub pisząc do nas, z zastrzeżeniem zgodnego z prawem przechowywania (zob. Sekcja 9).",
           "restrict": "<strong>Ograniczyć</strong> lub <strong>wnieść sprzeciw</strong> wobec określonego przetwarzania oraz zażądać <strong>przenoszenia</strong> danych, które podałeś.",
-          "withdraw": "<strong>Wycofać zgodę</strong> na dane o zdrowiu i zdjęcia, usuwając je lub nie przesyłając nowych, a na powiadomienia - w ustawieniach urządzenia."
+          "withdraw": "<strong>Wycofać zgodę</strong> na dane o zdrowiu i zdjęcia, usuwając je lub nie przesyłając nowych, na kroki i sen - wyłączając dostęp w ustawieniach aplikacji, na powiadomienia - w ustawieniach urządzenia, a z wiadomości z poradami i przypomnieniami - wypisać się za pomocą linku w wiadomości."
         },
-        "exercise": "Aby skorzystać z tych praw, napisz na <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. Odpowiemy bez zbędnej zwłoki i w każdym razie w ciągu jednego miesiąca (możliwe przedłużenie o dwa miesiące w przypadku złożonych wniosków, z powiadomieniem). Anulowanie subskrypcji Pro w Apple lub Google samo w sobie nie usuwa Twojego konta StableFit."
+        "exercise": "Aby skorzystać z tych praw, napisz na <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. Odpowiemy bez zbędnej zwłoki i w każdym razie w ciągu jednego miesiąca (możliwe przedłużenie o dwa miesiące w przypadku złożonych wniosków, z powiadomieniem). Anulowanie subskrypcji Plus w Apple lub Google samo w sobie nie usuwa Twojego konta StableFit."
       },
       "children": {
         "title": "11. Dzieci",
@@ -676,7 +689,7 @@
       "twitterDescription": "Warunki korzystania z aplikacji mobilnych i strony internetowej StableFit."
     },
     "title": "Warunki korzystania",
-    "lastUpdated": "Ostatnia aktualizacja: 9 września 2026",
+    "lastUpdated": "Ostatnia aktualizacja: 10 grudnia 2026",
     "sections": {
       "introduction": {
         "title": "1. Wstęp",
@@ -693,7 +706,7 @@
         "items": {
           "tool": "<strong>Jesteśmy dostawcą narzędzia:</strong> StableFit zapewnia infrastrukturę programową. Nie udzielamy porad fitness, nie stawiamy diagnoz medycznych i nie zatrudniamy Trenerów korzystających z naszej platformy.",
           "verification": "<strong>Brak weryfikacji Trenerów:</strong> nie weryfikujemy uprawnień, dyplomów ani certyfikatów Trenerów. Klienci ponoszą wyłączną odpowiedzialność za sprawdzenie swoich Trenerów przed rozpoczęciem jakiegokolwiek programu treningowego.",
-          "clientAccess": "<strong>Dostęp Klienta:</strong> rejestracja Klienta jest dostępna wyłącznie przez osobiste zaproszenie od Trenera. Klienci nie płacą StableFit za Serwis."
+          "clientAccess": "<strong>Dostęp Klienta:</strong> Klient dołącza do Trenera na podstawie zaproszenia (linku lub kodu) od Trenera. Trener może też prowadzić Klienta bez zaproszenia: utworzyć kartę Klienta, samodzielnie wprowadzać jego dane i zaprosić Klienta do aplikacji później. Klienci nie płacą StableFit za Usługę."
         }
       },
       "medical": {
@@ -708,39 +721,42 @@
         "title": "5. Konta",
         "items": {
           "item1": "Musisz podawać dokładne informacje i zachować poufność danych logowania. Odpowiadasz za aktywność na swoim koncie.",
-          "item2": "Trenerzy mogą zapraszać Klientów. <strong>Trenerzy nie mogą usuwać Klientów</strong> z Serwisu. Jeśli potrzebujesz usunąć konto, posiadacz konta może złożyć wniosek o usunięcie zgodnie z opisem poniżej.",
-          "item3": "Aby usunąć <strong>własne</strong> konto, napisz na <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. Usunięcie konta Trenera nie anuluje automatycznie subskrypcji App Store lub Google Play; musisz anulować tę subskrypcję w sklepie zgodnie z opisem w Sekcji 6."
+          "item2": "Trenerzy mogą zapraszać Klientów i usuwać ich ze swojej listy. Jeśli Klient nie ma konta, jego karta i dane wprowadzone przez Trenera są usuwane. Jeśli Klient ma konto, zostaje jedynie odłączony od Trenera: konto i historia pozostają u Klienta, który może dołączyć do innego Trenera. Szczegóły znajdują się w naszej Polityce prywatności.",
+          "item3": "Możesz usunąć <strong>własne</strong> konto w ustawieniach aplikacji Trenera lub Klienta albo pisząc na <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. Co dzieje się z danymi po usunięciu, opisuje nasza Polityka prywatności. Usunięcie konta Trenera nie anuluje automatycznie subskrypcji App Store ani Google Play; musisz anulować tę subskrypcję w sklepie, jak opisano w Sekcji 6."
         }
       },
       "subscriptions": {
         "title": "6. Subskrypcje Trenera i płatności",
         "lead": "Ta Sekcja dotyczy Trenerów. Klienci nie są obciążani przez StableFit.",
-        "plansTitle": "<strong>6.1 Plany.</strong> Trenerzy mogą korzystać z Serwisu w ramach darmowego planu lub płatnej subskrypcji \"Pro\".",
+        "plansTitle": "<strong>6.1 Plany.</strong> Trenerzy mogą korzystać z Serwisu w ramach darmowego planu lub płatnej subskrypcji \"Plus\".",
         "items": {
           "free": "<strong>Plan darmowy:</strong> Trener może korzystać z Serwisu z pełnym dostępem do zapisu dla maksymalnie <strong>trzech (3) Klientów</strong>.",
-          "pro": "<strong>Pro:</strong> Automatycznie odnawiana subskrypcja miesięczna lub roczna. Tytuł subskrypcji, długość okresu subskrypcji i cena są wyświetlane w aplikacji Trenera w momencie zakupu i mogą się różnić w zależności od kraju i sklepu. Nie oferujemy bezpłatnego okresu próbnego.",
-          "readonly": "Jeśli Trener ma <strong>więcej niż trzech Klientów</strong> i nie ma aktywnej subskrypcji Pro (w tym po wygaśnięciu lub anulowaniu na końcu opłaconego okresu), dostęp Trenera staje się <strong>tylko do odczytu</strong>: Trener może przeglądać istniejące dane, ale nie może dodawać Klientów, treningów, pomiarów ani innych działań zapisu, które wskazujemy w aplikacji. Istniejący Klienci i ich dane nie są usuwani z powodu tego limitu. Ponieważ Trenerzy nie mogą usuwać Klientów, Trener nie może wrócić do dostępu do zapisu w planie darmowym, usuwając Klientów. Przywrócenie dostępu do zapisu, gdy Trener ma więcej niż trzech Klientów, wymaga aktywnej subskrypcji Pro."
+          "pro": "<strong>Plus:</strong> automatycznie odnawiana subskrypcja miesięczna lub roczna. Nazwa subskrypcji, długość okresu i cena są wyświetlane w App Store lub Google Play w momencie zakupu i mogą się różnić w zależności od kraju i sklepu.",
+          "trial": "<strong>Bezpłatny okres próbny:</strong> Plus może zaczynać się od bezpłatnego okresu próbnego - 7 dni dla planu miesięcznego i 14 dni dla rocznego. Sklep pokazuje okres próbny i datę pierwszego obciążenia przed potwierdzeniem zakupu, a o prawie do okresu próbnego decyduje sklep. Opłata za pierwszy okres jest pobierana na koniec okresu próbnego, chyba że wcześniej anulujesz subskrypcję (zob. 6.3 i 6.4).",
+          "promo": "<strong>Kody promocyjne:</strong> możemy oferować kody promocyjne, na przykład 50% zniżki na plan roczny. Kod promocyjny stosuje się w App Store lub Google Play; cena po zniżce, czas jej obowiązywania i cena po jego upływie są wyświetlane w sklepie przed potwierdzeniem zakupu.",
+          "readonly": "Jeśli Trener ma <strong>więcej niż trzech Klientów</strong> i nie ma aktywnej subskrypcji Plus (w tym po wygaśnięciu lub anulowaniu na koniec opłaconego lub próbnego okresu), dostęp Trenera staje się <strong>tylko do odczytu</strong>: Trener może przeglądać istniejące dane, ale nie może dodawać Klientów, treningów, pomiarów ani wykonywać innych czynności zapisu, które określamy w aplikacji. Istniejący Klienci i ich dane nie są usuwani z powodu tego limitu. Dostęp do zapisu wraca po wykupieniu Plus lub po usunięciu Klientów tak, aby zostało ich nie więcej niż trzech."
         },
-        "clientsNote": "Klienci obecnie nadal korzystają z aplikacji Klienta jak zwykle, jeśli ich Trener jest na planie darmowym lub w trybie tylko do odczytu. Później możemy ograniczyć funkcje Klienta, gdy Trener przekroczy darmowy limit lub nie ma Pro. Jeśli to zrobimy, przekażemy wcześniejsze powiadomienie przez Serwis lub e-mailem.",
+        "clientsNote": "Klienci obecnie nadal korzystają z aplikacji Klienta jak zwykle, jeśli ich Trener jest na planie darmowym lub w trybie tylko do odczytu. Później możemy ograniczyć funkcje Klienta, gdy Trener przekroczy darmowy limit lub nie ma Plus. Jeśli to zrobimy, przekażemy wcześniejsze powiadomienie przez Serwis lub e-mailem.",
         "nonPayment": "Brak płatności lub wygaśnięcie nie usuwa od razu Twoich danych. Konto Trenera pozostaje dostępne na warunkach wówczas obowiązującego planu (w tym tylko do odczytu). Przechowywanie po usunięciu konta opisuje nasza Polityka prywatności.",
-        "howYouPay": "<strong>6.2 Jak płacisz.</strong> Pro jest sprzedawane wyłącznie jako zakup w aplikacji przez Apple App Store lub Google Play. Nie przyjmujemy numerów kart. Apple lub Google (w zależności od przypadku) jest sprzedawcą transakcji. Rozliczenia mogą być przetwarzane przy wsparciu naszego dostawcy infrastruktury subskrypcji (RevenueCat).",
-        "appleTitle": "<strong>6.3 Automatycznie odnawiane subskrypcje Apple App Store.</strong> Jeśli kupujesz Pro na iOS:",
+        "howYouPay": "<strong>6.2 Jak płacisz.</strong> Plus jest sprzedawane wyłącznie jako zakup w aplikacji przez Apple App Store lub Google Play. Nie przyjmujemy numerów kart. Apple lub Google (w zależności od przypadku) jest sprzedawcą transakcji. Rozliczenia mogą być przetwarzane przy wsparciu naszego dostawcy infrastruktury subskrypcji (RevenueCat).",
+        "appleTitle": "<strong>6.3 Automatycznie odnawiane subskrypcje Apple App Store.</strong> Jeśli kupujesz Plus na iOS:",
         "appleItems": {
-          "item1": "Płatność zostanie pobrana z Twojego konta Apple ID w momencie potwierdzenia zakupu.",
-          "item2": "Subskrypcja odnawia się automatycznie, chyba że automatyczne odnawianie zostanie wyłączone co najmniej 24 godziny przed końcem bieżącego okresu.",
+          "item1": "Płatność zostanie pobrana z Twojego konta Apple ID w momencie potwierdzenia zakupu lub, jeśli subskrypcja zaczyna się od bezpłatnego okresu próbnego, na koniec okresu próbnego.",
+          "item2": "Subskrypcja odnawia się automatycznie, chyba że automatyczne odnawianie zostanie wyłączone co najmniej 24 godziny przed końcem bieżącego okresu (w tym próbnego).",
           "item3": "Twoje konto zostanie obciążone za odnowienie w ciągu 24 godzin przed końcem bieżącego okresu, według ceny, która została Ci ujawniona.",
-          "item4": "Możesz zarządzać subskrypcją i wyłączyć automatyczne odnawianie w ustawieniach konta Apple ID po zakupie (Settings &gt; [your name] &gt; Subscriptions)."
+          "item4": "Możesz zarządzać subskrypcją i wyłączyć automatyczne odnawianie w ustawieniach konta Apple ID po zakupie (Settings &gt; [your name] &gt; Subscriptions).",
+          "item5": "Aby uniknąć opłaty po okresie próbnym, anuluj subskrypcję w tym samym miejscu co najmniej 24 godziny przed jego końcem. Dostęp do Plus pozostaje do końca okresu próbnego."
         },
-        "google": "<strong>6.4 Subskrypcje Google Play.</strong> Jeśli kupujesz Pro na Androidzie, płatność jest pobierana z Twojego konta Google. Subskrypcja odnawia się automatycznie, dopóki nie anulujesz jej w Google Play (Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions). Anulowanie i zwroty są obsługiwane zgodnie z politykami Google Play.",
-        "tied": "<strong>6.5 Subskrypcja jest powiązana z Twoim kontem StableFit.</strong> Dostęp Pro jest przypisany do Twojego konta Trenera i przechowywany na naszych serwerach. Zmiana urządzeń, reinstalacja aplikacji lub logowanie na innym urządzeniu <strong>nie</strong> wymaga nowego zakupu, dopóki subskrypcja pozostaje aktywna. Możesz użyć Restore Purchases w aplikacji, aby ponownie zsynchronizować się z Apple lub Google. Anulowanie i rozliczenia pozostają w sklepie, w którym pierwotnie wykupiono subskrypcję.",
+        "google": "<strong>6.4 Subskrypcje Google Play.</strong> Jeśli kupujesz Plus na Androidzie, płatność jest pobierana z Twojego konta Google. Jeśli subskrypcja zaczyna się od bezpłatnego okresu próbnego, pierwsze obciążenie następuje na koniec okresu próbnego; aby uniknąć opłaty, anuluj subskrypcję w Google Play przed jego końcem, a dostęp do Plus pozostanie do końca okresu próbnego. Subskrypcja odnawia się automatycznie, dopóki jej nie anulujesz w Google Play (Google Play &gt; Płatności i subskrypcje &gt; Subskrypcje). Anulowanie i zwroty odbywają się zgodnie z zasadami Google Play.",
+        "tied": "<strong>6.5 Subskrypcja jest powiązana z Twoim kontem StableFit.</strong> Dostęp Plus jest przypisany do Twojego konta Trenera i przechowywany na naszych serwerach. Zmiana urządzeń, reinstalacja aplikacji lub logowanie na innym urządzeniu <strong>nie</strong> wymaga nowego zakupu, dopóki subskrypcja pozostaje aktywna. Możesz użyć Restore Purchases w aplikacji, aby ponownie zsynchronizować się z Apple lub Google. Anulowanie i rozliczenia pozostają w sklepie, w którym pierwotnie wykupiono subskrypcję.",
         "refunds": "<strong>6.6 Zwroty.</strong> Wnioski o zwrot zakupów w aplikacji należy składać do Apple lub Google zgodnie z ich warunkami. StableFit nie może przetwarzać zwrotów sklepowych i nie jest sprzedawcą tych płatności.",
         "price": "<strong>6.7 Zmiany cen.</strong> Apple lub Google mogą powiadomić Cię o zmianach cen zgodnie ze swoimi zasadami. Dalsze odnawianie po zmianie podlega warunkom właściwego sklepu oraz ewentualnej zgodzie, której wymagają.",
-        "coachClient": "<strong>6.8 Płatności Trener-Klient.</strong> Każda transakcja finansowa za usługi trenerskie odbywa się wyłącznie między Trenerem a Klientem. StableFit nie jest stroną tych transakcji i nie ponosi odpowiedzialności za zwroty ani spory dotyczące opłat trenerskich."
+        "coachClient": "<strong>6.8 Płatności między Trenerem a Klientem.</strong> Wszelkie transakcje finansowe za usługi trenerskie odbywają się wyłącznie między Trenerem a Klientem. Trener może prowadzić w Usłudze ewidencję pakietów i płatności swoich Klientów, a Klient może zgłosić Trenerowi płatność; kursy walut do tej ewidencji Usługa pobiera automatycznie. StableFit nie przyjmuje i nie przetwarza tych płatności, a jedynie przechowuje zapisy Trenera. StableFit nie jest stroną tych transakcji i nie odpowiada za zwroty ani spory dotyczące opłat za trening."
       },
       "content": {
         "title": "7. Treści użytkownika i zdjęcia postępów",
         "items": {
-          "voluntary": "<strong>Dobrowolne przesyłanie:</strong> Klienci mogą przesyłać zdjęcia (przód, bok, tył), pomiary ciała, treningi, dzienniki żywienia, ankiety i wiadomości. Przesyłanie zdjęć jest całkowicie opcjonalne.",
+          "voluntary": "<strong>Dobrowolne przesyłanie:</strong> Klienci mogą przesyłać zdjęcia (z przodu, z boku, z tyłu), pomiary ciała, treningi, nagrania wideo ćwiczeń, dzienniki żywienia (w tym zdjęcia posiłków), ankiety, wiadomości i wiadomości głosowe. Trener może wprowadzać dane Klienta, którego prowadzi bez zaproszenia. Przesyłanie zdjęć i nagrań wideo jest całkowicie dobrowolne.",
           "ownership": "<strong>Własność:</strong> zachowujesz wszystkie prawa do treści, które przesyłasz.",
           "license": "<strong>Licencja dla nas:</strong> przesyłając treści, udzielasz StableFit ograniczonej licencji na przechowywanie i wyświetlanie tych treści wyłącznie Tobie i Twojemu przypisanemu Trenerowi w celu świadczenia Serwisu.",
           "prohibited": "<strong>Zakazane treści:</strong> zgadzasz się nie przesyłać treści nielegalnych, pornograficznych (akty seksualne), nękających ani naruszających prawa osób trzecich. Zastrzegamy sobie prawo (ale nie mamy obowiązku) do usuwania takich treści."
@@ -757,11 +773,11 @@
       "liability": {
         "title": "10. Ograniczenie odpowiedzialności",
         "text1": "W maksymalnym zakresie dozwolonym przez właściwe prawo StableFit nie ponosi odpowiedzialności za jakiekolwiek szkody pośrednie, przypadkowe, szczególne lub następcze, w tym między innymi za utratę zysków, danych lub wartości firmy. Wyraźnie wyłączamy odpowiedzialność za jakiekolwiek działania lub porady udzielane przez Trenerów Klientom.",
-        "text2": "Nic w tych Warunkach nie ogranicza odpowiedzialności za śmierć lub uszczerbek na zdrowiu spowodowany niedbalstwem, oszustwem lub wprowadzeniem w błąd ani żadnej odpowiedzialności, której nie można ograniczyć na podstawie prawa polskiego lub innego bezwzględnie obowiązującego prawa. Jeśli jesteś konsumentem w Unii Europejskiej, Twoje bezwzględne ustawowe prawa pozostają nienaruszone. Trenerzy korzystają z Serwisu jako profesjonaliści; konsumenckie prawo odstąpienia od treści cyfrowych nie dotyczy zawodowego korzystania z Pro. Zakupy w aplikacji nadal podlegają warunkom Apple lub Google."
+        "text2": "Nic w tych Warunkach nie ogranicza odpowiedzialności za śmierć lub uszczerbek na zdrowiu spowodowany niedbalstwem, oszustwem lub wprowadzeniem w błąd ani żadnej odpowiedzialności, której nie można ograniczyć na podstawie prawa polskiego lub innego bezwzględnie obowiązującego prawa. Jeśli jesteś konsumentem w Unii Europejskiej, Twoje bezwzględne ustawowe prawa pozostają nienaruszone. Trenerzy korzystają z Serwisu jako profesjonaliści; konsumenckie prawo odstąpienia od treści cyfrowych nie dotyczy zawodowego korzystania z Plus. Zakupy w aplikacji nadal podlegają warunkom Apple lub Google."
       },
       "changes": {
         "title": "11. Zmiany Serwisu i tych Warunków",
-        "text": "Możemy zmieniać funkcje Serwisu (w tym limity planów) oraz te Warunki. W przypadku istotnych zmian zaktualizujemy datę „Ostatnia aktualizacja” i, gdy jest to wymagane, przekażemy powiadomienie w aplikacji lub e-mailem. Dalsze korzystanie po dacie wejścia w życie oznacza akceptację, z wyjątkiem sytuacji, gdy bezwzględnie obowiązujące prawo wymaga innego trybu. Jeśli się nie zgadzasz, zaprzestań korzystania z Serwisu i, jeśli masz Pro, anuluj automatyczne odnawianie w sklepie."
+        "text": "Możemy zmieniać funkcje Serwisu (w tym limity planów) oraz te Warunki. W przypadku istotnych zmian zaktualizujemy datę „Ostatnia aktualizacja” i, gdy jest to wymagane, przekażemy powiadomienie w aplikacji lub e-mailem. Dalsze korzystanie po dacie wejścia w życie oznacza akceptację, z wyjątkiem sytuacji, gdy bezwzględnie obowiązujące prawo wymaga innego trybu. Jeśli się nie zgadzasz, zaprzestań korzystania z Serwisu i, jeśli masz Plus, anuluj automatyczne odnawianie w sklepie."
       },
       "law": {
         "title": "12. Prawo właściwe",
@@ -1632,7 +1648,7 @@
       "regon": "REGON: 540758121"
     },
     "under": {
-      "copy": "© 2025 SavvaDev - Ihor Savva",
+      "copy": "© 2026 SavvaDev - Ihor Savva",
       "privacy": "Polityka prywatności",
       "terms": "Warunki korzystania"
     }
