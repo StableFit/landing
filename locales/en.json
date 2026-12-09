@@ -566,7 +566,7 @@
       "twitterDescription": "How StableFit collects, uses, and protects personal data of coaches and clients."
     },
     "title": "Privacy Policy",
-    "lastUpdated": "Last Updated: 9 September 2026",
+    "lastUpdated": "Last Updated: 10 December 2026",
     "sections": {
       "introduction": {
         "title": "1. Introduction",
@@ -577,29 +577,35 @@
         "title": "2. Roles (Coach and Client)",
         "items": {
           "item1": "<strong>StableFit</strong> is the controller of your account, authentication, device and usage data, push tokens, analytics and crash data, and Coach subscription status (billing records we store on our servers).",
-          "item2": "<strong>Your Coach</strong> is an independent controller of personal data they process in the course of coaching (training plans, notes, surveys they send, and the progress data they view). We process that content to provide the platform.",
-          "item3": "By accepting a Coach invitation, a Client understands that the assigned Coach can see the Client's progress data and photos in the Service. Coaches cannot delete Clients; a Client who wants data removed should contact us (and may also ask their Coach to stop using the data in their own records)."
+          "item2": "<strong>Your Coach</strong> is an independent controller for personal data they process in their coaching (training plans, notes, surveys they send, progress data they view, records of Clients' packages and payments, and the data of a Client without an account that the Coach enters themselves). We process that content to provide the platform.",
+          "item3": "By joining a Coach, the Client understands that the Coach can see the Client's progress data, photos, workouts, nutrition and, with separate consent, steps and sleep. If the Client moves to another Coach, the new Coach sees the Client's workout history, including the part with the previous Coach (view only). A Coach can remove a Client, and a Client can delete their account in the app (see Section 9) and may also ask their Coach to stop using the data in the Coach's own records."
         }
       },
       "info": {
         "title": "3. Information We Collect",
         "items": {
-          "account": "<strong>Account data:</strong> name, email address, role (Coach or Client), authentication identifiers. You may sign in with Apple or Google; those providers share the identifiers you authorize.",
+          "account": "<strong>Account data:</strong> name, email address, role (Coach or Client), authentication identifiers. You can sign in with a code we send to your email, or with Apple or Google; those providers share identifiers you authorise.",
           "health": "<strong>Health and fitness data (special category):</strong> if you choose to provide it - body measurements (for example weight and circumferences), progress photos, workout logs, nutrition and water logs, and survey answers about training or diet. Processing this data requires your explicit consent. Some features will not work if you do not provide it.",
+          "healthSync": "<strong>Steps and sleep from Apple Health and Health Connect (special category):</strong> only with your explicit consent, we read your steps and sleep, starting 7 days before your profile was created, and store daily totals. We only read this data and write nothing to Apple Health or Health Connect. On Android the data may refresh in the background about once an hour. Only you and your current Coach can see it, and the Coach only after you agree for that Coach. If you change Coach, the data stays, but the new Coach sees it only after you agree again. You can turn off access in the app settings: saved data is deleted immediately and nothing changes on your phone. If you delete a record in Apple Health or Health Connect, we update only the last 7 days, and older data stays until you turn off access. We use this data only to show it to you and your Coach, in line with the rules of Apple (HealthKit) and Google Play (Health Connect): we do not use it for advertising or marketing, do not sell it, do not use it to train AI, and do not share it with anyone else, except the processors needed to run the Service.",
+          "meals": "<strong>Food photos and descriptions for AI:</strong> to log a meal, you can send a photo of the meal or of a product label, or a text description. We pass the photo, the text and the contents of the meal you are editing to AI providers (see Section 6) to recognise the meal and suggest its nutrition values, and we store the result in your nutrition log. The providers do not receive your name or email. To look up a product by barcode, we send only the barcode number to Open Food Facts.",
+          "media": "<strong>Videos and voice messages:</strong> if you allow camera and microphone access, you can record videos of your sets (for example, so your Coach can check your technique) and send voice messages in chat. The camera and microphone are used only while you record. These files are stored in Supabase and are available to you and the other person in the chat (Coach or Client). You can turn off access in device settings.",
+          "finance": "<strong>Coach finances:</strong> a Coach can keep records of their Clients' packages and payments (package name, amount, currency, dates, payment status), and a Client can tell the Coach about a payment in the app. StableFit does not accept or process these payments and only stores the Coach's records. We fetch exchange rates automatically from public sources (the European Central Bank and the National Bank of Ukraine); no personal data is sent to them.",
+          "offline": "<strong>Data on your device:</strong> workout data is stored on your device so the app works offline, and is sent to our servers as soon as there is a connection.",
           "communications": "<strong>Communications:</strong> in-app chat and similar messages between Coach and Client.",
           "device": "<strong>Device and usage data:</strong> app logs, device type, OS version, performance data, crash reports, and approximate diagnostics needed to run the Service.",
           "push": "<strong>Push notifications:</strong> a device push token (Apple Push Notification service or Firebase Cloud Messaging) if you allow notifications.",
+          "email": "<strong>Emails:</strong> we send sign-in codes and service emails (for example about your subscription) to your address, as well as emails with tips and reminders about using the app. We record delivery, opens and link clicks, and we stop sending to addresses that bounce or report spam.",
           "analytics": "<strong>Analytics:</strong> events about how you use the app, collected via Google Firebase (Analytics, Crashlytics, Performance, Remote Config) and PostHog (product analytics).",
-          "subscription": "<strong>Subscription data (Coaches):</strong> product identifier, store (App Store or Google Play), billing period, transaction identifiers, subscription status, and related timestamps. This status is stored on your StableFit account so Pro access follows the account, not a single device. We do <strong>not</strong> receive your full payment card number. Apple and Google process the payment."
+          "subscription": "<strong>Subscription data (Coaches):</strong> product identifier, store (App Store or Google Play), billing period, trial and promo code if any, transaction identifiers, subscription status, and related timestamps. This status is stored on your StableFit account so Plus access follows your account, not a single device. We do <strong>not</strong> receive your full payment card number. Apple and Google process payment."
         },
         "noSell": "We do <strong>not</strong> sell your personal data or photos to third parties, and we do not use progress photos for advertising."
       },
       "legalBases": {
         "title": "4. Legal Bases (GDPR / Polish RODO)",
         "items": {
-          "contract": "<strong>Contract</strong> (Art. 6(1)(b)): creating and operating your account, providing the Service, storing Coach subscription status, customer support.",
-          "consent": "<strong>Consent</strong> (Art. 6(1)(a) and, for health data, Art. 9(2)(a)): health and fitness data, progress photos, optional push notifications. You may withdraw consent at any time (for example by deleting photos or measurements, disabling notifications, or requesting account deletion). Withdrawal does not affect processing already carried out.",
-          "legitimate": "<strong>Legitimate interests</strong> (Art. 6(1)(f)): security, fraud prevention, fixing bugs, and understanding product usage (Firebase and PostHog) in a way that is proportionate and not overridden by your interests.",
+          "contract": "<strong>Contract</strong> (Art. 6(1)(b)): creating and running your account, sign-in codes and service emails, providing the Service (including workout sync, chat, videos and voice messages, the payment records a Coach keeps), storing Coach subscription status, customer support.",
+          "consent": "<strong>Consent</strong> (Art. 6(1)(a) and, for health data, Art. 9(2)(a)): health and fitness data, progress photos, steps and sleep from Apple Health / Health Connect, food photos and descriptions you send for AI recognition, optional push notifications. You may withdraw consent at any time (for example by deleting photos or measurements, turning off steps and sleep access or notifications, no longer using AI recognition, or deleting your account). Withdrawal does not affect processing already done.",
+          "legitimate": "<strong>Legitimate interests</strong> (Art. 6(1)(f)): security, fraud prevention, fixing bugs, understanding product use (Firebase and PostHog), emails with tips and reminders and their delivery statistics (with an unsubscribe link in every such email), in a way that is proportionate and not overridden by your interests.",
           "obligation": "<strong>Legal obligation</strong> (Art. 6(1)(c)): where we must keep limited billing or accounting records or respond to lawful requests."
         }
       },
@@ -608,19 +614,23 @@
         "items": {
           "item1": "To provide and maintain the Service, including matching a Client with their assigned Coach.",
           "item2": "To allow Coaches to view Client progress after the Client is assigned.",
-          "item3": "To apply Coach plan limits (free plan up to three Clients; Pro via in-app subscription) and keep subscription status on the Coach account across devices.",
-          "item4": "To send transactional and (if enabled) push notifications.",
-          "item5": "To monitor usage, diagnose crashes, and improve the Service."
+          "item3": "To apply Coach plan limits (free plan up to three Clients; Plus via in-app subscription) and keep subscription status on the Coach account across devices.",
+          "item4": "To send sign-in codes, service emails, emails with tips and reminders (which you can unsubscribe from) and, if enabled, push notifications.",
+          "item5": "To monitor usage, diagnose crashes, and improve the Service.",
+          "item6": "To recognise meals and suggest their nutrition values with AI when you use this feature yourself."
         }
       },
       "sharing": {
         "title": "6. Sharing and Processors",
         "lead": "We share data only as needed to run the Service:",
         "items": {
-          "coach": "<strong>With your Coach:</strong> the assigned Coach can access your progress data and photos in the app. Our app does not provide a dedicated \"Download\" button, but a Coach using a web browser may still save images with standard browser functions.",
+          "coach": "<strong>With your Coach:</strong> your assigned Coach can access your progress data, photos, workouts (including set videos), nutrition, your chat messages with them and, with your consent, steps and sleep. There is no separate \"Download\" button in our app, but a Coach using a web browser can still save images with standard browser features.",
           "supabase": "<strong>Supabase</strong> - database, authentication, and file storage. Data location: EU (North).",
           "firebase": "<strong>Google Firebase</strong> (Google Ireland Limited / Google LLC) - Analytics, Crashlytics, Performance, Remote Config, Cloud Messaging.",
           "posthog": "<strong>PostHog</strong> - product analytics.",
+          "ai": "<strong>Google (Gemini API)</strong> and <strong>Anthropic</strong> - recognising meals and nutrition values from the photos or text you send (Gemini is the main provider, Anthropic the backup). Under the terms of their paid APIs, this data is not used to train models; the providers may keep it for a limited time to prevent abuse (Anthropic - up to 30 days).",
+          "openfoodfacts": "<strong>Open Food Facts</strong> - product lookup by barcode. We send only the barcode number, with no data about you.",
+          "resend": "<strong>Resend</strong> - sending emails (sign-in codes, service emails, tips and reminders) and their delivery statistics. Emails are sent from infrastructure in the EU. You can unsubscribe from tips and reminders with the link in every such email; sign-in codes and essential service emails (for example about subscription billing) still arrive after that.",
           "revenuecat": "<strong>RevenueCat</strong> - subscription status and App Store / Google Play receipt validation. Apple and Google process the purchase itself.",
           "appleGoogle": "<strong>Apple / Google</strong> - Sign in with Apple, Google Sign-In, push delivery, and in-app purchases where you use those services.",
           "cloudflare": "<strong>Cloudflare</strong> - hosting and security for this website.",
@@ -629,15 +639,18 @@
       },
       "transfers": {
         "title": "7. International Transfers",
-        "text": "Some processors (including Google, PostHog, RevenueCat, and Apple) may process data outside the European Economic Area, including in the United States. Where we do so, we rely on an adequacy decision (including the EU-US Data Privacy Framework where a processor is certified) and/or Standard Contractual Clauses, plus supplementary measures where appropriate."
+        "text": "Some processors (including Google, Anthropic, Resend, PostHog, RevenueCat and Apple) may process data outside the European Economic Area, including in the United States. Where we do so, we rely on adequacy decisions (including the EU-US Data Privacy Framework where the processor is certified) and/or Standard Contractual Clauses, plus supplementary measures where appropriate."
       },
       "storage": {
         "title": "8. Data Storage and Security",
-        "text": "Account and content data (including photos) are stored using Supabase. Access to photos is limited to the authorized Client and their assigned Coach, plus our processors as needed to operate storage. No method of transmission or storage is 100% secure; we use commercially reasonable technical and organizational measures."
+        "text": "Account data and content (including photos, videos and voice messages) are stored using Supabase. Access to photos and videos is restricted to the authorised Client and their assigned Coach, access to chat files to the chat participants, and to our processors as needed to operate storage. Workout data not yet sent to the server is kept on your device for a while. No method of transmission or storage is 100% secure; we use commercially reasonable technical and organisational measures."
       },
       "retention": {
         "title": "9. Retention",
-        "text": "We keep personal data while your account is active and as needed for the purposes in this Policy. After we process an account deletion request, we remove data from our active databases. Limited copies may remain in backups for a short period until those backups rotate. Subscription and transaction identifiers may be kept for as long as Apple, Google, or applicable accounting rules require. If a Coach is in read-only mode for plan limits, we do not delete Client data for that reason alone."
+        "text": "We keep personal data while your account is active and as needed for the purposes in this Policy. You can delete your account in the settings of the Coach or Client app, or by emailing us; after deletion we remove the data from our active databases and file storage, delete your profile in PostHog analytics (keeping only de-identified technical events) and, for a Coach, the RevenueCat customer. Limited copies may remain in backups for a short period until those backups rotate. Subscription and transaction identifiers may be kept as long as required by Apple, Google, or applicable accounting rules. If a Coach is read-only due to plan limits, we do not delete Clients' data for that reason alone.",
+        "clientDeletes": "<strong>A Client deletes their account:</strong> the Client's profile, workouts, measurements, photos, videos, nutrition, steps and sleep, messages and other content are deleted. Records of this Client's packages and payments stay in the Coach's finances under the name the Coach used for the Client, because they are the Coach's own records; open debts in them are closed.",
+        "coachDeletes": "<strong>A Coach deletes their account:</strong> the Coach's profile, exercises, templates, notes, finances, chats (with the Clients' messages in them) and Clients without an account, with all their data, are deleted. Clients with an account are only detached from the Coach: their accounts, workout history and survey answers stay with them (the Coach's exercises in those workouts keep only their names), and they can join another Coach.",
+        "coachRemoves": "<strong>A Coach removes a Client:</strong> a Client without an account is deleted with all the data the Coach entered. A Client with an account is detached from the Coach and keeps their account and history; the private chat with that Coach is deleted, and the Coach keeps only the records of this Client's packages and payments."
       },
       "rights": {
         "title": "10. Your Rights",
@@ -645,11 +658,11 @@
         "items": {
           "access": "<strong>Access</strong> a copy of the personal data we hold about you.",
           "rectify": "<strong>Rectify</strong> inaccurate data.",
-          "erase": "<strong>Erase</strong> your account and associated data (photos, measurements, and other content we store), subject to legal retention.",
+          "erase": "<strong>Erase</strong> your account and associated data (photos, measurements and other content we store) in the app settings or by writing to us, subject to lawful retention (see Section 9).",
           "restrict": "<strong>Restrict</strong> or <strong>object</strong> to certain processing, and request <strong>portability</strong> of data you provided.",
-          "withdraw": "<strong>Withdraw consent</strong> for health data and photos by deleting them or not uploading new ones, and for notifications in device settings."
+          "withdraw": "<strong>Withdraw consent</strong> for health data and photos by deleting them or not uploading new ones, for steps and sleep by turning off access in the app settings, for notifications in device settings, and unsubscribe from tips and reminder emails with the link in the email."
         },
-        "exercise": "To exercise these rights, email <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. We will respond without undue delay and in any event within one month (extendable by two months for complex requests, with notice). Cancelling a Pro subscription in Apple or Google does not by itself delete your StableFit account."
+        "exercise": "To exercise these rights, email <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. We will respond without undue delay and in any event within one month (extendable by two months for complex requests, with notice). Cancelling a Plus subscription in Apple or Google does not by itself delete your StableFit account."
       },
       "children": {
         "title": "11. Children",
@@ -676,7 +689,7 @@
       "twitterDescription": "Terms of use for StableFit mobile apps and website."
     },
     "title": "Terms of Use",
-    "lastUpdated": "Last Updated: 9 September 2026",
+    "lastUpdated": "Last Updated: 10 December 2026",
     "sections": {
       "introduction": {
         "title": "1. Introduction",
@@ -693,7 +706,7 @@
         "items": {
           "tool": "<strong>We are a Tool Provider:</strong> StableFit provides the software infrastructure. We do not provide fitness advice, medical diagnosis, or employ the Coaches using our platform.",
           "verification": "<strong>No Coach Verification:</strong> We do not verify the credentials, diplomas, or certifications of Coaches. Clients are solely responsible for vetting their Coaches before engaging in any training program.",
-          "clientAccess": "<strong>Client access:</strong> Client registration is available only via a personal invitation from a Coach. Clients do not pay StableFit for the Service."
+          "clientAccess": "<strong>Client Access:</strong> a Client joins a Coach by the Coach's invitation (a link or a code). A Coach can also keep a Client without an invitation: create the Client's card, enter the Client's data themselves and invite the Client to the app later. Clients do not pay StableFit for the Service."
         }
       },
       "medical": {
@@ -708,39 +721,42 @@
         "title": "5. Accounts",
         "items": {
           "item1": "You must provide accurate information and keep your login credentials confidential. You are responsible for activity under your account.",
-          "item2": "Coaches may invite Clients. <strong>Coaches cannot delete Clients</strong> from the Service. If you need an account removed, the account holder may request deletion as described below.",
-          "item3": "To delete <strong>your own</strong> account, email <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. Deletion of a Coach account does not automatically cancel an App Store or Google Play subscription; you must cancel that subscription in the store as described in Section 6."
+          "item2": "Coaches can invite Clients and remove them from their list. If the Client has no account, the Client's card and the data the Coach entered are deleted. If the Client has an account, the Client is only detached from the Coach: the account and history stay with the Client, who can join another Coach. Details are in our Privacy Policy.",
+          "item3": "You can delete <strong>your own</strong> account in the settings of the Coach or Client app, or by emailing <a href=\"mailto:support@stable-fit.com\">support@stable-fit.com</a>. What happens to the data after deletion is described in our Privacy Policy. Deleting a Coach account does not automatically cancel an App Store or Google Play subscription; you must cancel that subscription in the store as described in Section 6."
         }
       },
       "subscriptions": {
         "title": "6. Coach Subscriptions and Payments",
         "lead": "This Section applies to Coaches. Clients are not charged by StableFit.",
-        "plansTitle": "<strong>6.1 Plans.</strong> Coaches may use the Service under a free plan or a paid \"Pro\" subscription.",
+        "plansTitle": "<strong>6.1 Plans.</strong> Coaches may use the Service under a free plan or a paid \"Plus\" subscription.",
         "items": {
           "free": "<strong>Free plan:</strong> A Coach may use the Service with full write access for up to <strong>three (3) Clients</strong>.",
-          "pro": "<strong>Pro:</strong> Auto-renewable monthly or yearly subscription. The title of the subscription, length of the subscription period, and price are displayed in the Coach application at the time of purchase and may vary by country and store. We do not offer a free trial.",
-          "readonly": "If a Coach has <strong>more than three Clients</strong> and does not have an active Pro subscription (including after expiry or cancellation at the end of a paid period), the Coach's access becomes <strong>read-only</strong>: the Coach may view existing data but may not add Clients, workouts, measurements, or other write actions we designate in the app. Existing Clients and their data are not deleted because of this limit. Because Coaches cannot delete Clients, a Coach cannot return to free-plan write access by removing Clients. Restoring write access while the Coach has more than three Clients requires an active Pro subscription."
+          "pro": "<strong>Plus:</strong> an auto-renewing monthly or yearly subscription. The subscription name, period length and price are shown in the App Store or Google Play at the time of purchase and may vary by country and store.",
+          "trial": "<strong>Free trial:</strong> Plus may start with a free trial - 7 days for the monthly plan and 14 days for the yearly plan. The store shows the trial and the date of the first charge before you confirm the purchase, and the store decides who is eligible for a trial. The first period is charged at the end of the trial unless you cancel before then (see 6.3 and 6.4).",
+          "promo": "<strong>Promo codes:</strong> we may offer promo codes, for example 50% off the yearly plan. A promo code is applied in the App Store or Google Play; the discounted price, how long it lasts and the price after it are shown in the store before you confirm the purchase.",
+          "readonly": "If a Coach has <strong>more than three Clients</strong> and no active Plus subscription (including after expiry or cancellation at the end of a paid or trial period), the Coach's access becomes <strong>read-only</strong>: the Coach can view existing data but cannot add Clients, workouts, measurements or other write actions we define in the app. Existing Clients and their data are not deleted because of this limit. Write access comes back with Plus, or after the Coach removes Clients so that no more than three remain."
         },
-        "clientsNote": "Clients currently keep using the Client application as usual if their Coach is on the free plan or in read-only mode. We may later limit Client features when the Coach is over the free limit or without Pro. If we do, we will provide prior notice through the Service or by email.",
+        "clientsNote": "Clients currently keep using the Client application as usual if their Coach is on the free plan or in read-only mode. We may later limit Client features when the Coach is over the free limit or without Plus. If we do, we will provide prior notice through the Service or by email.",
         "nonPayment": "Non-payment or expiry does not immediately delete your data. The Coach account remains available on the terms of the then-applicable plan (including read-only). Retention after account deletion is described in our Privacy Policy.",
-        "howYouPay": "<strong>6.2 How you pay.</strong> Pro is sold only as an in-app purchase through the Apple App Store or Google Play. We do not take card numbers. Apple or Google (as applicable) is the merchant of record for the transaction. Billing may be processed with the assistance of our subscription infrastructure provider (RevenueCat).",
-        "appleTitle": "<strong>6.3 Apple App Store auto-renewable subscriptions.</strong> If you purchase Pro on iOS:",
+        "howYouPay": "<strong>6.2 How you pay.</strong> Plus is sold only as an in-app purchase through the Apple App Store or Google Play. We do not take card numbers. Apple or Google (as applicable) is the merchant of record for the transaction. Billing may be processed with the assistance of our subscription infrastructure provider (RevenueCat).",
+        "appleTitle": "<strong>6.3 Apple App Store auto-renewable subscriptions.</strong> If you purchase Plus on iOS:",
         "appleItems": {
-          "item1": "Payment will be charged to your Apple ID account at confirmation of purchase.",
-          "item2": "The subscription automatically renews unless auto-renew is turned off at least 24 hours before the end of the current period.",
+          "item1": "Payment will be charged to your Apple ID account at confirmation of purchase or, if the subscription starts with a free trial, at the end of the trial.",
+          "item2": "The subscription automatically renews unless auto-renew is turned off at least 24 hours before the end of the current period (including a trial).",
           "item3": "Your account will be charged for renewal within 24 hours prior to the end of the current period, at the price disclosed to you.",
-          "item4": "You can manage the subscription and turn off auto-renewal in your Apple ID Account Settings after purchase (Settings &gt; [your name] &gt; Subscriptions)."
+          "item4": "You can manage the subscription and turn off auto-renewal in your Apple ID Account Settings after purchase (Settings &gt; [your name] &gt; Subscriptions).",
+          "item5": "To avoid being charged after a trial, cancel the subscription in the same place at least 24 hours before the trial ends. Plus access stays until the end of the trial."
         },
-        "google": "<strong>6.4 Google Play subscriptions.</strong> If you purchase Pro on Android, payment is charged to your Google account. The subscription renews automatically until you cancel it in Google Play (Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions). Cancellation and refunds are handled under Google Play's policies.",
-        "tied": "<strong>6.5 Subscription is tied to your StableFit account.</strong> Pro access is attached to your Coach account and stored on our servers. Changing devices, reinstalling the app, or signing in on another device does <strong>not</strong> require a new purchase while the subscription remains active. You may use Restore Purchases in the app to resynchronize with Apple or Google. Cancellation and billing remain with the store where you originally subscribed.",
+        "google": "<strong>6.4 Google Play Subscriptions.</strong> If you purchase Plus on Android, payment is charged to your Google account. If the subscription starts with a free trial, the first charge happens at the end of the trial; to avoid being charged, cancel the subscription in Google Play before the trial ends, and Plus access stays until the end of the trial. The subscription renews automatically until you cancel it in Google Play (Google Play &gt; Payments &amp; subscriptions &gt; Subscriptions). Cancellations and refunds follow Google Play's policies.",
+        "tied": "<strong>6.5 Subscription is tied to your StableFit account.</strong> Plus access is attached to your Coach account and stored on our servers. Changing devices, reinstalling the app, or signing in on another device does <strong>not</strong> require a new purchase while the subscription remains active. You may use Restore Purchases in the app to resynchronize with Apple or Google. Cancellation and billing remain with the store where you originally subscribed.",
         "refunds": "<strong>6.6 Refunds.</strong> Requests for refunds of in-app purchases must be made to Apple or Google under their respective terms. StableFit cannot process store refunds and is not the merchant of record for those payments.",
         "price": "<strong>6.7 Price changes.</strong> Apple or Google may notify you of price changes according to their rules. Continued renewal after a change is subject to the applicable store terms and any consent they require.",
-        "coachClient": "<strong>6.8 Coach–Client payments.</strong> Any financial transaction for coaching services is strictly between the Coach and the Client. StableFit is not a party to those transactions and is not responsible for refunds or disputes regarding coaching fees."
+        "coachClient": "<strong>6.8 Coach-Client Payments.</strong> Any financial transaction for coaching services is strictly between the Coach and the Client. A Coach can keep records of Clients' packages and payments in the Service, and a Client can tell the Coach about a payment; the Service fetches exchange rates for these records automatically. StableFit does not accept or process these payments and only stores the Coach's records. StableFit is not a party to these transactions and is not responsible for refunds or disputes over coaching fees."
       },
       "content": {
         "title": "7. User Content and Progress Photos",
         "items": {
-          "voluntary": "<strong>Voluntary upload:</strong> Clients may upload photos (front, side, back), body measurements, workouts, nutrition logs, surveys, and messages. Uploading photos is entirely optional.",
+          "voluntary": "<strong>Voluntary Upload:</strong> Clients may upload photos (front, side, back), body measurements, workouts, exercise videos, nutrition logs (including food photos), surveys, messages and voice messages. A Coach may enter the data of a Client they keep without an invitation. Uploading photos and videos is entirely optional.",
           "ownership": "<strong>Ownership:</strong> You retain all rights to the content you upload.",
           "license": "<strong>License to us:</strong> By uploading content, you grant StableFit a limited license to store and display this content solely to you and your assigned Coach for the purpose of providing the Service.",
           "prohibited": "<strong>Prohibited content:</strong> You agree not to upload content that is illegal, pornographic (sexual acts), harassing, or that violates any third-party rights. We reserve the right (but have no obligation) to remove such content."
@@ -757,11 +773,11 @@
       "liability": {
         "title": "10. Limitation of Liability",
         "text1": "To the maximum extent permitted by applicable law, StableFit shall not be liable for any indirect, incidental, special, or consequential damages, including but not limited to damages for loss of profits, data, or goodwill. We explicitly disclaim liability for any actions or advice provided by Coaches to Clients.",
-        "text2": "Nothing in these Terms limits liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any liability that cannot be limited under Polish or other applicable mandatory law. If you are a consumer in the European Union, your mandatory statutory rights are not affected. Coaches use the Service as professionals; consumer withdrawal rights for digital content do not apply to professional use of Pro. In-app purchases remain subject to Apple's or Google's terms."
+        "text2": "Nothing in these Terms limits liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any liability that cannot be limited under Polish or other applicable mandatory law. If you are a consumer in the European Union, your mandatory statutory rights are not affected. Coaches use the Service as professionals; consumer withdrawal rights for digital content do not apply to professional use of Plus. In-app purchases remain subject to Apple's or Google's terms."
       },
       "changes": {
         "title": "11. Changes to the Service and to these Terms",
-        "text": "We may change features of the Service (including plan limits) and these Terms. For material changes, we will update the \"Last Updated\" date and, where required, provide notice in the app or by email. Continued use after the effective date constitutes acceptance, except where mandatory law requires a different process. If you do not agree, stop using the Service and, if you have Pro, cancel auto-renewal in the store."
+        "text": "We may change features of the Service (including plan limits) and these Terms. For material changes, we will update the \"Last Updated\" date and, where required, provide notice in the app or by email. Continued use after the effective date constitutes acceptance, except where mandatory law requires a different process. If you do not agree, stop using the Service and, if you have Plus, cancel auto-renewal in the store."
       },
       "law": {
         "title": "12. Governing Law",
@@ -1632,7 +1648,7 @@
       "regon": "REGON: 540758121"
     },
     "under": {
-      "copy": "© 2025 SavvaDev - Ihor Savva",
+      "copy": "© 2026 SavvaDev - Ihor Savva",
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     }

@@ -190,7 +190,7 @@
             <span data-i18n="privacy.title">Privacy Policy</span>
           </h1>
           <p class="doc-lead">
-            <span data-i18n="privacy.lastUpdated">Last Updated: 9 September 2026</span>
+            <span data-i18n="privacy.lastUpdated">Last Updated: 10 December 2026</span>
           </p>
         </header>
         <div class="doc-content">
@@ -207,8 +207,8 @@
             </h2>
             <ul class="doc-list">
               <li class="doc-block-text" data-i18n-html="privacy.sections.roles.items.item1"><strong>StableFit</strong> is the controller of your account, authentication, device and usage data, push tokens, analytics and crash data, and Coach subscription status (billing records we store on our servers).</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.roles.items.item2"><strong>Your Coach</strong> is an independent controller of personal data they process in the course of coaching (training plans, notes, surveys they send, and the progress data they view). We process that content to provide the platform.</li>
-              <li class="doc-block-text" data-i18n="privacy.sections.roles.items.item3">By accepting a Coach invitation, a Client understands that the assigned Coach can see the Client&#x27;s progress data and photos in the Service. Coaches cannot delete Clients; a Client who wants data removed should contact us (and may also ask their Coach to stop using the data in their own records).</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.roles.items.item2"><strong>Your Coach</strong> is an independent controller for personal data they process in their coaching (training plans, notes, surveys they send, progress data they view, records of Clients' packages and payments, and the data of a Client without an account that the Coach enters themselves). We process that content to provide the platform.</li>
+              <li class="doc-block-text" data-i18n="privacy.sections.roles.items.item3">By joining a Coach, the Client understands that the Coach can see the Client&#x27;s progress data, photos, workouts, nutrition and, with separate consent, steps and sleep. If the Client moves to another Coach, the new Coach sees the Client&#x27;s workout history, including the part with the previous Coach (view only). A Coach can remove a Client, and a Client can delete their account in the app (see Section 9) and may also ask their Coach to stop using the data in the Coach&#x27;s own records.</li>
             </ul>
           </article>
           <article class="doc-block">
@@ -216,13 +216,19 @@
               <span data-i18n="privacy.sections.info.title">3. Information We Collect</span>
             </h2>
             <ul class="doc-list">
-              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.account"><strong>Account data:</strong> name, email address, role (Coach or Client), authentication identifiers. You may sign in with Apple or Google; those providers share the identifiers you authorize.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.account"><strong>Account data:</strong> name, email address, role (Coach or Client), authentication identifiers. You can sign in with a code we send to your email, or with Apple or Google; those providers share identifiers you authorise.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.health"><strong>Health and fitness data (special category):</strong> if you choose to provide it - body measurements (for example weight and circumferences), progress photos, workout logs, nutrition and water logs, and survey answers about training or diet. Processing this data requires your explicit consent. Some features will not work if you do not provide it.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.healthSync"><strong>Steps and sleep from Apple Health and Health Connect (special category):</strong> only with your explicit consent, we read your steps and sleep, starting 7 days before your profile was created, and store daily totals. We only read this data and write nothing to Apple Health or Health Connect. On Android the data may refresh in the background about once an hour. Only you and your current Coach can see it, and the Coach only after you agree for that Coach. If you change Coach, the data stays, but the new Coach sees it only after you agree again. You can turn off access in the app settings: saved data is deleted immediately and nothing changes on your phone. If you delete a record in Apple Health or Health Connect, we update only the last 7 days, and older data stays until you turn off access. We use this data only to show it to you and your Coach, in line with the rules of Apple (HealthKit) and Google Play (Health Connect): we do not use it for advertising or marketing, do not sell it, do not use it to train AI, and do not share it with anyone else, except the processors needed to run the Service.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.meals"><strong>Food photos and descriptions for AI:</strong> to log a meal, you can send a photo of the meal or of a product label, or a text description. We pass the photo, the text and the contents of the meal you are editing to AI providers (see Section 6) to recognise the meal and suggest its nutrition values, and we store the result in your nutrition log. The providers do not receive your name or email. To look up a product by barcode, we send only the barcode number to Open Food Facts.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.media"><strong>Videos and voice messages:</strong> if you allow camera and microphone access, you can record videos of your sets (for example, so your Coach can check your technique) and send voice messages in chat. The camera and microphone are used only while you record. These files are stored in Supabase and are available to you and the other person in the chat (Coach or Client). You can turn off access in device settings.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.finance"><strong>Coach finances:</strong> a Coach can keep records of their Clients' packages and payments (package name, amount, currency, dates, payment status), and a Client can tell the Coach about a payment in the app. StableFit does not accept or process these payments and only stores the Coach's records. We fetch exchange rates automatically from public sources (the European Central Bank and the National Bank of Ukraine); no personal data is sent to them.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.offline"><strong>Data on your device:</strong> workout data is stored on your device so the app works offline, and is sent to our servers as soon as there is a connection.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.communications"><strong>Communications:</strong> in-app chat and similar messages between Coach and Client.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.device"><strong>Device and usage data:</strong> app logs, device type, OS version, performance data, crash reports, and approximate diagnostics needed to run the Service.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.push"><strong>Push notifications:</strong> a device push token (Apple Push Notification service or Firebase Cloud Messaging) if you allow notifications.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.email"><strong>Emails:</strong> we send sign-in codes and service emails (for example about your subscription) to your address, as well as emails with tips and reminders about using the app. We record delivery, opens and link clicks, and we stop sending to addresses that bounce or report spam.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.analytics"><strong>Analytics:</strong> events about how you use the app, collected via Google Firebase (Analytics, Crashlytics, Performance, Remote Config) and PostHog (product analytics).</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.subscription"><strong>Subscription data (Coaches):</strong> product identifier, store (App Store or Google Play), billing period, transaction identifiers, subscription status, and related timestamps. This status is stored on your StableFit account so Pro access follows the account, not a single device. We do <strong>not</strong> receive your full payment card number. Apple and Google process the payment.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.info.items.subscription"><strong>Subscription data (Coaches):</strong> product identifier, store (App Store or Google Play), billing period, trial and promo code if any, transaction identifiers, subscription status, and related timestamps. This status is stored on your StableFit account so Plus access follows your account, not a single device. We do <strong>not</strong> receive your full payment card number. Apple and Google process payment.</li>
             </ul>
             <p class="doc-block-text" data-i18n-html="privacy.sections.info.noSell">We do <strong>not</strong> sell your personal data or photos to third parties, and we do not use progress photos for advertising.</p>
           </article>
@@ -231,9 +237,9 @@
               <span data-i18n="privacy.sections.legalBases.title">4. Legal Bases (GDPR / Polish RODO)</span>
             </h2>
             <ul class="doc-list">
-              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.contract"><strong>Contract</strong> (Art. 6(1)(b)): creating and operating your account, providing the Service, storing Coach subscription status, customer support.</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.consent"><strong>Consent</strong> (Art. 6(1)(a) and, for health data, Art. 9(2)(a)): health and fitness data, progress photos, optional push notifications. You may withdraw consent at any time (for example by deleting photos or measurements, disabling notifications, or requesting account deletion). Withdrawal does not affect processing already carried out.</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.legitimate"><strong>Legitimate interests</strong> (Art. 6(1)(f)): security, fraud prevention, fixing bugs, and understanding product usage (Firebase and PostHog) in a way that is proportionate and not overridden by your interests.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.contract"><strong>Contract</strong> (Art. 6(1)(b)): creating and running your account, sign-in codes and service emails, providing the Service (including workout sync, chat, videos and voice messages, the payment records a Coach keeps), storing Coach subscription status, customer support.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.consent"><strong>Consent</strong> (Art. 6(1)(a) and, for health data, Art. 9(2)(a)): health and fitness data, progress photos, steps and sleep from Apple Health / Health Connect, food photos and descriptions you send for AI recognition, optional push notifications. You may withdraw consent at any time (for example by deleting photos or measurements, turning off steps and sleep access or notifications, no longer using AI recognition, or deleting your account). Withdrawal does not affect processing already done.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.legitimate"><strong>Legitimate interests</strong> (Art. 6(1)(f)): security, fraud prevention, fixing bugs, understanding product use (Firebase and PostHog), emails with tips and reminders and their delivery statistics (with an unsubscribe link in every such email), in a way that is proportionate and not overridden by your interests.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.legalBases.items.obligation"><strong>Legal obligation</strong> (Art. 6(1)(c)): where we must keep limited billing or accounting records or respond to lawful requests.</li>
             </ul>
           </article>
@@ -244,9 +250,10 @@
             <ul class="doc-list">
               <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item1">To provide and maintain the Service, including matching a Client with their assigned Coach.</li>
               <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item2">To allow Coaches to view Client progress after the Client is assigned.</li>
-              <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item3">To apply Coach plan limits (free plan up to three Clients; Pro via in-app subscription) and keep subscription status on the Coach account across devices.</li>
-              <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item4">To send transactional and (if enabled) push notifications.</li>
+              <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item3">To apply Coach plan limits (free plan up to three Clients; Plus via in-app subscription) and keep subscription status on the Coach account across devices.</li>
+              <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item4">To send sign-in codes, service emails, emails with tips and reminders (which you can unsubscribe from) and, if enabled, push notifications.</li>
               <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item5">To monitor usage, diagnose crashes, and improve the Service.</li>
+              <li class="doc-block-text" data-i18n="privacy.sections.usage.items.item6">To recognise meals and suggest their nutrition values with AI when you use this feature yourself.</li>
             </ul>
           </article>
           <article class="doc-block">
@@ -255,10 +262,13 @@
             </h2>
             <p class="doc-block-text" data-i18n="privacy.sections.sharing.lead">We share data only as needed to run the Service:</p>
             <ul class="doc-list">
-              <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.coach"><strong>With your Coach:</strong> the assigned Coach can access your progress data and photos in the app. Our app does not provide a dedicated "Download" button, but a Coach using a web browser may still save images with standard browser functions.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.coach"><strong>With your Coach:</strong> your assigned Coach can access your progress data, photos, workouts (including set videos), nutrition, your chat messages with them and, with your consent, steps and sleep. There is no separate "Download" button in our app, but a Coach using a web browser can still save images with standard browser features.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.supabase"><strong>Supabase</strong> - database, authentication, and file storage. Data location: EU (North).</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.firebase"><strong>Google Firebase</strong> (Google Ireland Limited / Google LLC) - Analytics, Crashlytics, Performance, Remote Config, Cloud Messaging.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.posthog"><strong>PostHog</strong> - product analytics.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.ai"><strong>Google (Gemini API)</strong> and <strong>Anthropic</strong> - recognising meals and nutrition values from the photos or text you send (Gemini is the main provider, Anthropic the backup). Under the terms of their paid APIs, this data is not used to train models; the providers may keep it for a limited time to prevent abuse (Anthropic - up to 30 days).</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.openfoodfacts"><strong>Open Food Facts</strong> - product lookup by barcode. We send only the barcode number, with no data about you.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.resend"><strong>Resend</strong> - sending emails (sign-in codes, service emails, tips and reminders) and their delivery statistics. Emails are sent from infrastructure in the EU. You can unsubscribe from tips and reminders with the link in every such email; sign-in codes and essential service emails (for example about subscription billing) still arrive after that.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.revenuecat"><strong>RevenueCat</strong> - subscription status and App Store / Google Play receipt validation. Apple and Google process the purchase itself.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.appleGoogle"><strong>Apple / Google</strong> - Sign in with Apple, Google Sign-In, push delivery, and in-app purchases where you use those services.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.sharing.items.cloudflare"><strong>Cloudflare</strong> - hosting and security for this website.</li>
@@ -269,19 +279,22 @@
             <h2 class="doc-block-title">
               <span data-i18n="privacy.sections.transfers.title">7. International Transfers</span>
             </h2>
-            <p class="doc-block-text" data-i18n="privacy.sections.transfers.text">Some processors (including Google, PostHog, RevenueCat, and Apple) may process data outside the European Economic Area, including in the United States. Where we do so, we rely on an adequacy decision (including the EU-US Data Privacy Framework where a processor is certified) and/or Standard Contractual Clauses, plus supplementary measures where appropriate.</p>
+            <p class="doc-block-text" data-i18n="privacy.sections.transfers.text">Some processors (including Google, Anthropic, Resend, PostHog, RevenueCat and Apple) may process data outside the European Economic Area, including in the United States. Where we do so, we rely on adequacy decisions (including the EU-US Data Privacy Framework where the processor is certified) and/or Standard Contractual Clauses, plus supplementary measures where appropriate.</p>
           </article>
           <article class="doc-block">
             <h2 class="doc-block-title">
               <span data-i18n="privacy.sections.storage.title">8. Data Storage and Security</span>
             </h2>
-            <p class="doc-block-text" data-i18n="privacy.sections.storage.text">Account and content data (including photos) are stored using Supabase. Access to photos is limited to the authorized Client and their assigned Coach, plus our processors as needed to operate storage. No method of transmission or storage is 100% secure; we use commercially reasonable technical and organizational measures.</p>
+            <p class="doc-block-text" data-i18n="privacy.sections.storage.text">Account data and content (including photos, videos and voice messages) are stored using Supabase. Access to photos and videos is restricted to the authorised Client and their assigned Coach, access to chat files to the chat participants, and to our processors as needed to operate storage. Workout data not yet sent to the server is kept on your device for a while. No method of transmission or storage is 100% secure; we use commercially reasonable technical and organisational measures.</p>
           </article>
           <article class="doc-block">
             <h2 class="doc-block-title">
               <span data-i18n="privacy.sections.retention.title">9. Retention</span>
             </h2>
-            <p class="doc-block-text" data-i18n="privacy.sections.retention.text">We keep personal data while your account is active and as needed for the purposes in this Policy. After we process an account deletion request, we remove data from our active databases. Limited copies may remain in backups for a short period until those backups rotate. Subscription and transaction identifiers may be kept for as long as Apple, Google, or applicable accounting rules require. If a Coach is in read-only mode for plan limits, we do not delete Client data for that reason alone.</p>
+            <p class="doc-block-text" data-i18n="privacy.sections.retention.text">We keep personal data while your account is active and as needed for the purposes in this Policy. You can delete your account in the settings of the Coach or Client app, or by emailing us; after deletion we remove the data from our active databases and file storage, delete your profile in PostHog analytics (keeping only de-identified technical events) and, for a Coach, the RevenueCat customer. Limited copies may remain in backups for a short period until those backups rotate. Subscription and transaction identifiers may be kept as long as required by Apple, Google, or applicable accounting rules. If a Coach is read-only due to plan limits, we do not delete Clients&#x27; data for that reason alone.</p>
+            <p class="doc-block-text" data-i18n-html="privacy.sections.retention.clientDeletes"><strong>A Client deletes their account:</strong> the Client's profile, workouts, measurements, photos, videos, nutrition, steps and sleep, messages and other content are deleted. Records of this Client's packages and payments stay in the Coach's finances under the name the Coach used for the Client, because they are the Coach's own records; open debts in them are closed.</p>
+            <p class="doc-block-text" data-i18n-html="privacy.sections.retention.coachDeletes"><strong>A Coach deletes their account:</strong> the Coach's profile, exercises, templates, notes, finances, chats (with the Clients' messages in them) and Clients without an account, with all their data, are deleted. Clients with an account are only detached from the Coach: their accounts, workout history and survey answers stay with them (the Coach's exercises in those workouts keep only their names), and they can join another Coach.</p>
+            <p class="doc-block-text" data-i18n-html="privacy.sections.retention.coachRemoves"><strong>A Coach removes a Client:</strong> a Client without an account is deleted with all the data the Coach entered. A Client with an account is detached from the Coach and keeps their account and history; the private chat with that Coach is deleted, and the Coach keeps only the records of this Client's packages and payments.</p>
           </article>
           <article class="doc-block">
             <h2 class="doc-block-title">
@@ -291,11 +304,11 @@
             <ul class="doc-list">
               <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.access"><strong>Access</strong> a copy of the personal data we hold about you.</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.rectify"><strong>Rectify</strong> inaccurate data.</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.erase"><strong>Erase</strong> your account and associated data (photos, measurements, and other content we store), subject to legal retention.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.erase"><strong>Erase</strong> your account and associated data (photos, measurements and other content we store) in the app settings or by writing to us, subject to lawful retention (see Section 9).</li>
               <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.restrict"><strong>Restrict</strong> or <strong>object</strong> to certain processing, and request <strong>portability</strong> of data you provided.</li>
-              <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.withdraw"><strong>Withdraw consent</strong> for health data and photos by deleting them or not uploading new ones, and for notifications in device settings.</li>
+              <li class="doc-block-text" data-i18n-html="privacy.sections.rights.items.withdraw"><strong>Withdraw consent</strong> for health data and photos by deleting them or not uploading new ones, for steps and sleep by turning off access in the app settings, for notifications in device settings, and unsubscribe from tips and reminder emails with the link in the email.</li>
             </ul>
-            <p class="doc-block-text" data-i18n-html="privacy.sections.rights.exercise">To exercise these rights, email <a href="mailto:support@stable-fit.com">support@stable-fit.com</a>. We will respond without undue delay and in any event within one month (extendable by two months for complex requests, with notice). Cancelling a Pro subscription in Apple or Google does not by itself delete your StableFit account.</p>
+            <p class="doc-block-text" data-i18n-html="privacy.sections.rights.exercise">To exercise these rights, email <a href="mailto:support@stable-fit.com">support@stable-fit.com</a>. We will respond without undue delay and in any event within one month (extendable by two months for complex requests, with notice). Cancelling a Plus subscription in Apple or Google does not by itself delete your StableFit account.</p>
           </article>
           <article class="doc-block">
             <h2 class="doc-block-title">
@@ -496,7 +509,7 @@
           <div
             class="underfooter-item"
             data-i18n="footer.under.copy"
-          >© 2025 SavvaDev - Ihor Savva</div>
+          >© 2026 SavvaDev - Ihor Savva</div>
           <div class="underfooter-content">
             <a
               href="./"
