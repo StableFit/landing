@@ -598,7 +598,7 @@
           "analytics": "<strong>Analityka:</strong> zdarzenia dotyczące sposobu korzystania z aplikacji, zbierane przez Google Firebase (Analytics, Crashlytics, Performance, Remote Config) oraz PostHog (analityka produktowa).",
           "subscription": "<strong>Dane subskrypcji (Trenerzy):</strong> identyfikator produktu, sklep (App Store lub Google Play), okres rozliczeniowy, okres próbny i kod promocyjny, jeśli są, identyfikatory transakcji, status subskrypcji i powiązane znaczniki czasu. Ten status jest przechowywany na Twoim koncie StableFit, aby dostęp do Plus był powiązany z kontem, a nie z jednym urządzeniem. <strong>Nie</strong> otrzymujemy pełnego numeru Twojej karty płatniczej. Płatności obsługują Apple i Google."
         },
-        "noSell": "<strong>Nie</strong> sprzedajemy Twoich danych osobowych ani zdjęć stronom trzecim i nie wykorzystujemy zdjęć postępów do reklamy."
+        "noSell": "<strong>Nie</strong> sprzedajemy Twoich danych osobowych ani zdjęć stronom trzecim i sami nie wykorzystujemy zdjęć postępów do reklamy. Możesz samodzielnie udostępniać swoje zdjęcia postępów (na przykład w mediach społecznościowych). Trener może udostępniać Twoje zdjęcia postępów (na przykład jako efekt swojej pracy) wyłącznie za Twoją zgodą; za takie udostępnianie odpowiada Trener jako niezależny administrator. Możesz w każdej chwili wycofać tę zgodę, kontaktując się ze swoim Trenerem."
       },
       "legalBases": {
         "title": "4. Podstawy prawne (RODO)",
