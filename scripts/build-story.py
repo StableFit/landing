@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213p"
+V = "20261213r"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -386,7 +386,7 @@ def build(lang, t):
 <h2 class="center">{e(ph)}</h2>
 <div class="prices">
 <div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><p class="mute bill">{e(fr[5])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
-<div class="card hi"><h3>{e(pl[0])}</h3><div class="price"><small>{e(pl[1][0])}</small> {pl[1][1]} <small>{e(pl[1][2])}</small></div><p class="mute bill">{e(pl[1][3])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[3])}</ul><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[2])}</a></div><p class="mute risk">{e(pl[4])}</p></div>
+<div class="card hi"><h3>{e(pl[0])}</h3><div class="price"><small>{e(pl[1][0])}</small> {pl[1][1]} <small>{e(pl[1][2])}</small></div><p class="mute bill">{e(pl[1][3])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[3])}</ul><p class="mute risk">{e(pl[4])}</p><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[2])}</a></div></div>
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''

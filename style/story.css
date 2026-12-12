@@ -355,8 +355,9 @@ footer nav a:hover{color:#fff}
 
 /* phones: two whole chaos cards above the phone, no half-cut text */
 @media (max-width:899px){
-  .junks{padding-top:56px}
-  .junks .junk.tg,.junks .junk.paper{display:none}
+  .junks{padding-top:56px;padding-bottom:104px}
+  .junks .junk.tg{bottom:0;left:3%;top:auto;width:clamp(130px,40vw,170px)}  /* owner 13.12: four cards on phones - two above the phone, two below */
+  .junks .junk.paper{bottom:10px;right:3%;top:auto;width:clamp(130px,40vw,170px)}
   .junks .junk.note{top:0;left:3%;width:clamp(130px,40vw,170px)}
   .junks .junk.sheet{top:14px;right:3%;width:clamp(130px,40vw,170px)}
 }
@@ -456,7 +457,7 @@ footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop
   body:has(.sticky-cta:not(.off))::after{bottom:calc(64px + max(16px, calc(env(safe-area-inset-bottom) + 8px)));transition:bottom .3s}
 }
 /* owner 13.12: Plus card - the cancel note is the caption right under the button */
-.card.hi .risk{margin:10px 0 0;padding-top:0}
+.card.hi .risk{margin:auto 0 8px;padding-top:20px}.card.hi .risk+.price-cta{margin-top:0;padding-top:0}  /* owner 13.12: the cancel note sits right above the button */
 /* owner 13.12: livelier FAQ - Lucide icon tile per question (fills violet when open), round chevron, two columns on desktop */
 .faq summary{align-items:center;justify-content:flex-start;gap:14px}
 .fq-q{flex:1}
