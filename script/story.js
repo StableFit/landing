@@ -12,18 +12,20 @@ const IMG_UA = {
   mbody: "v3_mbody", before: "v3_before", myplan: "v3_myplan", stats: "v3_stats", exstats: "v3_exstats", tabata: "v5_tabata", addmenu: "v5_addmenu", addpick: "v5_addpick", addsets: "v5_addsets", addset: "v5_addset", adddone: "v5_adddone",
   chatmedia: "v4_chatmedia", cnorm: "v4_cnorm", mremind: "v4_mremind", premind: "v4_premind", newsurvey: "v4_newsurvey",
 };
-// EN/PL pages: the app fully in English (owner 07.12); no EN shot for the exercise video (UA subtitles) and survey
+// EN/PL pages: the app fully in English (owner 07.12); retaken on the current app 12.12 (en5_*); no EN exercise video (UA subtitles)
 const IMG_EN = {
-  digest: "en_03_coach_notifications", clients: "en_01_coach_clients_live", newclient: "en_04_newclient",
-  lib: "en_05_coach_library", newex: "en_05_coach_library", builder: "en_07_coach_builder_superset",
+  digest: "en_03_coach_notifications", clients: "en5_clients", newclient: "en5_newclient", newsurvey: "en5_newsurvey",
+  lib: "en5_lib", newex: "en5_lib", builder: "en5_builder",
   run: "en_08_coach_live_run", workouts: "en_08_coach_live_run", live: "en_08_coach_live_run",
-  overview: "en_09_coach_client_overview", survey: "en_09_coach_client_overview", measure: "en_12_coach_measurements",
-  cfin: "en_13_coach_finance", cnutri: "en_10_coach_nutrition", finance: "en_13_coach_finance", chat: "en_11_coach_chat",
-  chatq: "en_11_coach_chat", home: "en_13_client_home", crun: "en_14_client_workout_run", cprog: "en_16a_client_progress",
-  cnut: "en_15_client_food_diary", tariff: "en_17_tariff", cchat: "en_18_client_chat", cchatq: "en_18_client_chat",
+  overview: "en5_overview", survey: "en5_survey", measure: "en5_measure",
+  cfin: "en5_cfin", cnutri: "en5_cnutri", finance: "en5_finance", chat: "en5_chat",
+  chatq: "en5_chatq", chatmedia: "en5_chatmedia", home: "en_13_client_home", crun: "en_14_client_workout_run", cprog: "en_16a_client_progress",
+  cnut: "en_15_client_food_diary", tariff: "en_17_myplan", cchat: "en_18_client_chat", cchatq: "en_18_client_chat",
   invite: "en_04b_invite", scan: "en_15b_client_food_add",
-  now: "en_01_coach_clients_live", nmeals: "en_10b_nmeals", nstats: "en_10c_nstats", cmeals: "en_15c_cmeals",
-  mbody: "en_12b_mbody", before: "en_16b_before", myplan: "en_17_myplan", join: "en_04c_join", tabata: "en_07b_tabata", addmenu: "en_addmenu", addpick: "en_addpick", addsets: "en_addsets", addset: "en_addset", adddone: "en_adddone",
+  now: "en_01_coach_clients_live", nmeals: "en5_nmeals", nstats: "en5_nstats", cmeals: "en_15c_cmeals",
+  mbody: "en5_mbody", before: "en_16b_before", myplan: "en_17_myplan", join: "en_04c_join",
+  stats: "en5_stats", exstats: "en5_exstats", cnorm: "en5_cnorm", mremind: "en5_mremind", premind: "en5_premind",
+  tabata: "en5_tabata", addmenu: "en5_addmenu", addpick: "en5_addpick", addsets: "en5_addsets", addset: "en5_addset", adddone: "en5_adddone",
 };
 let IMG = document.documentElement.lang === "uk" ? IMG_UA : IMG_EN; // EN and PL pages show the English app
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
