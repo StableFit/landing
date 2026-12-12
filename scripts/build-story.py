@@ -101,7 +101,7 @@ T = {
        ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
        ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."),
        ("Якщо щось не зрозуміло?", "Пиши в чат ком'юніті тренерів у Telegram або на support@stable-fit.com - відповідаємо українською."))),
-  support="Підтримка українською - в чаті ком'юніті тренерів у Telegram або на support@stable-fit.com",
+  support="Підтримка українською - в чаті ком'юніті тренерів у Telegram або на support@stable-fit.com. Поради для тренерів - у нашому Telegram-каналі",
   final="Твій наступний робочий день - уже в StableFit",
   qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
   foot=("Для клієнтів", "Блог", "Підтримка", "Політика конфіденційності", "Умови використання", "Мова"),
@@ -334,6 +334,7 @@ def build(lang, t):
 </div></section>'''
     def links(h):
         h = h.replace("support@stable-fit.com", '<a href="mailto:support@stable-fit.com" data-place="support_email">support@stable-fit.com</a>')
+        h = h.replace("нашому Telegram-каналі", '<a href="https://t.me/stable_fit_channel" target="_blank" rel="noopener">нашому Telegram-каналі</a>')
         return h.replace("чаті ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чаті ком&#x27;юніті тренерів у Telegram</a>').replace("чат ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чат ком&#x27;юніті тренерів у Telegram</a>')
     rv_h, rv_proof, rv_q, rv_n, rv_role, rv_alt = t["review"]
     review = (f'<section class="band reviews" id="reviews"><div class="wrap"><h2 class="center">{e(rv_h)}</h2><p class="proof center">{e(rv_proof)}</p>'
