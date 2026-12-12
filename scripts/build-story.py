@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+"""Coach landing «День тренера» (story C): builds /index.html, /en/index.html, /pl/index.html.
+
+One source for the site and for the design prototype: all paths are relative, so the same files
+open on stable-fit.com and in a preview. Copy: docs/marketing/proposals/landing-story-copy.md (workspace).
+Screens: assets/story/*.webp (UA site = app in UA, EN/PL = app in EN; owner 07.12).
+Re-run after editing:  python3 scripts/build-story.py
+"""
+import html, json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://stable-fit.com"
+V = "20261212"
+e = html.escape
+CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+IOS = "https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178"
+AND = "https://play.google.com/store/apps/details?id=com.fit.stable.pro"
+PLUS = '<span class="plus"><span>PLUS</span></span>'
+
+# Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
+SCREENS = [
+    ("c1", "#4a3aa8", [("digest", None, "t", None, []), ("clients", None, "t", None, ["now"])]),
+    ("c1b", "#4d38b8", [("newclient", "invite", "t", "tk", ["join"])]),
+    ("c2", "#5037c8", [("lib", None, "t", None, ["exvideo"]), ("newex", None, "t", None, []),
+                       ("builder", None, "t", None, ["addmenu", "addpick", "addsets", "addset", "adddone", "tabata"])]),
+    ("c3", "#5a3fd6", [("run", None, "t", None, [])]),
+    ("c4", "#46309e", [("workouts", "crun", "k", "tk", ["crest"]), ("overview", "crun", "t", "kt", ["stats", "exstats"])]),
+    ("c4b", "#402d92", [("chat", "cchat", "t", "tk", []), ("chat", "cchat", "k", "kt", [])]),
+    ("c5", "#3a2a86", [("cnutri", "cnut", "k", None, ["cmeals"]), ("chatq", "cchatq", "t", "tk", ["nmeals", "nstats"])]),
+    ("c6", "#2f226e", [("measure", "cprog", "k", None, ["before"]), ("measure", "cprog", "t", "kt", ["mbody"])]),
+    ("c7", "#22194f", [("finance", None, "t", None, []), ("cfin", "tariff", "k", "tk", ["myplan"])]),
+]
+
+T = {
+ "ua": dict(
+  dir="", html_lang="uk", og="uk_UA", schema="uk-UA", page_url=f"{ORIGIN}/",
+  cta="Спробувати безкоштовно", you="Ти бачиш", cl="Клієнт бачить", startl="Старт", clock="Час дня", instead="Замість:",
+  title="StableFit - застосунок для персональних тренерів",
+  desc="Усі клієнти в одному застосунку, а не в 30 чатах: тренування, їжа, заміри й оплати. До 3 клієнтів - безкоштовно, назавжди і без картки.",
+  offer="До 3 клієнтів - безкоштовно, назавжди і без картки",
+  hero=("Застосунок для персональних тренерів", "Усі клієнти&nbsp;- в одному застосунку, а не в 30&nbsp;чатах",
+        "Тренування, їжа, заміри й оплати - там, де ти все бачиш.", "До 3 клієнтів - безкоштовно, без картки · iPhone і Android",
+        "Список клієнтів у StableFit"),
+  after=("…тепер в одному місці.", "Подивись, як минає твій день, коли все в StableFit."),
+  junk=("Іра - присід 40×8?? не забути!", ("Клієнт", "Оплата", "Олена", "1500", "Андрій", "?", "Макс", "борг"),
+        "Дарина", ("скинула фото обіду", "а вага сьогодні?", "забула зважитись"), "Нагадати про оплату<br>(незручно)"),
+  ch=[
+   ("c1", "09:30", "Ранок", "Ранок - з підсумку, а не з чатів", "гортати чати, щоб зрозуміти, хто що їв і хто пропав",
+    [[("О 9:30 - підсумок:", "хто що вніс за вчора", 0)],
+     [("Дзвіночок:", "оплати, заміри, анкети і хто пропав", 0), ("«Зараз тренуються»:", "хто з клієнтів у залі прямо зараз", 0),
+      ("Важливі клієнти", "нагорі, решта - по папках", 1)]], [None, None]),
+   ("c1b", "10:00", "Новий клієнт", "Новий клієнт - за хвилину", "записати в нотатки, скинути анкету в Telegram і чекати",
+    [[("Ти:", "імʼя і формат як у минулого клієнта - запрошення готове", 0), ("Клієнт:", "відкриває посилання - код підставляється сам", 0),
+      ("Клієнту - безкоштовно.", "Не хоче ставити - веди його сам", 0)]], [None]),
+   ("c2", "10:30", "Програма", "Програма - за кілька хвилин", "вечір у нотатках - окремо для кожного клієнта",
+    [[("База вправ StableFit", "з відео - знайди за назвою", 0)], [("Своя вправа", "з власним відео - лишиться в «Моїх»", 0)],
+     [("Конструктор:", "секції, суперсети і табата", 0), ("Вправа з бази", "- одразу підходи, вага й RIR", 0),
+      ("Шаблон", "- і признач його наступному клієнту", 0)]], [None, None, None]),
+   ("c3", "12:00", "Зал", "Вага з минулого разу - біля підходу", "«скільки ми жали минулого тижня?» і пошук у блокноті",
+    [[("План і факт поруч,", "підхід - одним тапом", 0), ("«Минулого разу»", "підказує вагу і повтори", 1),
+      ("Кілька клієнтів одночасно", "- перемикаєшся між ними", 0)]], [None]),
+   ("c4", "15:00", "Клієнт сам", "Клієнт тренується сам - ти бачиш одразу", "«скинь, що зробив» і фото з зали в Telegram",
+    [[("Тренування від тебе", "у його застосунку", 0), ("Таймер відпочинку", "навіть на заблокованому екрані", 0),
+      ("Без інтернету", "теж працює - підходи відправляться самі", 0)],
+     [("«Огляд» клієнта:", "кожен підхід і рекорди", 0), ("Статистика:", "тоннаж, активність і мʼязи за тиждень і місяць", 0),
+      ("Кожна вправа:", "прогрес ваги й повторів і оцінки «легко / важко»", 0), ("Кроки і сон", "з Health", 0)]], ["Клієнт", "Ти"]),
+   ("c4b", "16:30", "Чат", "Чат, де видно, про що мова", "«це ти про яке тренування?» і пошук у листуванні",
+    [[("Голосові й відеокружечки", "- як у месенджері", 0), ("Цитата тренування чи страви", "- одразу видно, про що питання", 0)],
+     [("Клієнт пише", "зі свого застосунку - історія не губиться", 0)]], ["Ти", "Клієнт"]),
+   ("c5", "18:00", "Їжа", "Клієнт фотографує тарілку - ти бачиш калорії", "фото страв у чаті і «я їв нормально»",
+    [[("Фото, штрихкод або голос", "- КБЖВ рахуються самі", 0)],
+     [("День клієнта", "проти його норми", 0), ("Коментар до страви", "прямо в чаті", 0),
+      ("Статистика харчування", "- середні КБЖВ за тиждень", 0)]], ["Клієнт", "Ти"]),
+   ("c6", "19:00", "Прогрес", "Прогрес видно, навіть коли вага стоїть", "«вага та сама» - і клієнт думає кинути",
+    [[("Підказка «як міряти»", "перед замірами", 0), ("Камера з силуетом", "- фото щоразу в одній позі", 0),
+      ("До / після", "- поруч на одному екрані", 0)],
+     [("Заміри і графіки", "за весь час", 0), ("Прогноз,", "коли клієнт дійде до цілі", 1)]], ["Клієнт", "Ти"]),
+   ("c7", "20:00", "Оплати", "Хто має заплатити - видно без таблиці", "таблиця «хто кому винен» і незручні нагадування",
+    [[("Дохід і борги", "за місяць", 0), ("Залишок тренувань", "у пакеті кожного клієнта", 0), ("«Нагадати»", "- одним тапом", 0)],
+     [("«Мій тариф»:", "скільки тренувань лишилось і коли платити", 0)]], ["Ти", "Клієнт"]),
+  ],
+  strip="Спробуй на демо-клієнті - він уже чекає в застосунку.",
+  more=("І ще в StableFit", [("Анкети:", "надсилаєш клієнту - відповіді в його картці", 0), ("RIR і темп", "- у конструкторі тренувань", 0),
+        ("Відсоток жиру", "рахується із замірів", 1), ("Українська й англійська", "- для тебе і для клієнта", 0)]),
+  start=("Завтра так само. Тільки без блокнота.", "Почни з демо-клієнта - за хвилину зрозумієш, як усе працює.",
+         (("Скачай StableFit", "iPhone або Android."), ("Відкрий демо-клієнта", "Гайд покаже, що де."),
+          ("Додай свого клієнта", "Надішли запрошення або веди сам."))),
+  prices=("Почни безкоштовно. Plus - коли клієнтів стане більше.",
+          ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Демо-клієнт не рахується", "Без картки"), "Почати безкоштовно"),
+          ("Plus", "Клієнти без ліміту, «Минулого разу», прогноз у замірах.",
+           (("На рік", "$8,33", "/ міс", "$99,99 за рік", "14 днів безкоштовно"), ("На місяць", "$19,99", "/ міс", "", "7 днів безкоштовно")),
+           "Спробувати Plus безкоштовно"),
+          "Ціна в сторі у твоїй валюті може відрізнятися. Клієнту застосунок - безкоштовно."),
+  faq=("Питання", (
+       ("Клієнту обовʼязково ставити застосунок?", "Ні. Можеш вести клієнта сам: тренування, їжа і заміри - у твоїй картці. Якщо поставить - вноситиме все сам, безкоштовно."),
+       ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: $19,99 на місяць або $99,99 на рік, з пробним періодом."),
+       ("Підходить для онлайну і для залу?", "Так. У залі ведеш тренування з клієнтом, онлайн - клієнт тренується сам, а ти бачиш результат."),
+       ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
+       ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."))),
+  final="Твій наступний робочий день - уже в StableFit",
+  qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
+  foot=("Для клієнтів", "Блог", "Підтримка", "Політика конфіденційності", "Умови використання", "Мова"),
+ ),
+ "en": dict(
+  dir="en/", html_lang="en", og="en_US", schema="en-US", page_url=f"{ORIGIN}/en/",
+  cta="Try it free", you="You see", cl="Your client sees", startl="Start", clock="Time of day", instead="Instead of:",
+  title="StableFit - the app for personal trainers",
+  desc="All your clients in one app, not in 30 chats: workouts, food, measurements and payments. Up to 3 clients free forever, no card needed.",
+  offer="Up to 3 clients - free forever, no card needed",
+  hero=("Personal trainer app", "All your clients in one app, not in 30&nbsp;chats",
+        "Workouts, food, measurements and payments - in one place you can see.", "Up to 3 clients free, no card · iPhone and Android",
+        "The client list in StableFit"),
+  after=("…now in one place.", "See how your day goes when everything is in StableFit."),
+  junk=("Ira - squat 40×8?? don't forget!", ("Client", "Paid", "Emma", "120", "James", "?", "Max", "owes"),
+        "Sophie", ("sent a photo of lunch", "and your weight today?", "forgot to weigh in"), "Remind about payment<br>(awkward)"),
+  ch=[
+   ("c1", "09:30", "Morning", "Your morning starts with a summary, not 30 chats", "scrolling chats to see who ate what and who went quiet",
+    [[("At 9:30 - a summary:", "what everyone logged yesterday", 0)],
+     [("The bell:", "payments, measurements, surveys and who went quiet", 0), ("«Training now»:", "which clients are at the gym right now", 0),
+      ("Key clients", "on top, the rest in folders", 1)]], [None, None]),
+   ("c1b", "10:00", "New client", "A new client in a minute", "notes, a form sent in Telegram, and waiting",
+    [[("You:", "name and format like your last client - the invite is ready", 0), ("Your client:", "opens the link - the code fills in by itself", 0),
+      ("Free for your client.", "Don't want the app? Track them yourself", 0)]], [None]),
+   ("c2", "10:30", "Program", "A program in a few minutes", "an evening in notes - for every client separately",
+    [[("StableFit exercise library", "with videos - search by name", 0)], [("Your own exercise", "with your video - saved in «Mine»", 0)],
+     [("Builder:", "sections, supersets and tabata", 0), ("Pick from the library", "- then sets, weight and RIR", 0),
+      ("Save as a template", "- and assign it to the next client", 0)]], [None, None, None]),
+   ("c3", "12:00", "Gym", "Last time's weight - right by the set", "«what did we press last week?» and digging through a notebook",
+    [[("Plan and actual side by side,", "a set in one tap", 0), ("«Last time»", "suggests the weight and reps", 1),
+      ("Several clients at once", "- switch between them", 0)]], [None]),
+   ("c4", "15:00", "On their own", "Your client trains alone - you see it right away", "«send me what you did» and gym photos in Telegram",
+    [[("Workouts from you", "in their own app", 0), ("Rest timer", "even on a locked screen", 0), ("No internet?", "Still works - sets send themselves later", 0)],
+     [("Client «Overview»:", "every set and personal bests", 0), ("Stats:", "tonnage, activity and muscles by week and month", 0),
+      ("Every exercise:", "weight and reps progress and «easy / hard» ratings", 0), ("Steps and sleep", "from Health", 0)]], ["Your client", "You"]),
+   ("c4b", "16:30", "Chat", "A chat where you see what it's about", "«which workout do you mean?» and scrolling back through messages",
+    [[("Voice messages and video notes", "- like in a messenger", 0), ("Quote a workout or a meal", "- the question is clear right away", 0)],
+     [("Your client writes", "from their own app - the history never gets lost", 0)]], ["You", "Your client"]),
+   ("c5", "18:00", "Food", "Your client snaps the plate - you see the calories", "food photos in chat and «I ate fine»",
+    [[("Photo, barcode or voice", "- macros count themselves", 0)],
+     [("The client's day", "against their target", 0), ("Comment on a meal", "right in the chat", 0), ("Nutrition stats", "- average macros for the week", 0)]],
+    ["Your client", "You"]),
+   ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "«same weight again» - and the client thinks of quitting",
+    [[("A «how to measure» hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
+      ("Before / after", "- side by side on one screen", 0)],
+     [("Measurements and charts", "for all time", 0), ("A forecast", "of when the client reaches the goal", 1)]], ["Your client", "You"]),
+   ("c7", "20:00", "Payments", "Who owes you - visible without a spreadsheet", "a «who owes what» sheet and awkward reminders",
+    [[("Income and debts", "for the month", 0), ("Sessions left", "in each client's package", 0), ("«Remind»", "- in one tap", 0)],
+     [("«My plan»:", "sessions left and when to pay", 0)]], ["You", "Your client"]),
+  ],
+  strip="Try it on the demo client - it's already waiting in the app.",
+  more=("And there's more in StableFit", [("Surveys:", "send one to a client - answers land in their card", 0),
+        ("RIR and tempo", "- in the workout builder", 0), ("Body fat %", "calculated from measurements", 1),
+        ("English and Ukrainian", "- for you and your client", 0)]),
+  start=("Tomorrow, the same. Just without the notebook.", "Start with the demo client - you'll get it in a minute.",
+         (("Download StableFit", "iPhone or Android."), ("Open the demo client", "A short guide shows what's where."),
+          ("Add your client", "Send an invite or track them yourself."))),
+  prices=("Start free. Plus - when you have more clients.",
+          ("Free", "$0", "forever", ("Up to 3 clients", "The demo client doesn't count", "No card"), "Start free"),
+          ("Plus", "Unlimited clients, «Last time», forecast in measurements.",
+           (("Yearly", "$8.33", "/ mo", "$99.99 a year", "14 days free"), ("Monthly", "$19.99", "/ mo", "", "7 days free")),
+           "Try Plus free"),
+          "The store price in your currency may differ. The app is free for your clients."),
+  faq=("Questions", (
+       ("Does my client have to install the app?", "No. You can track a client yourself: workouts, food and measurements live in your client card. If they install it, they log everything themselves, for free."),
+       ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
+       ("Does it work for online and in the gym?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
+       ("Does it work on iPhone and Android?", "Yes, for you and your client. You can mix: you on iPhone, your client on Android."),
+       ("How do I move clients from Telegram and spreadsheets?", "Add a client in a minute: a name and how you work together. No need to move the history - start with the next workout."))),
+  final="Your next working day - already in StableFit",
+  qr=("StableFit QR code in the App Store", "StableFit QR code on Google Play"),
+  foot=("For clients", "Blog", "Support", "Privacy policy", "Terms of use", "Language"),
+ ),
+ "pl": dict(
+  dir="pl/", html_lang="pl", og="pl_PL", schema="pl-PL", page_url=f"{ORIGIN}/pl/",
+  cta="Wypróbuj za darmo", you="Ty widzisz", cl="Klient widzi", startl="Start", clock="Pora dnia", instead="Zamiast:",
+  title="StableFit - aplikacja dla trenerów personalnych",
+  desc="Wszyscy klienci w jednej aplikacji, a nie w 30 czatach: treningi, jedzenie, pomiary i płatności. Do 3 klientów za darmo, na zawsze i bez karty.",
+  offer="Do 3 klientów - za darmo, na zawsze i bez karty",
+  hero=("Aplikacja dla trenerów personalnych", "Wszyscy klienci w jednej aplikacji, a nie w 30&nbsp;czatach",
+        "Treningi, jedzenie, pomiary i płatności - w jednym miejscu, gdzie wszystko widzisz.", "Do 3 klientów za darmo, bez karty · iPhone i Android",
+        "Lista klientów w StableFit"),
+  after=("…teraz w jednym miejscu.", "Zobacz, jak mija twój dzień, gdy wszystko jest w StableFit."),
+  junk=("Ira - przysiad 40×8?? nie zapomnieć!", ("Klient", "Płatność", "Ola", "150", "Kuba", "?", "Marek", "dług"),
+        "Kasia", ("wysłała zdjęcie obiadu", "a waga dzisiaj?", "zapomniałam się zważyć"), "Przypomnieć o płatności<br>(niezręcznie)"),
+  ch=[
+   ("c1", "09:30", "Rano", "Poranek zaczyna się od podsumowania, nie od 30 czatów", "przewijanie czatów, żeby sprawdzić, kto co jadł i kto zniknął",
+    [[("O 9:30 - podsumowanie:", "kto co wpisał wczoraj", 0)],
+     [("Dzwonek:", "płatności, pomiary, ankiety i kto zniknął", 0), ("«Teraz trenują»:", "kto z klientów jest teraz na siłowni", 0),
+      ("Ważni klienci", "na górze, reszta w folderach", 1)]], [None, None]),
+   ("c1b", "10:00", "Nowy klient", "Nowy klient w minutę", "notatki, ankieta wysłana na Telegramie i czekanie",
+    [[("Ty:", "imię i format jak u poprzedniego klienta - zaproszenie gotowe", 0), ("Klient:", "otwiera link - kod wpisuje się sam", 0),
+      ("Dla klienta - za darmo.", "Nie chce aplikacji? Prowadź go sam", 0)]], [None]),
+   ("c2", "10:30", "Plan", "Plan treningowy w kilka minut", "wieczór w notatkach - osobno dla każdego klienta",
+    [[("Baza ćwiczeń StableFit", "z wideo - szukaj po nazwie", 0)], [("Własne ćwiczenie", "z twoim wideo - zostaje w «Moich»", 0)],
+     [("Kreator:", "sekcje, superserie i tabata", 0), ("Ćwiczenie z bazy", "- od razu serie, ciężar i RIR", 0),
+      ("Zapisz jako szablon", "- i przypisz kolejnemu klientowi", 0)]], [None, None, None]),
+   ("c3", "12:00", "Siłownia", "Ciężar z ostatniego razu - przy serii", "«ile wyciskaliśmy w zeszłym tygodniu?» i szukanie w notesie",
+    [[("Plan i wykonanie obok siebie,", "seria jednym tapnięciem", 0), ("«Ostatnio»", "podpowiada ciężar i powtórzenia", 1),
+      ("Kilku klientów naraz", "- przełączasz się między nimi", 0)]], [None]),
+   ("c4", "15:00", "Sam", "Klient trenuje sam - ty widzisz to od razu", "«wyślij, co zrobiłeś» i zdjęcia z siłowni na Telegramie",
+    [[("Treningi od ciebie", "w jego aplikacji", 0), ("Timer odpoczynku", "nawet na zablokowanym ekranie", 0), ("Bez internetu", "też działa - serie wyślą się same", 0)],
+     [("«Przegląd» klienta:", "każda seria i rekordy", 0), ("Statystyki:", "tonaż, aktywność i mięśnie w tygodniu i miesiącu", 0),
+      ("Każde ćwiczenie:", "postęp ciężaru i powtórzeń oraz oceny «łatwo / ciężko»", 0), ("Kroki i sen", "z Health", 0)]], ["Klient", "Ty"]),
+   ("c4b", "16:30", "Czat", "Czat, w którym widać, o co chodzi", "«o który trening ci chodzi?» i szukanie w wiadomościach",
+    [[("Głosówki i wideo-kółka", "- jak w komunikatorze", 0), ("Cytat treningu lub posiłku", "- od razu wiadomo, o co pytanie", 0)],
+     [("Klient pisze", "ze swojej aplikacji - historia się nie gubi", 0)]], ["Ty", "Klient"]),
+   ("c5", "18:00", "Jedzenie", "Klient robi zdjęcie talerza - ty widzisz kalorie", "zdjęcia jedzenia na czacie i «jadłem normalnie»",
+    [[("Zdjęcie, kod kreskowy lub głos", "- makro liczy się samo", 0)],
+     [("Dzień klienta", "na tle jego normy", 0), ("Komentarz do posiłku", "prosto w czacie", 0), ("Statystyki żywienia", "- średnie makro z tygodnia", 0)]],
+    ["Klient", "Ty"]),
+   ("c6", "19:00", "Postęp", "Postęp widać - nawet gdy waga stoi", "«waga ta sama» - i klient myśli, żeby rzucić",
+    [[("Podpowiedź «jak mierzyć»", "przed pomiarem", 0), ("Aparat z sylwetką", "- zdjęcia zawsze w tej samej pozie", 0),
+      ("Przed / po", "- obok siebie na jednym ekranie", 0)],
+     [("Pomiary i wykresy", "z całego okresu", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)]], ["Klient", "Ty"]),
+   ("c7", "20:00", "Płatności", "Kto ma zapłacić - widać bez arkusza", "arkusz «kto ile wisi» i niezręczne przypomnienia",
+    [[("Przychód i długi", "za miesiąc", 0), ("Ile treningów zostało", "w pakiecie każdego klienta", 0), ("«Przypomnij»", "- jednym tapnięciem", 0)],
+     [("«Mój pakiet»:", "ile treningów zostało i kiedy zapłacić", 0)]], ["Ty", "Klient"]),
+  ],
+  strip="Wypróbuj na kliencie demo - już czeka w aplikacji.",
+  more=("A w StableFit jest jeszcze", [("Ankiety:", "wysyłasz klientowi - odpowiedzi trafiają do jego karty", 0),
+        ("RIR i tempo", "- w kreatorze treningów", 0), ("Procent tkanki tłuszczowej", "liczony z pomiarów", 1),
+        ("Angielski i ukraiński", "- dla ciebie i klienta", 0)]),
+  start=("Jutro tak samo. Tylko bez notesu.", "Zacznij od klienta demo - w minutę zrozumiesz, jak to działa.",
+         (("Pobierz StableFit", "iPhone lub Android."), ("Otwórz klienta demo", "Krótki przewodnik pokaże, co gdzie jest."),
+          ("Dodaj swojego klienta", "Wyślij zaproszenie albo prowadź go sam."))),
+  prices=("Zacznij za darmo. Plus - gdy klientów będzie więcej.",
+          ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Klient demo się nie liczy", "Bez karty"), "Zacznij za darmo"),
+          ("Plus", "Klienci bez limitu, «Ostatnio», prognoza w pomiarach.",
+           (("Rocznie", "$8,33", "/ mies.", "$99,99 za rok", "14 dni za darmo"), ("Miesięcznie", "$19,99", "/ mies.", "", "7 dni za darmo")),
+           "Wypróbuj Plus za darmo"),
+          "Cena w sklepie w twojej walucie może się różnić. Dla klienta aplikacja jest darmowa."),
+  faq=("Pytania", (
+       ("Czy klient musi instalować aplikację?", "Nie. Możesz prowadzić klienta sam: treningi, jedzenie i pomiary są w twojej karcie klienta. Jeśli zainstaluje - wpisuje wszystko sam, za darmo."),
+       ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: $19,99 miesięcznie lub $99,99 rocznie, z okresem próbnym."),
+       ("Czy działa online i na siłowni?", "Tak. Na siłowni prowadzisz trening z klientem, online klient trenuje sam, a ty widzisz wynik."),
+       ("Czy działa na iPhonie i Androidzie?", "Tak, u ciebie i u klienta. Można mieszać: ty na iPhonie, klient na Androidzie."),
+       ("Jak przenieść klientów z Telegrama i arkuszy?", "Dodaj klienta w minutę: imię i forma współpracy. Historii nie trzeba przenosić - zacznij od następnego treningu."))),
+  final="Twój następny dzień pracy - już w StableFit",
+  qr=("Kod QR StableFit w App Store", "Kod QR StableFit w Google Play"),
+  foot=("Dla klientów", "Blog", "Wsparcie", "Polityka prywatności", "Regulamin", "Język"),
+ ),
+}
+
+# The client list opens the page on phones (design review 12.12: the first phone screen must show the app)
+HERO_SHOT = {"ua": "v2_clients", "en": "en_01_coach_clients_live", "pl": "en_01_coach_clients_live"}
+
+
+def build(lang, t):
+    up = "../" if t["dir"] else ""
+    A = f"{up}assets/story/"
+
+    def items(lst):
+        return "<ul>" + "".join(f'<li>{CHECK}<span><b>{e(b)}</b> {e(r)}{PLUS if p else ""}</span></li>' for b, r, p in lst) + "</ul>"
+
+    def store_btn(place, cls="btn"):
+        return (f'<a class="{cls} only-ios" href="{IOS}" data-place="{place}" target="_blank" rel="noopener">{t["cta"]}</a>'
+                f'<a class="{cls} only-android" href="{AND}" data-place="{place}" target="_blank" rel="noopener">{t["cta"]}</a>'
+                f'<a class="{cls} desk-only" href="#download" data-place="{place}_desk">{t["cta"]}</a>')
+
+    def cta(place):  # phones: one store button by OS; desktop: scroll to the QR codes
+        return f'<div class="ctas">{store_btn(place)}</div>'
+
+    screens = {cid: (sky, st) for cid, sky, st in SCREENS}
+
+    def chapter(c):
+        cid, time, label, title, was, steps, grp = c
+        sky, st = screens[cid]
+        out = [f'<section id="{cid}" data-chapter aria-labelledby="{cid}-h">']
+        for n, ((tt, k, acts, sync, x), lst, g) in enumerate(zip(st, steps, grp)):
+            attrs = (f'data-x="{",".join(x)}" ' if x else "") + f'data-t="{tt}"' + (f' data-k="{k}"' if k else "") + \
+                f' data-acts="{acts}"' + (f' data-sync="{sync}"' if sync else "") + f' data-sky="{sky}"'
+            head = (f'<div class="time"><b>{time}</b> · {e(label)}</div><h2 id="{cid}-h">{e(title)}</h2>'
+                    f'<p class="was"><span>{t["instead"]}</span> {e(was)}</p>') if n == 0 else ""
+            out.append(f'<article class="step" {attrs}>{head}{f"<div class=grp>{e(g)}</div>" if g else ""}{items(lst)}</article>')
+        return "\n".join(out + ["</section>"])
+
+    stage = (f'<div class="stage" aria-hidden="true"><div class="phone t"><span class="tag">{t["you"]}</span><div class="scr"></div></div>'
+             f'<span class="wire"><i></i></span><div class="phone k"><span class="tag">{t["cl"]}</span><div class="scr"></div></div></div>')
+
+    def story(chs, lead=""):
+        return f'<div class="wrap story"><div class="script">{lead}{"".join(chapter(c) for c in chs)}</div>{stage}</div>'
+
+    eb, h1, sub, fine, shot_alt = t["hero"]
+    note, sh, who, msgs, paper = t["junk"]
+    chaos = f'''<div class="step chaos-step" data-t="clients" data-acts="t"><div class="chaos-in">
+<div class="hero-copy"><div class="eyebrow">{e(eb)}</div>
+<h1>{h1}</h1>
+<p>{e(sub)}</p>
+{cta("hero")}
+<p class="fine">{e(fine)}</p></div>
+<div class="junks">
+<div class="phone hero-phone"><div class="scr"><img class="on" src="{A}{HERO_SHOT[lang]}.webp" alt="{e(shot_alt)}" width="600" height="1304" fetchpriority="high" decoding="async"></div></div>
+<div class="junk note" aria-hidden="true" data-dx="-195" data-dy="-210" data-r="-8" style="--r:-8deg;--w:190px">{e(note)}</div>
+<div class="junk sheet" aria-hidden="true" data-dx="200" data-dy="-170" data-r="5" style="--r:5deg;--w:190px"><table>{"".join(f"<tr><td>{e(sh[i])}</td><td>{e(sh[i + 1])}</td></tr>" for i in range(0, 8, 2))}</table></div>
+<div class="junk tg" aria-hidden="true" data-dx="-200" data-dy="150" data-r="4" style="--r:4deg;--w:210px"><div class="h">{e(who)}</div><div class="m in">{e(msgs[0])}</div><div class="m">{e(msgs[1])}</div><div class="m in">{e(msgs[2])}</div></div>
+<div class="junk paper" aria-hidden="true" data-dx="205" data-dy="200" data-r="-5" style="--r:-5deg;--w:200px">{paper}</div>
+</div>
+<div class="order"><h2>{e(t["after"][0])}</h2><p>{e(t["after"][1])}</p></div>
+</div></div>'''
+
+    chs = t["ch"]
+    clock = (f'<div class="clock" aria-label="{t["clock"]}"><div class="wrap">'
+             + "".join(f'<a href="#{c[0]}"><b>{c[1]}</b>{e(c[2])}</a>' for c in chs)
+             + f'<a href="#start"><b>21:00</b>{t["startl"]}</a></div></div>')
+    strip = (f'<div class="wrap strip-wrap"><div class="strip"><div><h3>{e(t["strip"])}</h3>'
+             f'<p class="mute">{e(t["offer"])}</p></div>{cta("strip")}</div></div>')
+    more_h, more = t["more"]
+    sh2, sp, cards = t["start"]
+    start = (f'<section class="band" id="start"><div class="wrap"><div class="time center"><b>21:00</b></div>'
+             f'<h2 class="center">{e(sh2)}</h2><p class="mute center lead">{e(sp)}</p><div class="steps3">'
+             + "".join(f'<div class="card"><div class="n">{i}</div><div><h3>{e(a)}</h3><p class="mute">{e(b)}</p></div></div>' for i, (a, b) in enumerate(cards, 1))
+             + "</div></div></section>")
+    ph, fr, pl, pnote = t["prices"]
+    rows = "".join(f'<div class="opt"><div class="opt-h">{e(n)}<span class="trial">{e(tr)}</span></div>'
+                   f'<div class="price">{p} <small>{e(per)}</small></div>{f"<p class=mute>{e(bill)}</p>" if bill else ""}</div>'
+                   for n, p, per, bill, tr in pl[2])
+    prices = f'''<section class="band" id="prices"><div class="wrap">
+<h2 class="center">{e(ph)}</h2>
+<div class="prices">
+<div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><a class="link" href="#download">{e(fr[4])}</a></div>
+<div class="card hi"><h3>{e(pl[0])}</h3><p class="mute">{e(pl[1])}</p><div class="opts">{rows}</div><a class="link" href="#download">{e(pl[3])}</a></div>
+</div>
+<p class="mute center note">{e(pnote)}</p>
+</div></section>'''
+    fq_h, fq = t["faq"]
+    faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
+           + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{e(a)}</p></details>" for q, a in fq) + "</div></div></section>")
+    dl = f'''<section class="band dl" id="download"><div class="wrap">
+<h2>{e(t["final"])}</h2>
+<p>{e(t["offer"])}.</p>
+<div class="mob-only">{store_btn("final")}</div>
+<div class="qr"><a href="{IOS}" data-place="qr_ios" target="_blank" rel="noopener"><img src="{A}qr-ios.jpg" alt="{e(t["qr"][0])}" width="132" height="132" loading="lazy">StableFit · App Store</a>
+<a href="{AND}" data-place="qr_android" target="_blank" rel="noopener"><img src="{A}qr-android.jpg" alt="{e(t["qr"][1])}" width="132" height="132" loading="lazy">StableFit · Google Play</a></div>
+</div></section>'''
+
+    langs = (("ua", "UA", "uk", ""), ("en", "EN", "en", "en/"), ("pl", "PL", "pl", "pl/"))
+    switch = "".join(f'<a href="{up}{d or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hl, d in langs)
+    fl = t["foot"]
+    footer = (f'<footer><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27" loading="lazy"></a>'
+              f'<nav aria-label="StableFit">' + "".join(f'<a href="{up}{t["dir"]}{p}">{e(n)}</a>' for n, p in zip(fl, ("for-clients/", "blog/", "support/", "privacy-policy/", "terms-and-conditions/")))
+              + f'</nav><div class="lang" aria-label="{e(fl[5])}">{switch}</div><p class="mute">© 2026 SavvaDev - Ihor Savva</p></div></footer>')
+
+    body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"></a>'
+            f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
+            + '<div class="day">' + clock + story(chs[:3], chaos) + strip + story(chs[3:])
+            + f'<section class="band more" id="more"><div class="wrap"><h2>{e(more_h)}</h2>{items(more)}</div></section>'
+            + start + "</div>" + prices + faq + dl + f'</main>{footer}<div class="sticky-cta off">{store_btn("sticky")}</div>')
+
+    alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}">' for _, _, hl, d in langs) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
+    schema = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": "StableFit", "url": f"{ORIGIN}/",
+         "logo": {"@type": "ImageObject", "url": f"{ORIGIN}/assets/images/Logo.svg"}, "email": "support@stable-fit.com",
+         "sameAs": ["https://t.me/stable_fit", "https://www.instagram.com/stablefit.app/", "https://www.threads.com/@stablefit.app",
+                    "https://www.linkedin.com/company/stablefit", "https://apps.apple.com/app/id6755842178", AND]},
+        {"@type": "WebPage", "@id": f"{t['page_url']}#webpage", "url": t["page_url"], "name": t["title"], "description": t["desc"], "inLanguage": t["schema"]},
+        {"@type": "SoftwareApplication", "name": "StableFit Pro", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android",
+         "description": t["desc"], "offers": {"@type": "AggregateOffer", "lowPrice": "0", "highPrice": "99.99", "priceCurrency": "USD"}, "downloadUrl": [IOS, AND]},
+        {"@type": "FAQPage", "@id": f"{t['page_url']}#faq", "inLanguage": t["schema"],
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
+    head = f'''<!DOCTYPE html>
+<html lang="{t["html_lang"]}" data-assets="{A}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StableFit"><meta property="og:url" content="{t["page_url"]}">
+<meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}"><meta property="og:locale" content="{t["og"]}">
+<meta property="og:image" content="{ORIGIN}/assets/images/preview-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ORIGIN}/assets/images/preview-og.png">
+<link rel="canonical" href="{t["page_url"]}">{alt}
+<link rel="icon" href="{up}assets/favicon/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" sizes="180x180" href="{up}assets/favicon/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6755842178">
+{f'<link rel="preload" href="{up}assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>' if lang == "ua" else ""}<link rel="preload" href="{up}assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A}{HERO_SHOT[lang]}.webp" as="image" fetchpriority="high">
+<script>(function(){{var u=navigator.userAgent,c=document.documentElement.classList;c.add(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"os-ios":/Android/.test(u)?"os-android":"os-other")}})()</script>
+<link rel="stylesheet" href="{up}style/story.css?v={V}">
+<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
+</head>
+<body>
+'''
+    tail = f'\n<script src="{up}script/story.js?v={V}" defer></script><script src="{up}script/analytics.js?v={V}" defer></script>\n</body>\n</html>\n'
+    out = ROOT / t["dir"] / "index.html"
+    out.write_text(head + body + tail)
+    return out
+
+
+if __name__ == "__main__":
+    for lang, t in T.items():
+        print("ok", build(lang, t).relative_to(ROOT))

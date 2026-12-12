@@ -90,6 +90,7 @@ FAQ_ITEM_KEYS = (
 PAGES = [
     {
         "src": "index.html",
+        "own_build": True,  # home page in all 3 languages comes from scripts/build-story.py; kept here for the sitemap
         "uk": "/",
         "title_key": "coach.meta.title",
         "desc_key": "coach.meta.description",
@@ -784,6 +785,8 @@ def build_page(page: dict, dict_lang: str, dictionary: dict) -> None:
 
 def patch_source_pages() -> None:
     for page in PAGES:
+        if page.get("own_build"):
+            continue
         path = ROOT / page["src"]
         html = path.read_text(encoding="utf-8")
         html = patch_source_seo(html, page)
@@ -846,7 +849,8 @@ def main() -> None:
             (ROOT / "locales" / f"{dict_lang}.json").read_text(encoding="utf-8")
         )
         for page in PAGES:
-            build_page(page, dict_lang, dictionary)
+            if not page.get("own_build"):
+                build_page(page, dict_lang, dictionary)
     write_sitemap()
 
 
