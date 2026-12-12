@@ -91,30 +91,6 @@
         "item5": "Wbudowany czat"
       }
     },
-    "testimonials": {
-      "sectionName": "Opinie trenerów",
-      "sectionTitle": "Dlaczego trenerzy",
-      "gradientTitle": "wybierają StableFit",
-      "description": "Stworzone dla nowoczesnego trenera fitness, który chce skalować biznes bez żonglowania dodatkowymi narzędziami.",
-      "marqueeAria": "Przewijany rząd kart z opiniami trenerów",
-      "cards": {
-        "first": {
-          "text": "Wreszcie jedna aplikacja zamiast Telegram, Excel i papierowego zeszytu. Polecam wszystkim kolegom.",
-          "name": "Vadym Prytula",
-          "role": "Trener fitness, Warszawa"
-        },
-        "second": {
-          "text": "Klienci sami śledzą postępy i piszą z pytaniami. Ich motywacja wzrosła, a odpływ spadł o połowę.",
-          "name": "Kateryna Sydorenko",
-          "role": "Trenerka fitness, Kraków"
-        },
-        "third": {
-          "text": "Wcześniej spędzałem 3 godziny dziennie na arkuszach. Teraz to 20 minut. Wziąłem 4 kolejnych klientów i zarabiam więcej.",
-          "name": "Oleksii Melnyk",
-          "role": "Trener personalny, Wrocław"
-        }
-      }
-    },
     "pricing": {
       "sectionName": "Cennik",
       "sectionTitle": "Za darmo do 3 klientów,",
@@ -482,35 +458,6 @@
         "third": {
           "title": "Śledź swoje postępy",
           "description": "Zapisuj treningi, pomiary i wagę w czasie. Aplikacja przypomina, kiedy zaktualizować dane, żebyś pozostał zmotywowany."
-        }
-      }
-    },
-    "testimonials": {
-      "sectionName": "Opinie klientów",
-      "sectionTitle": "Dlaczego klienci",
-      "gradientTitle": "cenią StableFit",
-      "description": "Stworzone dla osób, które chcą trenować skutecznie, śledzić postępy i osiągać wyniki bez zbędnego zamieszania.",
-      "marqueeAria": "Przewijany rząd kart z opiniami klientów",
-      "cards": {
-        "first": {
-          "text": "Wszystko w jednej aplikacji: treningi, pomiary, żywienie. Oszczędza czas i pomaga mi pozostać zmotywowanym.",
-          "name": "Dmytro Kravets",
-          "role": "Warszawa"
-        },
-        "second": {
-          "text": "Lubię zapisywać ćwiczenia i posiłki - mój trener od razu widzi wyniki.",
-          "name": "Oleksandra Koval",
-          "role": "Kraków"
-        },
-        "third": {
-          "text": "Bardzo wygodnie! Treningi i pomiary zawsze pod kontrolą, a postęp widać każdego dnia.",
-          "name": "Ihor Shevchenko",
-          "role": "Gdańsk"
-        },
-        "fourth": {
-          "text": "Dzięki StableFit naprawdę widzę swój postęp na wykresach. To motywuje, żeby nie opuszczać treningów!",
-          "name": "Marko Lytvyn",
-          "role": "Wrocław"
         }
       }
     },

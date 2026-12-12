@@ -91,30 +91,6 @@
         "item5": "Built-in chat"
       }
     },
-    "testimonials": {
-      "sectionName": "Coach reviews",
-      "sectionTitle": "Why coaches",
-      "gradientTitle": "choose StableFit",
-      "description": "Built for the modern fitness professional who wants to scale their business without juggling extra tools.",
-      "marqueeAria": "Scrolling row of coach testimonial cards",
-      "cards": {
-        "first": {
-          "text": "Finally one app instead of Telegram, Excel, and a paper notebook. I recommend it to all my colleagues.",
-          "name": "Vadym Prytula",
-          "role": "Fitness coach, Kyiv"
-        },
-        "second": {
-          "text": "Clients track progress themselves and message with questions. Their motivation went up and churn dropped by half.",
-          "name": "Kateryna Sydorenko",
-          "role": "Fitness coach, Kyiv"
-        },
-        "third": {
-          "text": "I used to spend 3 hours a day on spreadsheets. Now it’s 20 minutes. I took 4 more clients and earn more.",
-          "name": "Oleksii Melnyk",
-          "role": "Personal trainer, Kharkiv"
-        }
-      }
-    },
     "pricing": {
       "sectionName": "Pricing",
       "sectionTitle": "Free for up to 3 clients,",
@@ -482,35 +458,6 @@
         "third": {
           "title": "Track your progress",
           "description": "Log workouts, measurements, and weight over time. The app reminds you when to update so you stay motivated."
-        }
-      }
-    },
-    "testimonials": {
-      "sectionName": "Client reviews",
-      "sectionTitle": "Why clients",
-      "gradientTitle": "value StableFit",
-      "description": "Built for people who want to train effectively, track progress, and get results without extra hassle.",
-      "marqueeAria": "Scrolling row of client testimonial cards",
-      "cards": {
-        "first": {
-          "text": "Everything in one app: workouts, measurements, nutrition. Saves time and helps me stay motivated.",
-          "name": "Dmytro Kravets",
-          "role": "Odesa"
-        },
-        "second": {
-          "text": "I like logging exercises and meals - my coach sees my results right away.",
-          "name": "Oleksandra Koval",
-          "role": "Lviv"
-        },
-        "third": {
-          "text": "Very convenient! Workouts and measurements are always under control, and I see progress every day.",
-          "name": "Ihor Shevchenko",
-          "role": "Kyiv"
-        },
-        "fourth": {
-          "text": "Thanks to StableFit I really see my progress in charts. It motivates me not to skip workouts!",
-          "name": "Marko Lytvyn",
-          "role": "Kharkiv"
         }
       }
     },
