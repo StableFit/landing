@@ -2,7 +2,7 @@
 // Built pages: scripts/build-story.py. Screens: assets/story (UA site = app in UA, EN/PL = app in EN).
 {
 const IMG_UA = {
-  digest: "v2_digest", clients: "v4_clients", newclient: "v4_newclient", lib: "v5_lib", newex: "v2_newex",
+  digest: "v5_digest", clients: "v4_clients", newclient: "v4_newclient", lib: "v5_lib", newex: "v2_newex",
   builder: "v5_builder", run: "v5_run", workouts: "v2_live", live: "v2_live", overview: "v4_overview",
   survey: "v4_survey", measure: "v4_measure", cfin: "v4_cfin", cnutri: "v4_cnutri",
   finance: "v5_finance", chat: "v4_chat", chatq: "v5_chatq", home: "v5_home",
@@ -63,6 +63,11 @@ addEventListener("load", () => setTimeout(() => document.documentElement.classLi
 const markClock = (id) => document.querySelectorAll(".clock a").forEach((a) => {
   const on = a.hash === `#${id}`; a.classList.toggle("now", on);
   if (on) { const w = a.parentElement; w.scrollTo({ left: a.offsetLeft - (w.clientWidth - a.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" }); }
+});
+// Edge fades on the clock strip only while there is more to scroll that way
+document.querySelectorAll(".clock .wrap").forEach((w) => {
+  const f = () => { const m = w.scrollWidth - w.clientWidth; w.classList.toggle("fade-l", w.scrollLeft > 2); w.classList.toggle("fade-r", m - w.scrollLeft > 2); };
+  w.addEventListener("scroll", f, { passive: true }); new ResizeObserver(f).observe(w); f();
 });
 const startEl = document.getElementById("start");
 if (startEl && document.querySelector(".clock")) new IntersectionObserver(([e]) => { if (e.isIntersecting) { markClock("start"); last = null; } }, { rootMargin: "-45% 0px -45% 0px" }).observe(startEl);

@@ -437,3 +437,11 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(45vh,42
 /* winter look (build flag WINTER): hat logo from the app icon, snow behind the content */
 .logo img.ny{height:39px;margin-top:-12px}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* owner 13.12: the clock strip cut its last item - tighter items so all fit on laptops, soft edge fades only when it still scrolls */
+@media (min-width:900px){.clock .wrap{gap:2px;justify-content:space-between}.clock a{padding:8px 10px}.clock a b{margin-right:5px}}
+.clock .wrap.fade-r{mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.clock .wrap.fade-l{mask-image:linear-gradient(90deg,transparent,#000 48px)}
+.clock .wrap.fade-l.fade-r{mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.logo img.ny{margin-top:-10px}
+/* laptops: the time only on the current chapter, so all 9 fit without cutting */
+@media (min-width:900px) and (max-width:1399px){.clock a:not(.now) b{display:none}}

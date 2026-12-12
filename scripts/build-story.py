@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213b"
+V = "20261213h"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -33,10 +33,10 @@ SCREENS = [
     ("c2", "#5037c8", [("lib", None, "t", None, ["exvideo"]), ("newex", None, "t", None, []),
                        ("builder", None, "t", None, ["addmenu", "addpick", "addsets", "addset", "adddone", "tabata"])]),
     ("c3", "#5a3fd6", [("run", None, "t", None, [])]),
-    ("c4", "#46309e", [("overview", "crun", "t", None, ["stats", "exstats"]), ("workouts", "crun", "k", "tk", ["crest"])]),  # owner 12.12: trainer first
+    ("c4", "#46309e", [("stats", "crun", "t", None, ["exstats", "overview"]), ("workouts", "crun", "k", "tk", ["crest"])]),  # owner 12.12: trainer first
     ("c4b", "#402d92", [("chat", "cchat", "t", "tk", ["chatmedia"]), ("chat", "cchat", "k", "kt", [])]),
     ("c5", "#3a2a86", [("cnutri", None, "t", None, ["cnorm", "nmeals", "chatq", "nstats"]), ("cnutri", "cnut", "k", "tk", ["cmeals"])]),  # owner 12.12: trainer first
-    ("c6", "#2f226e", [("measure", "cprog", "t", None, ["mremind", "mbody"]), ("measure", "cprog", "k", "tk", ["before"])]),  # owner 12.12: trainer first
+    ("c6", "#2f226e", [("measure", "cprog", "t", None, ["mbody", "mremind"]), ("measure", "cprog", "k", "tk", ["before"])]),  # owner 12.12: trainer first
     ("c7", "#22194f", [("finance", None, "t", None, ["premind"]), ("cfin", "tariff", "k", "tk", ["myplan"])]),
 ]
 
@@ -64,14 +64,14 @@ T = {
       ("Своя анкета:", "потрібна додаткова інформація - створи опитування, клієнт заповнить у застосунку", 0), ("Клієнту - безкоштовно.", "Не хоче ставити - веди його сам", 0)]], [None]),
    ("c2", "10:30", "Програма", "Програма - за кілька хвилин", "вечір у нотатках - окремо для кожного клієнта",
     [[("База вправ StableFit", "з відео - знайди за назвою", 0)], [("Своя вправа", "з власним відео - лишиться в «Моїх»", 0)],
-     [("Конструктор:", "секції, суперсети і табата", 0), ("Вправа з бази", "- одразу підходи, вага й RIR", 0),
+     [("Конструктор:", "звичайні вправи, суперсети, табата і секції", 0), ("Вправа з бази", "- одразу підходи, вага й RIR", 0),
       ("Шаблон", "- і признач його наступному клієнту", 0)]], [None, None, None]),
    ("c3", "12:00", "Зал", "Вага з минулого разу - біля підходу", "«скільки ми жали минулого тижня?» і пошук у блокноті",
     [[("План і факт поруч,", "підхід - одним тапом", 0), ("«Минулого разу»", "підказує вагу і повтори", 1),
       ("Кілька клієнтів одночасно", "- перемикаєшся між ними", 0)]], [None]),
    ("c4", "15:00", "Клієнт сам", "Клієнт тренується сам - ти бачиш одразу", "«скинь, що зробив» і фото з зали в Telegram",
-    [[("«Огляд» клієнта:", "кожен підхід і рекорди", 0), ("Статистика:", "тоннаж, активність і мʼязи за тиждень і місяць", 0),
-      ("Кожна вправа:", "прогрес ваги й повторів і оцінки «легко / важко»", 0), ("Кроки і сон", "з Health", 0)],
+    [[("Статистика тренувань:", "кількість, тоннаж і навантаження на мʼязи - за тиждень, місяць або весь час", 0),
+      ("Кожна вправа:", "рекорд, графік ваги й повторів і оцінки «легко / важко»", 0), ("«Огляд» клієнта:", "кожен підхід одразу після тренування", 0), ("Кроки і сон", "з Health", 0)],
      [("Тренування від тебе", "у його застосунку", 0), ("Таймер відпочинку", "навіть на заблокованому екрані", 0),
       ("Без інтернету", "теж працює - підходи відправляться самі", 0)]], ["Ти", "Клієнт"]),
    ("c4b", "16:30", "Чат", "Чат, де видно, про що мова", "«це ти про яке тренування?» і пошук у листуванні",
@@ -82,7 +82,7 @@ T = {
       ("Статистика харчування", "- середні КБЖВ за тиждень", 0)],
      [("Фото, штрихкод або голос", "- КБЖВ рахуються самі", 0)]], ["Ти", "Клієнт"]),
    ("c6", "19:00", "Прогрес", "Прогрес видно, навіть коли вага стоїть", "«вага та сама» - і клієнт думає кинути",
-    [[("Які заміри і як часто", "- вирішуєш ти, застосунок сам нагадає клієнту", 0), ("Заміри і графіки", "за весь час", 0), ("Прогноз,", "коли клієнт дійде до цілі", 1)],
+    [[("Статистика замірів:", "графік кожного заміру і різниця від старту та з минулого разу", 0), ("Які заміри і як часто", "- вирішуєш ти, застосунок сам нагадає клієнту", 0), ("Прогноз,", "коли клієнт дійде до цілі", 1)],
      [("Підказка «як міряти»", "перед замірами", 0), ("Камера з силуетом", "- фото щоразу в одній позі", 0),
       ("До / після", "- поруч на одному екрані", 0)]], ["Ти", "Клієнт"]),
    ("c7", "20:00", "Оплати", "Хто має заплатити - видно без таблиці", "таблиця «хто кому винен» і незручні нагадування",
@@ -140,14 +140,14 @@ T = {
       ("Your own survey:", "need more info - build a questionnaire, the client fills it in the app", 0), ("Free for your client.", "Client doesn't want the app? Track them yourself", 0)]], [None]),
    ("c2", "10:30", "Program", "A program in a few minutes", "an evening in notes - for every client separately",
     [[("StableFit exercise library", "with videos - search by name", 0)], [("Your own exercise", "with your video - saved in “Mine”", 0)],
-     [("Builder:", "sections, supersets and tabata", 0), ("Pick from the library", "- then sets, weight and RIR", 0),
+     [("Builder:", "regular exercises, supersets, tabata and sections", 0), ("Pick from the library", "- then sets, weight and RIR", 0),
       ("Save as a template", "- and assign it to the next client", 0)]], [None, None, None]),
    ("c3", "12:00", "Gym", "Last time's weight - right by the set", "“what did we press last week?” and digging through a notebook",
     [[("Plan and actual side by side,", "a set in one tap", 0), ("“Last time”", "suggests the weight and reps", 1),
       ("Several clients at once", "- switch between them", 0)]], [None]),
    ("c4", "15:00", "On their own", "Your client trains alone - you see it right away", "“send me what you did” and gym photos in Telegram",
-    [[("Client “Overview”:", "every set and personal bests", 0), ("Stats:", "tonnage, activity and muscles by week and month", 0),
-      ("Every exercise:", "weight and reps progress and “easy / hard” ratings", 0), ("Steps and sleep", "from Health", 0)],
+    [[("Workout stats:", "count, tonnage and load per muscle - by week, month or all time", 0),
+      ("Every exercise:", "personal best, weight and reps chart and “easy / hard” ratings", 0), ("Client “Overview”:", "every set right after the workout", 0), ("Steps and sleep", "from Health", 0)],
      [("Workouts from you", "in their own app", 0), ("Rest timer", "even on a locked screen", 0), ("No internet?", "Still works - sets send themselves later", 0)]], ["You", "Your client"]),
    ("c4b", "16:30", "Chat", "A chat where you see what it's about", "“which workout do you mean?” and scrolling back through messages",
     [[("Voice messages and video notes", "- like in a messenger", 0), ("Comment on a meal or an exercise's technique", "- the card sits right in the message", 0), ("Chat media:", "photos, videos, voice notes and files - all in one place", 0)],
@@ -156,7 +156,7 @@ T = {
     [[("Calorie, macro and water targets", "- you set them for each client", 0), ("The client's day", "against their target", 0), ("Comment on a meal", "right in the chat", 0), ("Nutrition stats", "- average macros for the week", 0)]],
     ["You", "Your client"]),
    ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "“same weight again” - and the client thinks of quitting",
-    [[("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "over time", 0), ("A forecast", "of when the client reaches the goal", 1)],
+    [[("Measurement stats:", "a chart for every measurement and the change since the start and since last time", 0), ("Which measurements and how often", "- you decide, the app reminds the client", 0), ("A forecast", "of when the client reaches the goal", 1)],
      [("Photo, barcode or voice", "- macros count themselves", 0)],
      [("A “how to measure” hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
       ("Before / after", "- side by side on one screen", 0)]], ["Your client", "You"]),
@@ -216,14 +216,14 @@ T = {
       ("Własna ankieta:", "potrzebujesz więcej informacji - stwórz ankietę, klient wypełni ją w aplikacji", 0), ("Dla klienta - za darmo.", "Nie chce aplikacji? Prowadź go sam", 0)]], [None]),
    ("c2", "10:30", "Plan", "Plan treningowy w kilka minut", "wieczór w notatkach - osobno dla każdego klienta",
     [[("Baza ćwiczeń StableFit", "z wideo - szukaj po nazwie", 0)], [("Własne ćwiczenie", "z twoim wideo - zostaje w „Moich”", 0)],
-     [("Kreator:", "sekcje, superserie i tabata", 0), ("Ćwiczenie z bazy", "- od razu serie, ciężar i RIR", 0),
+     [("Kreator:", "zwykłe ćwiczenia, superserie, tabata i sekcje", 0), ("Ćwiczenie z bazy", "- od razu serie, ciężar i RIR", 0),
       ("Zapisz jako szablon", "- i przypisz kolejnemu klientowi", 0)]], [None, None, None]),
    ("c3", "12:00", "Siłownia", "Ciężar z ostatniego razu - przy serii", "„ile wyciskaliśmy w zeszłym tygodniu?” i szukanie w notesie",
     [[("Plan i wykonanie obok siebie,", "seria jednym dotknięciem", 0), ("„Ostatnio”", "podpowiada ciężar i powtórzenia", 1),
       ("Kilku klientów naraz", "- przełączasz się między nimi", 0)]], [None]),
    ("c4", "15:00", "Klient sam", "Klient trenuje sam - ty widzisz to od razu", "„wyślij, co zrobiłeś” i zdjęcia z siłowni na Telegramie",
-    [[("„Przegląd” klienta:", "każda seria i rekordy", 0), ("Statystyki:", "tonaż, aktywność i mięśnie w tygodniu i miesiącu", 0),
-      ("Każde ćwiczenie:", "postęp ciężaru i powtórzeń oraz oceny „łatwo / ciężko”", 0), ("Kroki i sen", "z Health", 0)],
+    [[("Statystyki treningów:", "liczba, tonaż i obciążenie mięśni - za tydzień, miesiąc lub cały okres", 0),
+      ("Każde ćwiczenie:", "rekord, wykres ciężaru i powtórzeń oraz oceny „łatwo / ciężko”", 0), ("„Przegląd” klienta:", "każda seria zaraz po treningu", 0), ("Kroki i sen", "z Health", 0)],
      [("Treningi od ciebie", "w jego aplikacji", 0), ("Timer odpoczynku", "nawet na zablokowanym ekranie", 0), ("Bez internetu", "też działa - serie wyślą się same", 0)]], ["Ty", "Klient"]),
    ("c4b", "16:30", "Czat", "Czat, w którym widać, o co chodzi", "„o który trening ci chodzi?” i szukanie w wiadomościach",
     [[("Głosówki i wiadomości wideo", "- jak w komunikatorze", 0), ("Komentarz do posiłku lub techniki ćwiczenia", "- karta prosto w wiadomości", 0), ("Media czatu:", "zdjęcia, wideo, głosówki i pliki - w jednym miejscu", 0)],
@@ -232,7 +232,7 @@ T = {
     [[("Normę kalorii, makro i wody", "ustalasz sam - dla każdego klienta", 0), ("Dzień klienta", "na tle jego normy", 0), ("Komentarz do posiłku", "prosto w czacie", 0), ("Statystyki żywienia", "- średnie makro z tygodnia", 0)]],
     ["Ty", "Klient"]),
    ("c6", "19:00", "Postęp", "Postęp widać - nawet gdy waga stoi", "„waga ta sama” - i klient myśli o rezygnacji",
-    [[("Jakie pomiary i jak często", "- decydujesz ty, aplikacja sama przypomni klientowi", 0), ("Pomiary i wykresy", "z całego okresu", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)],
+    [[("Statystyki pomiarów:", "wykres każdego pomiaru i zmiana od startu i od ostatniego razu", 0), ("Jakie pomiary i jak często", "- decydujesz ty, aplikacja sama przypomni klientowi", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)],
      [("Zdjęcie, kod kreskowy lub głos", "- makro liczy się samo", 0)],
      [("Podpowiedź „jak mierzyć”", "przed pomiarem", 0), ("Aparat z sylwetką", "- zdjęcia zawsze w tej samej pozie", 0),
       ("Przed / po", "- obok siebie na jednym ekranie", 0)]], ["Klient", "Ty"]),
