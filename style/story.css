@@ -455,3 +455,16 @@ footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop
   .sticky-cta::before{top:-16px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,.06)}
   body:has(.sticky-cta:not(.off))::after{bottom:calc(64px + max(16px, calc(env(safe-area-inset-bottom) + 8px)));transition:bottom .3s}
 }
+/* owner 13.12: Plus card - the cancel note is the caption right under the button */
+.card.hi .risk{margin:10px 0 0;padding-top:0}
+/* owner 13.12: livelier FAQ - Lucide icon tile per question (fills violet when open), round chevron, two columns on desktop */
+.faq summary{align-items:center;justify-content:flex-start;gap:14px}
+.fq-q{flex:1}
+.fq-i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(124,95,254,.14);color:#c9b8ff;transition:background .25s,color .25s}
+.fq-c{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--mute);transition:border-color .25s,color .25s}
+.faq details p{padding-left:54px}
+.faq details[open] .fq-i{background:linear-gradient(135deg,#7c5ffe,#5537c8);color:#fff}
+.faq details[open] .fq-c{border-color:rgba(124,95,254,.6);color:#fff}
+.faq details:hover .fq-c{color:#fff}
+@media (min-width:900px){.faq{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}}
+@media (max-width:480px){.faq details p{padding-left:0}}

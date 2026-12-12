@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213o"
+V = "20261213p"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -23,6 +23,17 @@ AND = "https://play.google.com/store/apps/details?id=com.fit.stable.pro"
 SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 SEND = SVG + '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'
 MAIL = SVG + '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>'
+# owner 13.12: FAQ icons (Lucide), one per question, same order in every language
+FAQ_ICONS = [
+    '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',  # smartphone
+    '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',  # wallet
+    '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',  # lock
+    '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',  # rotate-ccw
+    '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',  # map-pin
+    '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',  # download
+    '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',  # arrow-right-left
+    '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',  # circle-help
+]
 QO = {"ua": ("«", "»"), "en": ("“", "”"), "pl": ("„", "”")}
 PLUS = '<span class="plus"><span>PLUS</span></span>'
 
@@ -375,7 +386,7 @@ def build(lang, t):
 <h2 class="center">{e(ph)}</h2>
 <div class="prices">
 <div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><p class="mute bill">{e(fr[5])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
-<div class="card hi"><h3>{e(pl[0])}</h3><div class="price"><small>{e(pl[1][0])}</small> {pl[1][1]} <small>{e(pl[1][2])}</small></div><p class="mute bill">{e(pl[1][3])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[3])}</ul><p class="mute risk">{e(pl[4])}</p><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[2])}</a></div></div>
+<div class="card hi"><h3>{e(pl[0])}</h3><div class="price"><small>{e(pl[1][0])}</small> {pl[1][1]} <small>{e(pl[1][2])}</small></div><p class="mute bill">{e(pl[1][3])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[3])}</ul><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[2])}</a></div><p class="mute risk">{e(pl[4])}</p></div>
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
@@ -399,7 +410,7 @@ def build(lang, t):
               + support_block() + '</div></section>')
     fq_h, fq = t["faq"]
     faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
-           + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{links(e(a))}</p></details>" for q, a in fq) + "</div></div></section>")
+           + "".join(f'<details><summary><span class="fq-i">{SVG}{FAQ_ICONS[i]}</svg></span><span class="fq-q">{e(q)}</span><span class="fq-c">{DOWN}</span></summary><p>{links(e(a))}</p></details>' for i, (q, a) in enumerate(fq)) + "</div></div></section>")
     dl = f'''<section class="band dl" id="download"><div class="wrap">
 <h2>{e(t["final"])}</h2>
 <p>{e(t["offer"])}.</p>
