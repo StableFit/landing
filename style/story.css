@@ -420,3 +420,4 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
 .prices{align-items:stretch}
 .prices .bill{min-height:3em;margin:4px 0 0;font-size:15px}
 .pts-more summary:focus-visible{outline:2px solid #c9b8ff;outline-offset:4px;border-radius:6px}
+@media (min-width:900px){.strip-wrap{padding-top:48px;padding-bottom:96px}} /* the next chapter's phone label must not touch the strip (owner 12.12) */
