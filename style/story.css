@@ -321,3 +321,8 @@ footer nav a:hover{color:#fff}
 .consent-bar-btn--primary{border-color:transparent;background:linear-gradient(90deg,var(--v1),var(--v2))}
 @media (max-width:600px){.consent-bar{left:8px;right:8px;bottom:8px;flex-direction:column;align-items:stretch}.consent-bar-actions .consent-bar-btn{flex:1}}
 .strip p{margin-top:8px}
+/* review 12.12 */
+.price-cta{margin-top:14px}
+.price-cta .link{margin-top:0}
+@media (max-width:899px){.strip .ctas,.dl .mob-only,.price-cta{width:100%}.strip .ctas .btn,.dl .mob-only .btn,.price-cta .btn{width:100%}.dl .mob-only{display:block}#faq{padding-bottom:12px}}
+@media (max-width:899px){.price-cta .desk-only{display:none}}

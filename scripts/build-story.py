@@ -21,7 +21,7 @@ PLUS = '<span class="plus"><span>PLUS</span></span>'
 
 # Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
 SCREENS = [
-    ("c1", "#4a3aa8", [("digest", None, "t", None, []), ("clients", None, "t", None, ["now"])]),
+    ("c1", "#4a3aa8", [("digest", None, "t", None, []), ("now", None, "t", None, [])]),
     ("c1b", "#4d38b8", [("newclient", "invite", "t", "tk", ["join"])]),
     ("c2", "#5037c8", [("lib", None, "t", None, ["exvideo"]), ("newex", None, "t", None, []),
                        ("builder", None, "t", None, ["addmenu", "addpick", "addsets", "addset", "adddone", "tabata"])]),
@@ -319,8 +319,8 @@ def build(lang, t):
     prices = f'''<section class="band" id="prices"><div class="wrap">
 <h2 class="center">{e(ph)}</h2>
 <div class="prices">
-<div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><a class="link" href="#download">{e(fr[4])}</a></div>
-<div class="card hi"><h3>{e(pl[0])}</h3><p class="mute">{e(pl[1])}</p><div class="opts">{rows}</div><a class="link" href="#download">{e(pl[3])}</a></div>
+<div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="link desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
+<div class="card hi"><h3>{e(pl[0])}</h3><p class="mute">{e(pl[1])}</p><div class="opts">{rows}</div><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="link desk-only" href="#download" data-place="price_plus_desk">{e(pl[3])}</a></div></div>
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
