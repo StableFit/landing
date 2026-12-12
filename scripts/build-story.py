@@ -22,15 +22,15 @@ PLUS = '<span class="plus"><span>PLUS</span></span>'
 # Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
 SCREENS = [
     ("c1", "#4a3aa8", [("digest", None, "t", None, []), ("now", None, "t", None, [])]),
-    ("c1b", "#4d38b8", [("newclient", "invite", "t", "tk", ["join"])]),
+    ("c1b", "#4d38b8", [("newclient", "invite", "t", "tk", ["newsurvey", "join"])]),
     ("c2", "#5037c8", [("lib", None, "t", None, ["exvideo"]), ("newex", None, "t", None, []),
                        ("builder", None, "t", None, ["addmenu", "addpick", "addsets", "addset", "adddone", "tabata"])]),
     ("c3", "#5a3fd6", [("run", None, "t", None, [])]),
     ("c4", "#46309e", [("workouts", "crun", "k", "tk", ["crest"]), ("overview", "crun", "t", "kt", ["stats", "exstats"])]),
-    ("c4b", "#402d92", [("chat", "cchat", "t", "tk", []), ("chat", "cchat", "k", "kt", [])]),
-    ("c5", "#3a2a86", [("cnutri", "cnut", "k", None, ["cmeals"]), ("chatq", "cchatq", "t", "tk", ["nmeals", "nstats"])]),
-    ("c6", "#2f226e", [("measure", "cprog", "k", None, ["before"]), ("measure", "cprog", "t", "kt", ["mbody"])]),
-    ("c7", "#22194f", [("finance", None, "t", None, []), ("cfin", "tariff", "k", "tk", ["myplan"])]),
+    ("c4b", "#402d92", [("chat", "cchat", "t", "tk", ["chatmedia"]), ("chat", "cchat", "k", "kt", [])]),
+    ("c5", "#3a2a86", [("cnutri", "cnut", "k", None, ["cmeals"]), ("chatq", "cchatq", "t", "tk", ["cnorm", "nmeals", "nstats"])]),
+    ("c6", "#2f226e", [("measure", "cprog", "k", None, ["before"]), ("measure", "cprog", "t", "kt", ["mremind", "mbody"])]),
+    ("c7", "#22194f", [("finance", None, "t", None, ["premind"]), ("cfin", "tariff", "k", "tk", ["myplan"])]),
 ]
 
 T = {

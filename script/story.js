@@ -2,14 +2,15 @@
 // Built pages: scripts/build-story.py. Screens: assets/story (UA site = app in UA, EN/PL = app in EN).
 {
 const IMG_UA = {
-  digest: "v2_digest", clients: "v2_clients", newclient: "v2_newclient", lib: "v2_lib", newex: "v2_newex",
-  builder: "v2_builder", run: "04_coach_workout_run", workouts: "v2_live", live: "v2_live", overview: "v2_overview",
-  survey: "06_coach_survey_answers", measure: "v2_measure", cfin: "08_coach_client_finance", cnutri: "v2_cnutri",
-  finance: "v2_finance", chat: "v3_chat", chatq: "v2_chatq", home: "13_client_home",
+  digest: "v2_digest", clients: "v4_clients", newclient: "v4_newclient", lib: "v2_lib", newex: "v2_newex",
+  builder: "v2_builder", run: "04_coach_workout_run", workouts: "v2_live", live: "v2_live", overview: "v4_overview",
+  survey: "v4_survey", measure: "v4_measure", cfin: "v4_cfin", cnutri: "v4_cnutri",
+  finance: "v2_finance", chat: "v4_chat", chatq: "v2_chatq", home: "13_client_home",
   crun: "v2_crun", cprog: "v2_cprog", cnut: "v2_cnut", tariff: "v2_tariff",
   cchat: "17_client_chat", cchatq: "17b_client_chat_quotes",
   now: "v3_now", exvideo: "v3_exvideo", crest: "v3_crest", nmeals: "v3_nmeals", nstats: "v3_nstats", cmeals: "v3_cmeals",
   mbody: "v3_mbody", before: "v3_before", myplan: "v3_myplan", stats: "v3_stats", exstats: "v3_exstats", tabata: "v3_tabata", addmenu: "v3_addmenu", addpick: "v3_addpick", addsets: "v3_addsets", addset: "v3_addset", adddone: "v3_adddone",
+  chatmedia: "v4_chatmedia", cnorm: "v4_cnorm", mremind: "v4_mremind", premind: "v4_premind", newsurvey: "v4_newsurvey",
 };
 // EN/PL pages: the app fully in English (owner 07.12); no EN shot for the exercise video (UA subtitles) and survey
 const IMG_EN = {
