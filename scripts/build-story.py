@@ -99,7 +99,9 @@ T = {
        ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: $19,99 на місяць або $99,99 на рік, з пробним періодом."),
        ("Підходить для онлайну і для залу?", "Так. У залі ведеш тренування з клієнтом, онлайн - клієнт тренується сам, а ти бачиш результат."),
        ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
-       ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."))),
+       ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."),
+       ("Якщо щось не зрозуміло?", "Пиши в чат ком'юніті тренерів у Telegram або на support@stable-fit.com - відповідаємо українською."))),
+  support="Підтримка українською - в чаті ком'юніті тренерів у Telegram або на support@stable-fit.com",
   final="Твій наступний робочий день - уже в StableFit",
   qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
   foot=("Для клієнтів", "Блог", "Підтримка", "Політика конфіденційності", "Умови використання", "Мова"),
@@ -169,7 +171,8 @@ T = {
        ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
        ("Does it work for online and in the gym?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
        ("Does it work on iPhone and Android?", "Yes, for you and your client. You can mix: you on iPhone, your client on Android."),
-       ("How do I move clients from Telegram and spreadsheets?", "Add a client in a minute: a name and how you work together. No need to move the history - start with the next workout."))),
+       ("How do I move clients from Telegram and spreadsheets?", "Add a client in a minute: a name and how you work together. No need to move the history - start with the next workout."),
+       ("What if something is unclear?", "Email us at support@stable-fit.com - a real person answers."))),
   final="Your next working day - already in StableFit",
   qr=("StableFit QR code in the App Store", "StableFit QR code on Google Play"),
   foot=("For clients", "Blog", "Support", "Privacy policy", "Terms of use", "Language"),
@@ -239,7 +242,8 @@ T = {
        ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: $19,99 miesięcznie lub $99,99 rocznie, z okresem próbnym."),
        ("Czy działa online i na siłowni?", "Tak. Na siłowni prowadzisz trening z klientem, online klient trenuje sam, a ty widzisz wynik."),
        ("Czy działa na iPhonie i Androidzie?", "Tak, u ciebie i u klienta. Można mieszać: ty na iPhonie, klient na Androidzie."),
-       ("Jak przenieść klientów z Telegrama i arkuszy?", "Dodaj klienta w minutę: imię i forma współpracy. Historii nie trzeba przenosić - zacznij od następnego treningu."))),
+       ("Jak przenieść klientów z Telegrama i arkuszy?", "Dodaj klienta w minutę: imię i forma współpracy. Historii nie trzeba przenosić - zacznij od następnego treningu."),
+       ("Co jeśli coś jest niejasne?", "Napisz na support@stable-fit.com - odpowiada prawdziwy człowiek."))),
   final="Twój następny dzień pracy - już w StableFit",
   qr=("Kod QR StableFit w App Store", "Kod QR StableFit w Google Play"),
   foot=("Dla klientów", "Blog", "Wsparcie", "Polityka prywatności", "Regulamin", "Język"),
@@ -328,13 +332,17 @@ def build(lang, t):
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
+    def links(h):
+        h = h.replace("support@stable-fit.com", '<a href="mailto:support@stable-fit.com" data-place="support_email">support@stable-fit.com</a>')
+        return h.replace("чаті ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чаті ком&#x27;юніті тренерів у Telegram</a>').replace("чат ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чат ком&#x27;юніті тренерів у Telegram</a>')
     rv_h, rv_proof, rv_q, rv_n, rv_role, rv_alt = t["review"]
     review = (f'<section class="band reviews" id="reviews"><div class="wrap"><h2 class="center">{e(rv_h)}</h2><p class="proof center">{e(rv_proof)}</p>'
               f'<figure class="quote"><blockquote>«{e(rv_q)}»</blockquote><figcaption><img src="{A}review_roman.jpg" alt="{e(rv_alt)}" width="48" height="48" loading="lazy">'
-              f'<span><b>{e(rv_n)}</b><span class="mute">{e(rv_role)} · <a href="https://www.instagram.com/roman_korostenski/" target="_blank" rel="noopener nofollow">@roman_korostenski</a></span></span></figcaption></figure></div></section>')
+              f'<span><b>{e(rv_n)}</b><span class="mute">{e(rv_role)} · <a href="https://www.instagram.com/roman_korostenski/" target="_blank" rel="noopener nofollow">@roman_korostenski</a></span></span></figcaption></figure>'
+              + (f'<p class="mute center support">{links(e(t["support"]))}</p>' if t.get("support") else "") + '</div></section>')
     fq_h, fq = t["faq"]
     faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
-           + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{e(a)}</p></details>" for q, a in fq) + "</div></div></section>")
+           + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{links(e(a))}</p></details>" for q, a in fq) + "</div></div></section>")
     dl = f'''<section class="band dl" id="download"><div class="wrap">
 <h2>{e(t["final"])}</h2>
 <p>{e(t["offer"])}.</p>
