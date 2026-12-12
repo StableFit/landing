@@ -173,3 +173,10 @@ if (sticky && dl && "IntersectionObserver" in window) {
 document.querySelectorAll(".faq details").forEach((d) => d.addEventListener("toggle", () => d.open && track("faq_open", { q: d.querySelector("summary").textContent.trim() })));
 
 }
+
+// Language switch keeps the chapter you are reading
+document.querySelectorAll(".lang a").forEach((a) => a.addEventListener("click", () => {
+  const mid = innerHeight / 2;
+  const sec = [...document.querySelectorAll("main section[id]")].find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+  if (sec) a.href = a.href.split("#")[0] + "#" + sec.id;
+}));

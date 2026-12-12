@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212"
+V = "20261212c"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -20,6 +20,7 @@ AND = "https://play.google.com/store/apps/details?id=com.fit.stable.pro"
 SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 SEND = SVG + '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'
 MAIL = SVG + '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>'
+QO = {"ua": ("«", "»"), "en": ("“", "”"), "pl": ("„", "”")}
 PLUS = '<span class="plus"><span>PLUS</span></span>'
 
 # Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
@@ -45,9 +46,9 @@ T = {
   desc="Усі клієнти в одному застосунку, а не в 30 чатах: тренування, їжа, заміри й оплати. До 3 клієнтів - безкоштовно, назавжди і без картки.",
   offer="До 3 клієнтів - безкоштовно, назавжди і без картки",
   hero=("Перший український застосунок для тренерів і клієнтів", "Усі клієнти&nbsp;- в одному застосунку, а не в 30&nbsp;чатах",
-        "Тренування, їжа, заміри й оплати - там, де ти все бачиш.", "До 3 клієнтів - безкоштовно, без картки · iPhone і Android",
+        "Тренування, їжа, заміри й оплати - там, де ти все бачиш.", "До 3 клієнтів - безкоштовно, без картки · клієнту застосунок не обовʼязковий",
         "Список клієнтів у StableFit"),
-  after=("…тепер в одному місці.", "Подивись, як минає твій день, коли все в StableFit."),
+  after=("Тепер усе - в одному місці.", "Подивись, як минає твій день, коли все в StableFit."),
   junk=("Іра - присід 40×8?? не забути!", ("Клієнт", "Оплата", "Олена", "1500", "Андрій", "?", "Макс", "борг"),
         "Дарина", ("скинула фото обіду", "а вага сьогодні?", "забула зважитись"), "Нагадати про оплату<br>(незручно)"),
   ch=[
@@ -57,7 +58,7 @@ T = {
       ("Важливі клієнти", "нагорі, решта - по папках", 1)]], [None, None]),
    ("c1b", "10:00", "Новий клієнт", "Новий клієнт - за хвилину", "записати в нотатки, скинути анкету в Telegram і чекати",
     [[("Ти:", "імʼя і формат як у минулого клієнта - запрошення готове", 0), ("Клієнт:", "відкриває посилання - код підставляється сам", 0),
-      ("Своя анкета:", "потрібна додаткова інфа - створи опитування, клієнт заповнить у застосунку", 0), ("Клієнту - безкоштовно.", "Не хоче ставити - веди його сам", 0)]], [None]),
+      ("Своя анкета:", "потрібна додаткова інформація - створи опитування, клієнт заповнить у застосунку", 0), ("Клієнту - безкоштовно.", "Не хоче ставити - веди його сам", 0)]], [None]),
    ("c2", "10:30", "Програма", "Програма - за кілька хвилин", "вечір у нотатках - окремо для кожного клієнта",
     [[("База вправ StableFit", "з відео - знайди за назвою", 0)], [("Своя вправа", "з власним відео - лишиться в «Моїх»", 0)],
      [("Конструктор:", "секції, суперсети і табата", 0), ("Вправа з бази", "- одразу підходи, вага й RIR", 0),
@@ -105,7 +106,7 @@ T = {
        ("Підходить для онлайну і для залу?", "Так. У залі ведеш тренування з клієнтом, онлайн - клієнт тренується сам, а ти бачиш результат."),
        ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
        ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."),
-       ("Якщо щось не зрозуміло?", "Пиши в чат ком'юніті тренерів у Telegram або на support@stable-fit.com - відповідаємо українською."))),
+       ("Якщо щось не зрозуміло?", "Пиши в чат комʼюніті тренерів у Telegram або на support@stable-fit.com - відповідаємо українською."))),
   support=("Підтримка українською", "Чат тренерів у Telegram", "Поради для тренерів - у нашому Telegram-каналі"),
   final="Твій наступний робочий день - уже в StableFit",
   qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
@@ -120,44 +121,44 @@ T = {
   desc="All your clients in one app, not in 30 chats: workouts, food, measurements and payments. Up to 3 clients free forever, no card needed.",
   offer="Up to 3 clients - free forever, no card needed",
   hero=("Personal trainer app", "All your clients in one app, not in 30&nbsp;chats",
-        "Workouts, food, measurements and payments - in one place you can see.", "Up to 3 clients free, no card · iPhone and Android",
+        "Workouts, food, measurements and payments - all in one place.", "Up to 3 clients free, no card · your client doesn't need the app",
         "The client list in StableFit"),
-  after=("…now in one place.", "See how your day goes when everything is in StableFit."),
+  after=("Now it's all in one place.", "See how your day goes when everything is in StableFit."),
   junk=("Ira - squat 40×8?? don't forget!", ("Client", "Paid", "Emma", "120", "James", "?", "Max", "owes"),
         "Sophie", ("sent a photo of lunch", "and your weight today?", "forgot to weigh in"), "Remind about payment<br>(awkward)"),
   ch=[
    ("c1", "09:30", "Morning", "Your morning starts with a summary, not 30 chats", "scrolling chats to see who ate what and who went quiet",
     [[("At 9:30 - a summary:", "what everyone logged yesterday", 0)],
-     [("The bell:", "payments, measurements, surveys and who went quiet", 0), ("«Training now»:", "which clients are at the gym right now", 0),
+     [("The bell:", "payments, measurements, surveys and who went quiet", 0), ("“Training now”:", "which clients are at the gym right now", 0),
       ("Key clients", "on top, the rest in folders", 1)]], [None, None]),
    ("c1b", "10:00", "New client", "A new client in a minute", "notes, a form sent in Telegram, and waiting",
     [[("You:", "name and format like your last client - the invite is ready", 0), ("Your client:", "opens the link - the code fills in by itself", 0),
       ("Your own survey:", "need more info - build a questionnaire, the client fills it in the app", 0), ("Free for your client.", "Don't want the app? Track them yourself", 0)]], [None]),
    ("c2", "10:30", "Program", "A program in a few minutes", "an evening in notes - for every client separately",
-    [[("StableFit exercise library", "with videos - search by name", 0)], [("Your own exercise", "with your video - saved in «Mine»", 0)],
+    [[("StableFit exercise library", "with videos - search by name", 0)], [("Your own exercise", "with your video - saved in “Mine”", 0)],
      [("Builder:", "sections, supersets and tabata", 0), ("Pick from the library", "- then sets, weight and RIR", 0),
       ("Save as a template", "- and assign it to the next client", 0)]], [None, None, None]),
-   ("c3", "12:00", "Gym", "Last time's weight - right by the set", "«what did we press last week?» and digging through a notebook",
-    [[("Plan and actual side by side,", "a set in one tap", 0), ("«Last time»", "suggests the weight and reps", 1),
+   ("c3", "12:00", "Gym", "Last time's weight - right by the set", "“what did we press last week?” and digging through a notebook",
+    [[("Plan and actual side by side,", "a set in one tap", 0), ("“Last time”", "suggests the weight and reps", 1),
       ("Several clients at once", "- switch between them", 0)]], [None]),
-   ("c4", "15:00", "On their own", "Your client trains alone - you see it right away", "«send me what you did» and gym photos in Telegram",
+   ("c4", "15:00", "On their own", "Your client trains alone - you see it right away", "“send me what you did” and gym photos in Telegram",
     [[("Workouts from you", "in their own app", 0), ("Rest timer", "even on a locked screen", 0), ("No internet?", "Still works - sets send themselves later", 0)],
-     [("Client «Overview»:", "every set and personal bests", 0), ("Stats:", "tonnage, activity and muscles by week and month", 0),
-      ("Every exercise:", "weight and reps progress and «easy / hard» ratings", 0), ("Steps and sleep", "from Health", 0)]], ["Your client", "You"]),
-   ("c4b", "16:30", "Chat", "A chat where you see what it's about", "«which workout do you mean?» and scrolling back through messages",
+     [("Client “Overview”:", "every set and personal bests", 0), ("Stats:", "tonnage, activity and muscles by week and month", 0),
+      ("Every exercise:", "weight and reps progress and “easy / hard” ratings", 0), ("Steps and sleep", "from Health", 0)]], ["Your client", "You"]),
+   ("c4b", "16:30", "Chat", "A chat where you see what it's about", "“which workout do you mean?” and scrolling back through messages",
     [[("Voice messages and video notes", "- like in a messenger", 0), ("Comment on a meal or an exercise's technique", "- the card sits right in the message", 0), ("Chat media:", "photos, videos, voice notes and files - all in one place", 0)],
      [("Your client writes", "from their own app - the history never gets lost", 0)]], ["You", "Your client"]),
-   ("c5", "18:00", "Food", "Your client snaps the plate - you see the calories", "food photos in chat and «I ate fine»",
+   ("c5", "18:00", "Food", "Your client snaps the plate - you see the calories", "food photos in chat and “I ate fine”",
     [[("Photo, barcode or voice", "- macros count themselves", 0)],
      [("Calorie, macro and water targets", "- you set them for each client", 0), ("The client's day", "against their target", 0), ("Comment on a meal", "right in the chat", 0), ("Nutrition stats", "- average macros for the week", 0)]],
     ["Your client", "You"]),
-   ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "«same weight again» - and the client thinks of quitting",
-    [[("A «how to measure» hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
+   ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "“same weight again” - and the client thinks of quitting",
+    [[("A “how to measure” hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
       ("Before / after", "- side by side on one screen", 0)],
      [("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "for all time", 0), ("A forecast", "of when the client reaches the goal", 1)]], ["Your client", "You"]),
-   ("c7", "20:00", "Payments", "Who owes you - visible without a spreadsheet", "a «who owes what» sheet and awkward reminders",
+   ("c7", "20:00", "Payments", "Who owes you - visible without a spreadsheet", "a “who owes what” sheet and awkward reminders",
     [[("Income and debts", "for the month", 0), ("Sessions left", "in each client's package", 0), ("Payment reminders", "- the app sends them itself, to you and the client", 0)],
-     [("«My plan»:", "sessions left and when to pay", 0)]], ["You", "Your client"]),
+     [("“My plan”:", "sessions left and when to pay", 0)]], ["You", "Your client"]),
   ],
   strip="Try it on the demo client - it's already waiting in the app.",
   more=("And there's more in StableFit", [("Surveys to PDF and CSV", "- the client's answers in one file", 1),
@@ -195,44 +196,44 @@ T = {
   desc="Wszyscy klienci w jednej aplikacji, a nie w 30 czatach: treningi, jedzenie, pomiary i płatności. Do 3 klientów za darmo, na zawsze i bez karty.",
   offer="Do 3 klientów - za darmo, na zawsze i bez karty",
   hero=("Aplikacja dla trenerów personalnych", "Wszyscy klienci w jednej aplikacji, a nie w 30&nbsp;czatach",
-        "Treningi, jedzenie, pomiary i płatności - w jednym miejscu, gdzie wszystko widzisz.", "Do 3 klientów za darmo, bez karty · iPhone i Android",
+        "Treningi, jedzenie, pomiary i płatności - w jednym miejscu, gdzie wszystko widzisz.", "Do 3 klientów za darmo, bez karty · klient nie musi mieć aplikacji",
         "Lista klientów w StableFit"),
-  after=("…teraz w jednym miejscu.", "Zobacz, jak mija twój dzień, gdy wszystko jest w StableFit."),
+  after=("Teraz wszystko w jednym miejscu.", "Zobacz, jak mija twój dzień, gdy wszystko jest w StableFit."),
   junk=("Ira - przysiad 40×8?? nie zapomnieć!", ("Klient", "Płatność", "Ola", "150", "Kuba", "?", "Marek", "dług"),
         "Kasia", ("wysłała zdjęcie obiadu", "a waga dzisiaj?", "zapomniałam się zważyć"), "Przypomnieć o płatności<br>(niezręcznie)"),
   ch=[
    ("c1", "09:30", "Rano", "Poranek zaczyna się od podsumowania, nie od 30 czatów", "przewijanie czatów, żeby sprawdzić, kto co jadł i kto zniknął",
     [[("O 9:30 - podsumowanie:", "kto co wpisał wczoraj", 0)],
-     [("Dzwonek:", "płatności, pomiary, ankiety i kto zniknął", 0), ("«Teraz trenują»:", "kto z klientów jest teraz na siłowni", 0),
+     [("Dzwonek:", "płatności, pomiary, ankiety i kto zniknął", 0), ("„Teraz trenują”:", "kto z klientów jest teraz na siłowni", 0),
       ("Ważni klienci", "na górze, reszta w folderach", 1)]], [None, None]),
    ("c1b", "10:00", "Nowy klient", "Nowy klient w minutę", "notatki, ankieta wysłana na Telegramie i czekanie",
     [[("Ty:", "imię i format jak u poprzedniego klienta - zaproszenie gotowe", 0), ("Klient:", "otwiera link - kod wpisuje się sam", 0),
       ("Własna ankieta:", "potrzebujesz więcej informacji - stwórz ankietę, klient wypełni ją w aplikacji", 0), ("Dla klienta - za darmo.", "Nie chce aplikacji? Prowadź go sam", 0)]], [None]),
    ("c2", "10:30", "Plan", "Plan treningowy w kilka minut", "wieczór w notatkach - osobno dla każdego klienta",
-    [[("Baza ćwiczeń StableFit", "z wideo - szukaj po nazwie", 0)], [("Własne ćwiczenie", "z twoim wideo - zostaje w «Moich»", 0)],
+    [[("Baza ćwiczeń StableFit", "z wideo - szukaj po nazwie", 0)], [("Własne ćwiczenie", "z twoim wideo - zostaje w „Moich”", 0)],
      [("Kreator:", "sekcje, superserie i tabata", 0), ("Ćwiczenie z bazy", "- od razu serie, ciężar i RIR", 0),
       ("Zapisz jako szablon", "- i przypisz kolejnemu klientowi", 0)]], [None, None, None]),
-   ("c3", "12:00", "Siłownia", "Ciężar z ostatniego razu - przy serii", "«ile wyciskaliśmy w zeszłym tygodniu?» i szukanie w notesie",
-    [[("Plan i wykonanie obok siebie,", "seria jednym tapnięciem", 0), ("«Ostatnio»", "podpowiada ciężar i powtórzenia", 1),
+   ("c3", "12:00", "Siłownia", "Ciężar z ostatniego razu - przy serii", "„ile wyciskaliśmy w zeszłym tygodniu?” i szukanie w notesie",
+    [[("Plan i wykonanie obok siebie,", "seria jednym dotknięciem", 0), ("„Ostatnio”", "podpowiada ciężar i powtórzenia", 1),
       ("Kilku klientów naraz", "- przełączasz się między nimi", 0)]], [None]),
-   ("c4", "15:00", "Sam", "Klient trenuje sam - ty widzisz to od razu", "«wyślij, co zrobiłeś» i zdjęcia z siłowni na Telegramie",
+   ("c4", "15:00", "Klient sam", "Klient trenuje sam - ty widzisz to od razu", "„wyślij, co zrobiłeś” i zdjęcia z siłowni na Telegramie",
     [[("Treningi od ciebie", "w jego aplikacji", 0), ("Timer odpoczynku", "nawet na zablokowanym ekranie", 0), ("Bez internetu", "też działa - serie wyślą się same", 0)],
-     [("«Przegląd» klienta:", "każda seria i rekordy", 0), ("Statystyki:", "tonaż, aktywność i mięśnie w tygodniu i miesiącu", 0),
-      ("Każde ćwiczenie:", "postęp ciężaru i powtórzeń oraz oceny «łatwo / ciężko»", 0), ("Kroki i sen", "z Health", 0)]], ["Klient", "Ty"]),
-   ("c4b", "16:30", "Czat", "Czat, w którym widać, o co chodzi", "«o który trening ci chodzi?» i szukanie w wiadomościach",
-    [[("Głosówki i wideo-kółka", "- jak w komunikatorze", 0), ("Komentarz do posiłku lub techniki ćwiczenia", "- karta prosto w wiadomości", 0), ("Media czatu:", "zdjęcia, wideo, głosówki i pliki - w jednym miejscu", 0)],
+     [("„Przegląd” klienta:", "każda seria i rekordy", 0), ("Statystyki:", "tonaż, aktywność i mięśnie w tygodniu i miesiącu", 0),
+      ("Każde ćwiczenie:", "postęp ciężaru i powtórzeń oraz oceny „łatwo / ciężko”", 0), ("Kroki i sen", "z Health", 0)]], ["Klient", "Ty"]),
+   ("c4b", "16:30", "Czat", "Czat, w którym widać, o co chodzi", "„o który trening ci chodzi?” i szukanie w wiadomościach",
+    [[("Głosówki i wiadomości wideo", "- jak w komunikatorze", 0), ("Komentarz do posiłku lub techniki ćwiczenia", "- karta prosto w wiadomości", 0), ("Media czatu:", "zdjęcia, wideo, głosówki i pliki - w jednym miejscu", 0)],
      [("Klient pisze", "ze swojej aplikacji - historia się nie gubi", 0)]], ["Ty", "Klient"]),
-   ("c5", "18:00", "Jedzenie", "Klient robi zdjęcie talerza - ty widzisz kalorie", "zdjęcia jedzenia na czacie i «jadłem normalnie»",
+   ("c5", "18:00", "Jedzenie", "Klient robi zdjęcie talerza - ty widzisz kalorie", "zdjęcia jedzenia na czacie i „jadłem normalnie”",
     [[("Zdjęcie, kod kreskowy lub głos", "- makro liczy się samo", 0)],
      [("Normę kalorii, makro i wody", "ustalasz sam - dla każdego klienta", 0), ("Dzień klienta", "na tle jego normy", 0), ("Komentarz do posiłku", "prosto w czacie", 0), ("Statystyki żywienia", "- średnie makro z tygodnia", 0)]],
     ["Klient", "Ty"]),
-   ("c6", "19:00", "Postęp", "Postęp widać - nawet gdy waga stoi", "«waga ta sama» - i klient myśli, żeby rzucić",
-    [[("Podpowiedź «jak mierzyć»", "przed pomiarem", 0), ("Aparat z sylwetką", "- zdjęcia zawsze w tej samej pozie", 0),
+   ("c6", "19:00", "Postęp", "Postęp widać - nawet gdy waga stoi", "„waga ta sama” - i klient myśli o rezygnacji",
+    [[("Podpowiedź „jak mierzyć”", "przed pomiarem", 0), ("Aparat z sylwetką", "- zdjęcia zawsze w tej samej pozie", 0),
       ("Przed / po", "- obok siebie na jednym ekranie", 0)],
      [("Jakie pomiary i jak często", "- decydujesz ty, aplikacja sama przypomni klientowi", 0), ("Pomiary i wykresy", "z całego okresu", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)]], ["Klient", "Ty"]),
-   ("c7", "20:00", "Płatności", "Kto ma zapłacić - widać bez arkusza", "arkusz «kto ile wisi» i niezręczne przypomnienia",
+   ("c7", "20:00", "Płatności", "Kto ma zapłacić - widać bez arkusza", "arkusz „kto ile wisi” i niezręczne przypomnienia",
     [[("Przychód i długi", "za miesiąc", 0), ("Ile treningów zostało", "w pakiecie każdego klienta", 0), ("Przypomnienia o płatności", "aplikacja wysyła sama - tobie i klientowi", 0)],
-     [("«Mój pakiet»:", "ile treningów zostało i kiedy zapłacić", 0)]], ["Ty", "Klient"]),
+     [("„Mój pakiet”:", "ile treningów zostało i kiedy zapłacić", 0)]], ["Ty", "Klient"]),
   ],
   strip="Wypróbuj na kliencie demo - już czeka w aplikacji.",
   more=("A w StableFit jest jeszcze", [("Ankiety do PDF i CSV", "- odpowiedzi klienta w jednym pliku", 1),
@@ -349,7 +350,7 @@ def build(lang, t):
     def links(h):
         h = h.replace("support@stable-fit.com", '<a href="mailto:support@stable-fit.com" data-place="support_email">support@stable-fit.com</a>')
         h = h.replace("нашому Telegram-каналі", '<a href="https://t.me/stable_fit_channel" target="_blank" rel="noopener">нашому Telegram-каналі</a>')
-        return h.replace("чаті ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чаті ком&#x27;юніті тренерів у Telegram</a>').replace("чат ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чат ком&#x27;юніті тренерів у Telegram</a>')
+        return h.replace("чаті комʼюніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чаті комʼюніті тренерів у Telegram</a>').replace("чат комʼюніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чат комʼюніті тренерів у Telegram</a>')
     def support_block():  # Lucide send / mail / megaphone
         sh, tg, ch = t["support"]
         b = f'<div class="support"><p class="support-h">{e(sh)}</p><div class="support-btns">'
@@ -361,7 +362,7 @@ def build(lang, t):
         return b + "</div>"
     rv_h, rv_proof, rv_q, rv_n, rv_role, rv_alt = t["review"]
     review = (f'<section class="band reviews" id="reviews"><div class="wrap"><h2 class="center">{e(rv_h)}</h2><p class="proof center">{e(rv_proof)}</p>'
-              f'<figure class="quote"><blockquote>«{e(rv_q)}»</blockquote><figcaption><img src="{A}review_roman.jpg" alt="{e(rv_alt)}" width="48" height="48" loading="lazy">'
+              f'<figure class="quote"><blockquote>{QO[lang][0]}{e(rv_q)}{QO[lang][1]}</blockquote><figcaption><img src="{A}review_roman.jpg" alt="{e(rv_alt)}" width="48" height="48" loading="lazy">'
               f'<span><b>{e(rv_n)}</b><span class="mute">{e(rv_role)} · <a href="https://www.instagram.com/roman_korostenski/" target="_blank" rel="noopener nofollow">@roman_korostenski</a></span></span></figcaption></figure>'
               + support_block() + '</div></section>')
     fq_h, fq = t["faq"]
