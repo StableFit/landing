@@ -52,7 +52,10 @@ const phone = (side, label) => {
 
 // OS: one store button on phones
 const ua = navigator.userAgent;
-document.documentElement.classList.add(/iPhone|iPad|iPod/.test(ua) ? "os-ios" : /Android/.test(ua) ? "os-android" : "os-other");
+// the inline script in <head> sets the OS class (incl. iPadOS, which reports Macintosh); fallback only
+if (!/os-(ios|android|other)/.test(document.documentElement.className)) document.documentElement.classList.add(/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "os-ios" : /Android/.test(ua) ? "os-android" : "os-other");
+// smooth scroll only for in-page clicks: a page opened with #chapter jumps there at once
+addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("smooth"), 50));
 
 // Clock bar: highlight the chapter and keep it visible in the horizontal strip
 const markClock = (id) => document.querySelectorAll(".clock a").forEach((a) => {
@@ -116,7 +119,7 @@ document.querySelectorAll("[data-chapter]").forEach((ch) => {
       .forEach((n) => n && IMG[n] && !names.includes(n) && !names.some((m) => IMG[m] && IMG[m] === IMG[n]) && names.push(n));
   });
   const box = document.createElement("div"); box.className = "mini reel";
-  names.forEach((n) => { const p = phone("t", ""); box.append(p); if (!desk.matches) paint(p.querySelector(".scr"), n); });
+  names.forEach((n, i) => { const p = phone("t", ""); box.append(p); if (!desk.matches) { paint(p.querySelector(".scr"), n); const im = p.querySelector("img"); if (im && i < 2) im.loading = "eager"; } });
   (ss[0].querySelector(".was") || ss[0].querySelector("h2")).after(box);
 });
 
@@ -137,7 +140,7 @@ if (cs) {
     const r = cs.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
     const pr = ph.getBoundingClientRect(), cx = pr.left + pr.width / 2, cy = pr.top + pr.height / 2;
-    const k = clamp((innerWidth - 600) / 680) * .45 + .55;
+    const k = clamp((innerWidth - 900) / 540) * .4 + .6; // narrower desktops pull the cards closer so none is cut
     let done = 0, lit = 0;
     cards.forEach((c, i) => {
       const s = .04 + i * .14, q = reduce ? (p > s + .1 ? 1 : 0) : clamp((p - s) / .2);

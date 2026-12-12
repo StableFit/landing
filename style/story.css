@@ -24,7 +24,7 @@
 }
 :root{color-scheme:dark;--bg:#0a0a0a;--card:#141414;--ink:#fff;--mute:#808289;--v1:#5037c8;--v2:#825bfc;--glow:rgba(99,65,225,.45);--sky:#3b2a9a;--slot:300px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:120px}
+html{scroll-padding-top:120px}html.smooth{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:90vh;z-index:-1;pointer-events:none;
   background:radial-gradient(60% 60% at 50% 0%,var(--sky),transparent 70%);opacity:.55;transition:background 1.2s ease}
@@ -370,3 +370,11 @@ footer nav a:hover{color:#fff}
 .qr a{padding:16px 20px;border-radius:24px;background:var(--card)}
 @media (max-width:899px){.qrhint{display:none}.support-btns .btn{width:100%}}
 .reviews .support .btn{text-decoration:none;color:#fff}.reviews .support .support-ch{color:var(--mute)}
+/* review round 2 */
+.prices{align-items:start}
+.opt.best{box-shadow:none}
+.price-cta .btn{white-space:nowrap;justify-content:center;text-align:center;padding-left:12px;padding-right:12px}
+.hero-copy .fine span{display:block}
+
+.qr a{transition:background .2s,transform .2s}.qr a:hover{background:#1f1f24;transform:translateY(-2px)}
+.qrhint{color:#c9cad0!important}

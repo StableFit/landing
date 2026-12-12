@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212c"
+V = "20261212d"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -93,11 +93,11 @@ T = {
          (("Скачай StableFit", "iPhone або Android."), ("Відкрий демо-клієнта", "Гайд покаже, що де."),
           ("Додай свого клієнта", "Надішли запрошення або веди сам."))),
   prices=("Почни безкоштовно. Plus - коли клієнтів стане більше.",
-          ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Демо-клієнт не рахується", "Клієнту застосунок - безкоштовно", "Клієнта можна вести самому", "Без картки"), "Почати безкоштовно"),
+          ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Клієнту застосунок - безкоштовно", "Клієнта можна вести самому", "Без картки"), "Почати безкоштовно"),
           ("Plus", "від $8,33 / міс",
            (("На рік", "$8,33", "/ міс", "$99,99 за рік", "14 днів безкоштовно"), ("На місяць", "$19,99", "/ міс", "", "7 днів безкоштовно")),
            "Спробувати Plus безкоштовно",
-           ("Клієнти без ліміту", "«Минулого разу» - вага з минулого тренування біля кожного підходу", "Прогноз у замірах", "Відсоток жиру із замірів", "Анкети в PDF і CSV"),
+           ("Клієнти без ліміту", "«Минулого разу» - вага з минулого тренування біля кожного підходу", "Прогноз, коли клієнт дійде до цілі", "Відсоток жиру із замірів", "Анкети в PDF і CSV"),
            "Скасуй будь-коли в App Store чи Google Play - до кінця пробного періоду нічого не спишеться."),
           "Ціна в сторі у твоїй валюті може відрізнятися."),
   faq=("Питання", (
@@ -116,7 +116,7 @@ T = {
  "en": dict(
   dir="en/", html_lang="en", og="en_US", schema="en-US", page_url=f"{ORIGIN}/en/",
   cta="Try it free", you="You see", cl="Your client sees", startl="Start", clock="Time of day", instead="Instead of:",
-  review=("What coaches say", "2,000+ coaches · ★ 5.0 on the App Store", "I couldn't handle more than 20 clients in Telegram and spreadsheets, I kept losing things. Now workouts, measurements, photos, nutrition - it's all in StableFit! Very convenient, I recommend it", "Roman Korostenskyi", "coach, Warsaw", "Photo of Roman Korostenskyi"),
+  review=("What trainers say", "2,000+ trainers · ★ 5.0 on the App Store", "I couldn't handle more than 20 clients in Telegram and spreadsheets, I kept losing things. Now workouts, measurements, photos, nutrition - it's all in StableFit! Very convenient, I recommend it", "Roman Korostenskyi", "personal trainer, Warsaw · translated from Ukrainian", "Photo of Roman Korostenskyi"),
   title="StableFit - the app for personal trainers",
   desc="All your clients in one app, not in 30 chats: workouts, food, measurements and payments. Up to 3 clients free forever, no card needed.",
   offer="Up to 3 clients - free forever, no card needed",
@@ -129,11 +129,11 @@ T = {
   ch=[
    ("c1", "09:30", "Morning", "Your morning starts with a summary, not 30 chats", "scrolling chats to see who ate what and who went quiet",
     [[("At 9:30 - a summary:", "what everyone logged yesterday", 0)],
-     [("The bell:", "payments, measurements, surveys and who went quiet", 0), ("“Training now”:", "which clients are at the gym right now", 0),
+     [("Notifications:", "payments, measurements, surveys and who went quiet", 0), ("“Training now”:", "which clients are at the gym right now", 0),
       ("Key clients", "on top, the rest in folders", 1)]], [None, None]),
    ("c1b", "10:00", "New client", "A new client in a minute", "notes, a form sent in Telegram, and waiting",
     [[("You:", "name and format like your last client - the invite is ready", 0), ("Your client:", "opens the link - the code fills in by itself", 0),
-      ("Your own survey:", "need more info - build a questionnaire, the client fills it in the app", 0), ("Free for your client.", "Don't want the app? Track them yourself", 0)]], [None]),
+      ("Your own survey:", "need more info - build a questionnaire, the client fills it in the app", 0), ("Free for your client.", "Client doesn't want the app? Track them yourself", 0)]], [None]),
    ("c2", "10:30", "Program", "A program in a few minutes", "an evening in notes - for every client separately",
     [[("StableFit exercise library", "with videos - search by name", 0)], [("Your own exercise", "with your video - saved in “Mine”", 0)],
      [("Builder:", "sections, supersets and tabata", 0), ("Pick from the library", "- then sets, weight and RIR", 0),
@@ -155,9 +155,9 @@ T = {
    ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "“same weight again” - and the client thinks of quitting",
     [[("A “how to measure” hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
       ("Before / after", "- side by side on one screen", 0)],
-     [("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "for all time", 0), ("A forecast", "of when the client reaches the goal", 1)]], ["Your client", "You"]),
+     [("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "over time", 0), ("A forecast", "of when the client reaches the goal", 1)]], ["Your client", "You"]),
    ("c7", "20:00", "Payments", "Who owes you - visible without a spreadsheet", "a “who owes what” sheet and awkward reminders",
-    [[("Income and debts", "for the month", 0), ("Sessions left", "in each client's package", 0), ("Payment reminders", "- the app sends them itself, to you and the client", 0)],
+    [[("Income and unpaid sessions", "this month", 0), ("Sessions left", "in each client's package", 0), ("Payment reminders", "- the app sends them itself, to you and the client", 0)],
      [("“My plan”:", "sessions left and when to pay", 0)]], ["You", "Your client"]),
   ],
   strip="Try it on the demo client - it's already waiting in the app.",
@@ -168,35 +168,35 @@ T = {
          (("Download StableFit", "iPhone or Android."), ("Open the demo client", "A short guide shows what's where."),
           ("Add your client", "Send an invite or track them yourself."))),
   prices=("Start free. Plus - when you have more clients.",
-          ("Free", "$0", "forever", ("Up to 3 clients", "The demo client doesn't count", "Free app for your clients", "Track a client yourself, no invite needed", "No card"), "Start free"),
+          ("Free", "$0", "forever", ("Up to 3 clients", "Free app for your clients", "Track a client yourself, no invite needed", "No card"), "Start free"),
           ("Plus", "from $8.33 / mo",
            (("Yearly", "$8.33", "/ mo", "$99.99 a year", "14 days free"), ("Monthly", "$19.99", "/ mo", "", "7 days free")),
            "Try Plus free",
-           ("Unlimited clients", "“Last time” - last session's weight next to every set", "Forecast in measurements", "Body fat % from measurements", "Questionnaires as PDF and CSV"),
+           ("Unlimited clients", "“Last time” - last session's weight next to every set", "A forecast of when your client hits the goal", "Body fat % from measurements", "Questionnaires as PDF and CSV"),
            "Cancel anytime in the App Store or Google Play - you won't be charged before the trial ends."),
           "The store price in your currency may differ."),
   faq=("Questions", (
        ("Does my client have to install the app?", "No. You can track a client yourself: workouts, food and measurements live in your client card. If they install it, they log everything themselves, for free."),
        ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
-       ("Does it work for online and in the gym?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
+       ("Does it work for online and in-person training?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
        ("Does it work on iPhone and Android?", "Yes, for you and your client. You can mix: you on iPhone, your client on Android."),
        ("How do I move clients from Telegram and spreadsheets?", "Add a client in a minute: a name and how you work together. No need to move the history - start with the next workout."),
        ("What if something is unclear?", "Email us at support@stable-fit.com - a real person answers."))),
   final="Your next working day - already in StableFit",
   qr=("StableFit QR code in the App Store", "StableFit QR code on Google Play"),
   qrhint="Point your phone camera - the store opens",
-  support=("Questions?", None, None),
+  support=("Need help?", None, None),
   foot=("For clients", "Blog", "Support", "Privacy policy", "Terms of use", "Language"),
  ),
  "pl": dict(
   dir="pl/", html_lang="pl", og="pl_PL", schema="pl-PL", page_url=f"{ORIGIN}/pl/",
   cta="Wypróbuj za darmo", you="Ty widzisz", cl="Klient widzi", startl="Start", clock="Pora dnia", instead="Zamiast:",
-  review=("Co mówią trenerzy", "2 000+ trenerów · ★ 5.0 w App Store", "Nie dawałem rady prowadzić więcej niż 20 klientów w Telegramie i arkuszach, ciągle coś gubiłem. Teraz treningi, pomiary, zdjęcia, żywienie - wszystko w StableFit! Bardzo wygodne, polecam", "Roman Korostenskyi", "trener, Warszawa", "Zdjęcie Romana Korostenskyiego"),
+  review=("Co mówią trenerzy", "2 000+ trenerów · ★ 5.0 w App Store", "Nie dawałem rady prowadzić więcej niż 20 klientów w Telegramie i arkuszach, ciągle coś gubiłem. Teraz treningi, pomiary, zdjęcia, żywienie - wszystko w StableFit! Bardzo wygodne, polecam", "Roman Korostenskyi", "trener, Warszawa · tłumaczenie z ukraińskiego", "Zdjęcie Romana Korostenskyiego"),
   title="StableFit - aplikacja dla trenerów personalnych",
   desc="Wszyscy klienci w jednej aplikacji, a nie w 30 czatach: treningi, jedzenie, pomiary i płatności. Do 3 klientów za darmo, na zawsze i bez karty.",
   offer="Do 3 klientów - za darmo, na zawsze i bez karty",
   hero=("Aplikacja dla trenerów personalnych", "Wszyscy klienci w jednej aplikacji, a nie w 30&nbsp;czatach",
-        "Treningi, jedzenie, pomiary i płatności - w jednym miejscu, gdzie wszystko widzisz.", "Do 3 klientów za darmo, bez karty · klient nie musi mieć aplikacji",
+        "Treningi, jedzenie, pomiary i płatności - wszystko w jednym miejscu.", "Do 3 klientów za darmo, bez karty · klient nie musi mieć aplikacji",
         "Lista klientów w StableFit"),
   after=("Teraz wszystko w jednym miejscu.", "Zobacz, jak mija twój dzień, gdy wszystko jest w StableFit."),
   junk=("Ira - przysiad 40×8?? nie zapomnieć!", ("Klient", "Płatność", "Ola", "150", "Kuba", "?", "Marek", "dług"),
@@ -243,11 +243,11 @@ T = {
          (("Pobierz StableFit", "iPhone lub Android."), ("Otwórz klienta demo", "Krótki przewodnik pokaże, co gdzie jest."),
           ("Dodaj swojego klienta", "Wyślij zaproszenie albo prowadź go sam."))),
   prices=("Zacznij za darmo. Plus - gdy klientów będzie więcej.",
-          ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Klient demo się nie liczy", "Dla klienta aplikacja za darmo", "Możesz prowadzić klienta sam", "Bez karty"), "Zacznij za darmo"),
+          ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Dla klienta aplikacja za darmo", "Możesz prowadzić klienta sam", "Bez karty"), "Zacznij za darmo"),
           ("Plus", "od $8,33 / mies.",
            (("Rocznie", "$8,33", "/ mies.", "$99,99 za rok", "14 dni za darmo"), ("Miesięcznie", "$19,99", "/ mies.", "", "7 dni za darmo")),
            "Wypróbuj Plus za darmo",
-           ("Klienci bez limitu", "„Ostatnio” - ciężar z poprzedniego treningu przy każdej serii", "Prognoza w pomiarach", "Procent tkanki tłuszczowej z pomiarów", "Ankiety w PDF i CSV"),
+           ("Klienci bez limitu", "„Ostatnio” - ciężar z poprzedniego treningu przy każdej serii", "Prognoza, kiedy klient osiągnie cel", "Procent tkanki tłuszczowej z pomiarów", "Ankiety w PDF i CSV"),
            "Anuluj w dowolnej chwili w App Store lub Google Play - do końca okresu próbnego nic nie zostanie pobrane."),
           "Cena w sklepie w twojej walucie może się różnić."),
   faq=("Pytania", (
@@ -260,7 +260,7 @@ T = {
   final="Twój następny dzień pracy - już w StableFit",
   qr=("Kod QR StableFit w App Store", "Kod QR StableFit w Google Play"),
   qrhint="Skieruj aparat telefonu - otworzy się sklep",
-  support=("Pytania?", None, None),
+  support=("Potrzebujesz pomocy?", None, None),
   foot=("Dla klientów", "Blog", "Wsparcie", "Polityka prywatności", "Regulamin", "Język"),
  ),
 }
@@ -293,7 +293,7 @@ def build(lang, t):
         for n, ((tt, k, acts, sync, x), lst, g) in enumerate(zip(st, steps, grp)):
             attrs = (f'data-x="{",".join(x)}" ' if x else "") + f'data-t="{tt}"' + (f' data-k="{k}"' if k else "") + \
                 f' data-acts="{acts}"' + (f' data-sync="{sync}"' if sync else "") + f' data-sky="{sky}"'
-            head = (f'<div class="time"><b>{time}</b> · {e(label)}</div><h2 id="{cid}-h">{e(title)}</h2>'
+            head = (f'<div class="time"><b>{time}</b> · {e(label)}</div><h2 id="{cid}-h">{e(title).replace(" - ", "&nbsp;- ")}</h2>'
                     f'<p class="was"><span>{t["instead"]}</span> {e(was)}</p>') if n == 0 else ""
             out.append(f'<article class="step" {attrs}>{head}{f"<div class=grp>{e(g)}</div>" if g else ""}{items(lst)}</article>')
         return "\n".join(out + ["</section>"])
@@ -311,7 +311,7 @@ def build(lang, t):
 <h1>{h1}</h1>
 <p>{e(sub)}</p>
 {cta("hero")}
-<p class="fine">{e(fine)}</p></div>
+<p class="fine">{"".join(f"<span>{e(x[0].upper() + x[1:])}</span>" for x in fine.split(" · "))}</p></div>
 <div class="junks">
 <div class="phone hero-phone"><div class="scr"><img class="on" src="{A}{HERO_SHOT[lang]}.webp" alt="{e(shot_alt)}" width="600" height="1304" fetchpriority="high" decoding="async"></div></div>
 <div class="junk note" aria-hidden="true" data-dx="-195" data-dy="-210" data-r="-8" style="--r:-8deg;--w:190px">{e(note)}</div>
