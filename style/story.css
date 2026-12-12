@@ -348,7 +348,7 @@ footer nav a:hover{color:#fff}
 .prices .ticks li{align-items:flex-start}.prices .ticks svg{margin-top:3px}
 .from{margin-left:8px;font-size:15px;font-weight:600;color:#c9b8ff;white-space:nowrap}
 .opt.best{box-shadow:inset 0 0 0 1.5px var(--v2);background:rgba(130,91,252,.10)}
-.risk{margin:10px 0 0;font-size:13px;text-align:center}
+.risk{margin:auto 0 10px;padding-top:16px;font-size:13px;text-align:center}
 /* screen change: the new shot fades in over the old one, no double exposure */
 .scr>*{transition:opacity 0s .45s,transform .45s ease}
 .scr>.on{z-index:2;transition:opacity .45s ease,transform .45s ease}
