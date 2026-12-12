@@ -335,3 +335,5 @@ footer nav a:hover{color:#fff}
 .quote figcaption>span{display:flex;flex-direction:column;font-size:15px}
 .quote a{color:var(--v2);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 @media (max-width:899px){.quote{padding:18px;border-radius:20px}.quote blockquote{font-size:17px}}
+.save{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:40px;background:rgba(130,91,252,.18);color:#c9b8ff;font-size:12px;font-weight:700;vertical-align:2px}
+@media (max-width:899px){footer .wrap{gap:12px}footer nav{gap:0 4px;max-width:340px}footer nav a{padding:0 6px;font-size:13px}}

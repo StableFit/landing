@@ -316,7 +316,8 @@ def build(lang, t):
              + "".join(f'<div class="card"><div class="n">{i}</div><div><h3>{e(a)}</h3><p class="mute">{e(b)}</p></div></div>' for i, (a, b) in enumerate(cards, 1))
              + "</div></div></section>")
     ph, fr, pl, pnote = t["prices"]
-    rows = "".join(f'<div class="opt"><div class="opt-h">{e(n)}<span class="trial">{e(tr)}</span></div>'
+    SAVE = ' <span class="save">-58%</span>'  # $99.99/yr vs 12 x $19.99
+    rows = "".join(f'<div class="opt"><div class="opt-h"><span>{e(n)}{SAVE if bill else ""}</span><span class="trial">{e(tr)}</span></div>'
                    f'<div class="price">{p} <small>{e(per)}</small></div>{f"<p class=mute>{e(bill)}</p>" if bill else ""}</div>'
                    for n, p, per, bill, tr in pl[2])
     prices = f'''<section class="band" id="prices"><div class="wrap">
