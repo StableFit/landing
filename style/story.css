@@ -371,7 +371,7 @@ footer nav a:hover{color:#fff}
 @media (max-width:899px){.qrhint{display:none}.support-btns .btn{width:100%}}
 .reviews .support .btn{text-decoration:none;color:#fff}.reviews .support .support-ch{color:var(--mute)}
 /* review round 2 */
-.prices{align-items:start}
+
 .opt.best{box-shadow:none}
 .price-cta .btn{white-space:nowrap;justify-content:center;text-align:center;padding-left:12px;padding-right:12px}
 .hero-copy .fine span{display:block}
@@ -405,3 +405,17 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
 .foot-under a{color:var(--mute);text-decoration:none}
 @media (max-width:899px){footer .wrap.foot{grid-template-columns:1fr 1fr;gap:24px}.foot-brand,.foot-under{grid-column:1/-1}.foot-col a{min-height:44px}}
 @media (max-width:480px){footer .wrap.foot{grid-template-columns:1fr}}
+/* owner 12.12: lighter chapters - no repeated check icons, one accent line per list */
+.step ul.pts{gap:12px;padding-left:16px;border-left:2px solid rgba(130,91,252,.45)}
+.step ul.pts li{display:block;color:#a9abb3;line-height:1.5}
+.step ul.pts li b{color:#fff;font-weight:600}
+.more ul.pts{list-style:none;margin:16px auto 0;padding:0 0 0 16px;max-width:640px;display:grid;gap:12px;border-left:2px solid rgba(130,91,252,.45);text-align:left}
+.more ul.pts li{color:#a9abb3;line-height:1.5}.more ul.pts li b{color:#fff}
+.pts-more{margin-top:10px}
+.pts-more summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;list-style:none;color:#c9b8ff;font-weight:600;font-size:15px}
+.pts-more summary::-webkit-details-marker{display:none}
+.pts-more[open] summary svg{transform:rotate(180deg)}
+.pts-more ul.pts{margin-top:4px}
+/* pricing: both cards the same height, rows on one line */
+.prices{align-items:stretch}
+.prices .bill{min-height:3em;margin:4px 0 0;font-size:15px}
