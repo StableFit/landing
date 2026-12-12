@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212k"
+V = "20261212m"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -32,7 +32,7 @@ SCREENS = [
     ("c3", "#5a3fd6", [("run", None, "t", None, [])]),
     ("c4", "#46309e", [("workouts", "crun", "k", "tk", ["crest"]), ("overview", "crun", "t", "kt", ["stats", "exstats"])]),
     ("c4b", "#402d92", [("chat", "cchat", "t", "tk", ["chatmedia"]), ("chat", "cchat", "k", "kt", [])]),
-    ("c5", "#3a2a86", [("cnutri", "cnut", "k", None, ["cmeals"]), ("chatq", "cchatq", "t", "tk", ["cnorm", "nmeals", "nstats"])]),
+    ("c5", "#3a2a86", [("chatq", "cchatq", "t", None, ["cnorm", "nmeals", "nstats"]), ("cnutri", "cnut", "k", "tk", ["cmeals"])]),  # owner 12.12: trainer first
     ("c6", "#2f226e", [("measure", "cprog", "k", None, ["before"]), ("measure", "cprog", "t", "kt", ["mremind", "mbody"])]),
     ("c7", "#22194f", [("finance", None, "t", None, ["premind"]), ("cfin", "tariff", "k", "tk", ["myplan"])]),
 ]
@@ -75,9 +75,9 @@ T = {
     [[("Голосові й відеокружечки", "- як у месенджері", 0), ("Коментар до страви чи техніки вправи", "- картка прямо в повідомленні", 0), ("Медіа чату:", "фото, відео, голосові й файли - в одному місці", 0)],
      [("Клієнт пише", "зі свого застосунку - історія не губиться", 0)]], ["Ти", "Клієнт"]),
    ("c5", "18:00", "Їжа", "Клієнт фотографує тарілку - ти бачиш калорії", "фото страв у чаті і «я їв нормально»",
-    [[("Фото, штрихкод або голос", "- КБЖВ рахуються самі", 0)],
-     [("Норму КБЖВ і води", "задаєш сам - для кожного клієнта", 0), ("День клієнта", "проти його норми", 0), ("Коментар до страви", "прямо в чаті", 0),
-      ("Статистика харчування", "- середні КБЖВ за тиждень", 0)]], ["Клієнт", "Ти"]),
+    [[("Норму КБЖВ і води", "задаєш сам - для кожного клієнта", 0), ("День клієнта", "проти його норми", 0), ("Коментар до страви", "прямо в чаті", 0),
+      ("Статистика харчування", "- середні КБЖВ за тиждень", 0)],
+     [("Фото, штрихкод або голос", "- КБЖВ рахуються самі", 0)]], ["Ти", "Клієнт"]),
    ("c6", "19:00", "Прогрес", "Прогрес видно, навіть коли вага стоїть", "«вага та сама» - і клієнт думає кинути",
     [[("Підказка «як міряти»", "перед замірами", 0), ("Камера з силуетом", "- фото щоразу в одній позі", 0),
       ("До / після", "- поруч на одному екрані", 0)],
@@ -150,13 +150,13 @@ T = {
     [[("Voice messages and video notes", "- like in a messenger", 0), ("Comment on a meal or an exercise's technique", "- the card sits right in the message", 0), ("Chat media:", "photos, videos, voice notes and files - all in one place", 0)],
      [("Your client writes", "from their own app - the history never gets lost", 0)]], ["You", "Your client"]),
    ("c5", "18:00", "Food", "Your client snaps the plate - you see the calories", "food photos in chat and “I ate fine”",
-    [[("Photo, barcode or voice", "- macros count themselves", 0)],
-     [("Calorie, macro and water targets", "- you set them for each client", 0), ("The client's day", "against their target", 0), ("Comment on a meal", "right in the chat", 0), ("Nutrition stats", "- average macros for the week", 0)]],
-    ["Your client", "You"]),
+    [[("Calorie, macro and water targets", "- you set them for each client", 0), ("The client's day", "against their target", 0), ("Comment on a meal", "right in the chat", 0), ("Nutrition stats", "- average macros for the week", 0)]],
+    ["You", "Your client"]),
    ("c6", "19:00", "Progress", "Progress you can see - even when the scale doesn't move", "“same weight again” - and the client thinks of quitting",
     [[("A “how to measure” hint", "before measuring", 0), ("Camera with a silhouette", "- every photo in the same pose", 0),
       ("Before / after", "- side by side on one screen", 0)],
-     [("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "over time", 0), ("A forecast", "of when the client reaches the goal", 1)]], ["Your client", "You"]),
+     [("Which measurements and how often", "- you decide, the app reminds the client", 0), ("Measurements and charts", "over time", 0), ("A forecast", "of when the client reaches the goal", 1)],
+     [("Photo, barcode or voice", "- macros count themselves", 0)]], ["You", "Your client"]),
    ("c7", "20:00", "Payments", "Who owes you - visible without a spreadsheet", "a “who owes what” sheet and awkward reminders",
     [[("Income and unpaid sessions", "this month", 0), ("Sessions left", "in each client's package", 0), ("Payment reminders", "- the app sends them itself, to you and the client", 0)],
      [("“My plan”:", "sessions left and when to pay", 0)]], ["You", "Your client"]),
@@ -226,13 +226,13 @@ T = {
     [[("Głosówki i wiadomości wideo", "- jak w komunikatorze", 0), ("Komentarz do posiłku lub techniki ćwiczenia", "- karta prosto w wiadomości", 0), ("Media czatu:", "zdjęcia, wideo, głosówki i pliki - w jednym miejscu", 0)],
      [("Klient pisze", "ze swojej aplikacji - historia się nie gubi", 0)]], ["Ty", "Klient"]),
    ("c5", "18:00", "Jedzenie", "Klient robi zdjęcie talerza - ty widzisz kalorie", "zdjęcia jedzenia na czacie i „jadłem normalnie”",
-    [[("Zdjęcie, kod kreskowy lub głos", "- makro liczy się samo", 0)],
-     [("Normę kalorii, makro i wody", "ustalasz sam - dla każdego klienta", 0), ("Dzień klienta", "na tle jego normy", 0), ("Komentarz do posiłku", "prosto w czacie", 0), ("Statystyki żywienia", "- średnie makro z tygodnia", 0)]],
-    ["Klient", "Ty"]),
+    [[("Normę kalorii, makro i wody", "ustalasz sam - dla każdego klienta", 0), ("Dzień klienta", "na tle jego normy", 0), ("Komentarz do posiłku", "prosto w czacie", 0), ("Statystyki żywienia", "- średnie makro z tygodnia", 0)]],
+    ["Ty", "Klient"]),
    ("c6", "19:00", "Postęp", "Postęp widać - nawet gdy waga stoi", "„waga ta sama” - i klient myśli o rezygnacji",
     [[("Podpowiedź „jak mierzyć”", "przed pomiarem", 0), ("Aparat z sylwetką", "- zdjęcia zawsze w tej samej pozie", 0),
       ("Przed / po", "- obok siebie na jednym ekranie", 0)],
-     [("Jakie pomiary i jak często", "- decydujesz ty, aplikacja sama przypomni klientowi", 0), ("Pomiary i wykresy", "z całego okresu", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)]], ["Klient", "Ty"]),
+     [("Jakie pomiary i jak często", "- decydujesz ty, aplikacja sama przypomni klientowi", 0), ("Pomiary i wykresy", "z całego okresu", 0), ("Prognoza,", "kiedy klient dojdzie do celu", 1)],
+     [("Zdjęcie, kod kreskowy lub głos", "- makro liczy się samo", 0)]], ["Ty", "Klient"]),
    ("c7", "20:00", "Płatności", "Kto ma zapłacić - widać bez arkusza", "arkusz „kto ile wisi” i niezręczne przypomnienia",
     [[("Przychód i długi", "za miesiąc", 0), ("Ile treningów zostało", "w pakiecie każdego klienta", 0), ("Przypomnienia o płatności", "aplikacja wysyła sama - tobie i klientowi", 0)],
      [("„Mój pakiet”:", "ile treningów zostało i kiedy zapłacić", 0)]], ["Ty", "Klient"]),
@@ -328,7 +328,7 @@ def build(lang, t):
                 f' data-acts="{acts}"' + (f' data-sync="{sync}"' if sync else "") + f' data-sky="{sky}"'
             head = (f'<div class="time"><b>{time}</b> · {e(label)}</div><h2 id="{cid}-h">{e(title).replace(" - ", "&nbsp;- ")}</h2>'
                     f'<p class="was"><span>{t["instead"]}</span> {e(was)}</p>') if n == 0 else ""
-            out.append(f'<article class="step" {attrs}>{head}{f"<div class=grp>{e(g)}</div>" if g else ""}{items(lst, 2)}</article>')
+            out.append(f'<article class="step" {attrs}>{head}{f"<div class=grp>{e(g)}</div>" if g else ""}{items(lst)}</article>')
         return "\n".join(out + ["</section>"])
 
     stage = (f'<div class="stage" aria-hidden="true"><div class="phone t"><span class="tag">{t["you"]}</span><div class="scr"></div></div>'

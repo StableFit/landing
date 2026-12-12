@@ -94,7 +94,7 @@ const activate = (step) => {
 };
 if (steps.length && "IntersectionObserver" in window) {
   // the band sits where the step text is read (upper third), so the screen changes with the text, not after it
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activate(e.target)), { rootMargin: "-32% 0px -58% 0px" });
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activate(e.target)), { rootMargin: "-49% 0px -49% 0px" }  /* switch when the step text crosses the screen centre, where the phone is (owner 12.12, variant A) */);
   steps.forEach((s) => io.observe(s));
   activate(steps[0]);
   // every stage shows its first screens at once, not a black phone until a step reaches the middle

@@ -352,7 +352,7 @@ footer nav a:hover{color:#fff}
 /* screen change: the new shot fades in over the old one, no double exposure */
 .scr>*{transition:opacity 0s .45s,transform .45s ease}
 .scr>.on{z-index:2;transition:opacity .45s ease,transform .45s ease}
-@media (min-width:900px){.step:not(:has(h2)){min-height:42vh}}
+
 /* phones: two whole chaos cards above the phone, no half-cut text */
 @media (max-width:899px){
   .junks{padding-top:56px}
@@ -421,3 +421,11 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
 .prices .bill{min-height:3em;margin:4px 0 0;font-size:15px}
 .pts-more summary:focus-visible{outline:2px solid #c9b8ff;outline-offset:4px;border-radius:6px}
 @media (min-width:900px){.strip-wrap{padding-top:48px;padding-bottom:96px}} /* the next chapter's phone label must not touch the strip (owner 12.12) */
+/* variant A (owner 12.12): every step is one screen tall, text centred against the phone; softer screen change */
+@media (min-width:900px){
+  .step{min-height:calc(100vh - 120px);padding:0}
+  .script{padding:0 0 10vh}
+  .scr>*{transform:scale(.985)}
+  .scr>*{transition:opacity 0s .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .scr>.on{transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+}
