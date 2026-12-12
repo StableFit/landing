@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212d"
+V = "20261212e"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -94,8 +94,7 @@ T = {
           ("Додай свого клієнта", "Надішли запрошення або веди сам."))),
   prices=("Почни безкоштовно. Plus - коли клієнтів стане більше.",
           ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Клієнту застосунок - безкоштовно", "Клієнта можна вести самому", "Без картки"), "Почати безкоштовно"),
-          ("Plus", "від $8,33 / міс",
-           (("На рік", "$8,33", "/ міс", "$99,99 за рік", "14 днів безкоштовно"), ("На місяць", "$19,99", "/ міс", "", "7 днів безкоштовно")),
+          ("Plus", ("від", "$8,33", "/ міс", "$99,99 за рік або $19,99 щомісяця · пробний період до 14 днів"),
            "Спробувати Plus безкоштовно",
            ("Клієнти без ліміту", "«Минулого разу» - вага з минулого тренування біля кожного підходу", "Прогноз, коли клієнт дійде до цілі", "Відсоток жиру із замірів", "Анкети в PDF і CSV"),
            "Скасуй будь-коли в App Store чи Google Play - до кінця пробного періоду нічого не спишеться."),
@@ -103,6 +102,8 @@ T = {
   faq=("Питання", (
        ("Клієнту обовʼязково ставити застосунок?", "Ні. Можеш вести клієнта сам: тренування, їжа і заміри - у твоїй картці. Якщо поставить - вноситиме все сам, безкоштовно."),
        ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: $19,99 на місяць або $99,99 на рік, з пробним періодом."),
+       ("Хто бачить дані моїх клієнтів?", "Тільки ти і сам клієнт, якщо в нього є акаунт. Дані видаляються разом з акаунтом."),
+       ("Що буде, якщо не продовжу Plus?", "Клієнти стають доступні тільки для перегляду, поки їх більше 3 і немає підписки. Додати більше 3 клієнтів без Plus не можна."),
        ("Підходить для онлайну і для залу?", "Так. У залі ведеш тренування з клієнтом, онлайн - клієнт тренується сам, а ти бачиш результат."),
        ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
        ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."),
@@ -111,7 +112,6 @@ T = {
   final="Твій наступний робочий день - уже в StableFit",
   qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
   qrhint="Наведи камеру телефона - відкриється стор",
-  foot=("Для клієнтів", "Блог", "Підтримка", "Політика конфіденційності", "Умови використання", "Мова"),
  ),
  "en": dict(
   dir="en/", html_lang="en", og="en_US", schema="en-US", page_url=f"{ORIGIN}/en/",
@@ -169,8 +169,7 @@ T = {
           ("Add your client", "Send an invite or track them yourself."))),
   prices=("Start free. Plus - when you have more clients.",
           ("Free", "$0", "forever", ("Up to 3 clients", "Free app for your clients", "Track a client yourself, no invite needed", "No card"), "Start free"),
-          ("Plus", "from $8.33 / mo",
-           (("Yearly", "$8.33", "/ mo", "$99.99 a year", "14 days free"), ("Monthly", "$19.99", "/ mo", "", "7 days free")),
+          ("Plus", ("from", "$8.33", "/ mo", "$99.99 a year or $19.99 monthly · free trial up to 14 days"),
            "Try Plus free",
            ("Unlimited clients", "“Last time” - last session's weight next to every set", "A forecast of when your client hits the goal", "Body fat % from measurements", "Questionnaires as PDF and CSV"),
            "Cancel anytime in the App Store or Google Play - you won't be charged before the trial ends."),
@@ -178,6 +177,8 @@ T = {
   faq=("Questions", (
        ("Does my client have to install the app?", "No. You can track a client yourself: workouts, food and measurements live in your client card. If they install it, they log everything themselves, for free."),
        ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
+       ("Who can see my clients' data?", "Only you and the client, if they have an account. The data is deleted together with the account."),
+       ("What if I don't renew Plus?", "Your clients become read-only while you have more than 3 and no subscription. Without Plus you can't add more than 3 clients."),
        ("Does it work for online and in-person training?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
        ("Does it work on iPhone and Android?", "Yes, for you and your client. You can mix: you on iPhone, your client on Android."),
        ("How do I move clients from Telegram and spreadsheets?", "Add a client in a minute: a name and how you work together. No need to move the history - start with the next workout."),
@@ -186,7 +187,6 @@ T = {
   qr=("StableFit QR code in the App Store", "StableFit QR code on Google Play"),
   qrhint="Point your phone camera - the store opens",
   support=("Need help?", None, None),
-  foot=("For clients", "Blog", "Support", "Privacy policy", "Terms of use", "Language"),
  ),
  "pl": dict(
   dir="pl/", html_lang="pl", og="pl_PL", schema="pl-PL", page_url=f"{ORIGIN}/pl/",
@@ -244,8 +244,7 @@ T = {
           ("Dodaj swojego klienta", "Wyślij zaproszenie albo prowadź go sam."))),
   prices=("Zacznij za darmo. Plus - gdy klientów będzie więcej.",
           ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Dla klienta aplikacja za darmo", "Możesz prowadzić klienta sam", "Bez karty"), "Zacznij za darmo"),
-          ("Plus", "od $8,33 / mies.",
-           (("Rocznie", "$8,33", "/ mies.", "$99,99 za rok", "14 dni za darmo"), ("Miesięcznie", "$19,99", "/ mies.", "", "7 dni za darmo")),
+          ("Plus", ("od", "$8,33", "/ mies.", "$99,99 rocznie lub $19,99 miesięcznie · okres próbny do 14 dni"),
            "Wypróbuj Plus za darmo",
            ("Klienci bez limitu", "„Ostatnio” - ciężar z poprzedniego treningu przy każdej serii", "Prognoza, kiedy klient osiągnie cel", "Procent tkanki tłuszczowej z pomiarów", "Ankiety w PDF i CSV"),
            "Anuluj w dowolnej chwili w App Store lub Google Play - do końca okresu próbnego nic nie zostanie pobrane."),
@@ -253,6 +252,8 @@ T = {
   faq=("Pytania", (
        ("Czy klient musi instalować aplikację?", "Nie. Możesz prowadzić klienta sam: treningi, jedzenie i pomiary są w twojej karcie klienta. Jeśli zainstaluje - wpisuje wszystko sam, za darmo."),
        ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: $19,99 miesięcznie lub $99,99 rocznie, z okresem próbnym."),
+       ("Kto widzi dane moich klientów?", "Tylko ty i klient, jeśli ma konto. Dane są usuwane razem z kontem."),
+       ("Co się stanie, jeśli nie przedłużę Plus?", "Klienci są dostępni tylko do odczytu, dopóki jest ich więcej niż 3, a ty nie masz subskrypcji. Bez Plus nie dodasz więcej niż 3 klientów."),
        ("Czy działa online i na siłowni?", "Tak. Na siłowni prowadzisz trening z klientem, online klient trenuje sam, a ty widzisz wynik."),
        ("Czy działa na iPhonie i Androidzie?", "Tak, u ciebie i u klienta. Można mieszać: ty na iPhonie, klient na Androidzie."),
        ("Jak przenieść klientów z Telegrama i arkuszy?", "Dodaj klienta w minutę: imię i forma współpracy. Historii nie trzeba przenosić - zacznij od następnego treningu."),
@@ -261,17 +262,39 @@ T = {
   qr=("Kod QR StableFit w App Store", "Kod QR StableFit w Google Play"),
   qrhint="Skieruj aparat telefonu - otworzy się sklep",
   support=("Potrzebujesz pomocy?", None, None),
-  foot=("Dla klientów", "Blog", "Wsparcie", "Polityka prywatności", "Regulamin", "Język"),
  ),
 }
 
 # The client list opens the page on phones (design review 12.12: the first phone screen must show the app)
+# Footer and QR cards as on the live site (owner 12.12), without the client-page link
+FOOT = {
+    "ua": dict(desc="Платформа, що обʼєднує фітнес-тренерів та їхніх клієнтів для досягнення видатних результатів.",
+               platform="Платформа", coaches="Для тренерів", support="Підтримка", blog="Блог", contacts="Контакти",
+               company="Деталі компанії", privacy="Політика конфіденційності", terms="Умови використання", scan="скануй, щоб завантажити"),
+    "en": dict(desc="A platform that unites fitness trainers and their clients to achieve outstanding results.",
+               platform="Platform", coaches="For trainers", support="Support", blog="Blog", contacts="Contacts",
+               company="Company details", privacy="Privacy Policy", terms="Terms of Use", scan="scan to download"),
+    "pl": dict(desc="Platforma, która łączy trenerów fitness i ich klientów, aby osiągać wyjątkowe wyniki.",
+               platform="Platforma", coaches="Dla trenerów", support="Wsparcie", blog="Blog", contacts="Kontakt",
+               company="Dane firmy", privacy="Polityka prywatności", terms="Warunki korzystania", scan="zeskanuj, aby pobrać"),
+}
+CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"), ("tg", "https://t.me/stable_fit", "t.me/stable_fit"),
+            ("instagram", "https://www.instagram.com/stablefit.app/", "instagram.com/stablefit.app"),
+            ("threads", "https://www.threads.com/@stablefit.app", "threads.com/@stablefit.app"),
+            ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
+
 HERO_SHOT = {"ua": "v2_clients", "en": "en_01_coach_clients_live", "pl": "en_01_coach_clients_live"}
 
 
 def build(lang, t):
     up = "../" if t["dir"] else ""
     A = f"{up}assets/story/"
+    def qr_card(href, icon, store, dev, img, alt, place):
+        return (f'<a class="qrc" href="{href}" data-place="{place}" target="_blank" rel="noopener"><span class="qrc-top"><span class="qrc-store">'
+                f'<img src="{up}assets/icons/{icon}.svg" alt="" width="16" height="16" loading="lazy">{store}<span class="qrc-arrow" aria-hidden="true"></span></span>'
+                f'<span class="qrc-dev">{dev}</span></span><span class="qrc-img"><img src="{A}{img}.jpg" alt="{e(alt)}" width="108" height="108" loading="lazy"></span>'
+                f'<span class="qrc-foot">{e(F["scan"])}</span></a>')
+    F = FOOT[lang]
 
     def items(lst):
         return "<ul>" + "".join(f'<li>{CHECK}<span><b>{e(b)}</b> {e(r)}{PLUS if p else ""}</span></li>' for b, r, p in lst) + "</ul>"
@@ -335,15 +358,11 @@ def build(lang, t):
              + "".join(f'<div class="card"><div class="n">{i}</div><div><h3>{e(a)}</h3><p class="mute">{e(b)}</p></div></div>' for i, (a, b) in enumerate(cards, 1))
              + "</div></div></section>")
     ph, fr, pl, pnote = t["prices"]
-    SAVE = ' <span class="save">-58%</span>'  # $99.99/yr vs 12 x $19.99
-    rows = "".join(f'<div class="opt{" best" if bill else ""}"><div class="opt-h"><span>{e(n)}{SAVE if bill else ""}</span><span class="trial">{e(tr)}</span></div>'
-                   f'<div class="price">{p} <small>{e(per)}</small></div>{f"<p class=mute>{e(bill)}</p>" if bill else ""}</div>'
-                   for n, p, per, bill, tr in pl[2])
     prices = f'''<section class="band" id="prices"><div class="wrap">
 <h2 class="center">{e(ph)}</h2>
 <div class="prices">
 <div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
-<div class="card hi"><h3>{e(pl[0])} <span class="from">{e(pl[1])}</span></h3><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[4])}</ul><div class="opts">{rows}</div><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[3])}</a></div><p class="mute risk">{e(pl[5])}</p></div>
+<div class="card hi"><h3>{e(pl[0])}</h3><div class="price"><small>{e(pl[1][0])}</small> {pl[1][1]} <small>{e(pl[1][2])}</small></div><p class="mute bill">{e(pl[1][3])}</p><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[3])}</ul><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[2])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[2])}</a></div><p class="mute risk">{e(pl[4])}</p></div>
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
@@ -373,16 +392,19 @@ def build(lang, t):
 <p>{e(t["offer"])}.</p>
 <div class="mob-only">{store_btn("final")}</div>
 <p class="qrhint">{e(t["qrhint"])}</p>
-<div class="qr"><a href="{IOS}" data-place="qr_ios" target="_blank" rel="noopener"><img src="{A}qr-ios.jpg" alt="{e(t["qr"][0])}" width="132" height="132" loading="lazy">StableFit · App Store</a>
-<a href="{AND}" data-place="qr_android" target="_blank" rel="noopener"><img src="{A}qr-android.jpg" alt="{e(t["qr"][1])}" width="132" height="132" loading="lazy">StableFit · Google Play</a></div>
+<div class="qr">{qr_card(IOS, "apple_icon", "App Store", "iOS", "qr-ios", t["qr"][0], "qr_ios")}{qr_card(AND, "googlePlay_icon", "Google Play", "Android", "qr-android", t["qr"][1], "qr_android")}</div>
 </div></section>'''
 
     langs = (("ua", "UA", "uk", ""), ("en", "EN", "en", "en/"), ("pl", "PL", "pl", "pl/"))
     switch = "".join(f'<a href="{up}{d or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hl, d in langs)
-    fl = t["foot"]
-    footer = (f'<footer><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27" loading="lazy"></a>'
-              f'<nav aria-label="StableFit">' + "".join(f'<a href="{up}{t["dir"]}{p}">{e(n)}</a>' for n, p in zip(fl, ("for-clients/", "blog/", "support/", "privacy-policy/", "terms-and-conditions/")))
-              + f'</nav><div class="lang" aria-label="{e(fl[5])}">{switch}</div><p class="mute">© 2026 SavvaDev - Ihor Savva</p></div></footer>')
+    d = t["dir"]
+    footer = (f'<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="{up}{d or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27" loading="lazy"></a>'
+              f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
+              f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
+              f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{up}{d or "./"}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
+              f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
+              f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
+              f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
     body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"></a>'
             f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
