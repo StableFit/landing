@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212p"
+V = "20261212q"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -32,7 +32,7 @@ SCREENS = [
     ("c3", "#5a3fd6", [("run", None, "t", None, [])]),
     ("c4", "#46309e", [("overview", "crun", "t", None, ["stats", "exstats"]), ("workouts", "crun", "k", "tk", ["crest"])]),  # owner 12.12: trainer first
     ("c4b", "#402d92", [("chat", "cchat", "t", "tk", ["chatmedia"]), ("chat", "cchat", "k", "kt", [])]),
-    ("c5", "#3a2a86", [("chatq", "cchatq", "t", None, ["cnorm", "nmeals", "nstats"]), ("cnutri", "cnut", "k", "tk", ["cmeals"])]),  # owner 12.12: trainer first
+    ("c5", "#3a2a86", [("cnutri", None, "t", None, ["cnorm", "nmeals", "chatq", "nstats"]), ("cnutri", "cnut", "k", "tk", ["cmeals"])]),  # owner 12.12: trainer first
     ("c6", "#2f226e", [("measure", "cprog", "t", None, ["mremind", "mbody"]), ("measure", "cprog", "k", "tk", ["before"])]),  # owner 12.12: trainer first
     ("c7", "#22194f", [("finance", None, "t", None, ["premind"]), ("cfin", "tariff", "k", "tk", ["myplan"])]),
 ]
