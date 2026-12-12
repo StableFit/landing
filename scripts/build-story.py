@@ -37,6 +37,7 @@ T = {
  "ua": dict(
   dir="", html_lang="uk", og="uk_UA", schema="uk-UA", page_url=f"{ORIGIN}/",
   cta="Спробувати безкоштовно", you="Ти бачиш", cl="Клієнт бачить", startl="Старт", clock="Час дня", instead="Замість:",
+  review=("Що кажуть тренери", "2 000+ тренерів · ★ 5.0 в App Store", "Не міг вести більше 20 клієнтів у Телеграм і таблицях, постійно щось губив. Зараз тренування, заміри, фото, харчування - все в StableFit! Дуже зручно, рекомендую", "Роман Коростенський", "тренер, Варшава", "Фото Романа Коростенського"),
   title="StableFit - застосунок для персональних тренерів",
   desc="Усі клієнти в одному застосунку, а не в 30 чатах: тренування, їжа, заміри й оплати. До 3 клієнтів - безкоштовно, назавжди і без картки.",
   offer="До 3 клієнтів - безкоштовно, назавжди і без картки",
@@ -106,6 +107,7 @@ T = {
  "en": dict(
   dir="en/", html_lang="en", og="en_US", schema="en-US", page_url=f"{ORIGIN}/en/",
   cta="Try it free", you="You see", cl="Your client sees", startl="Start", clock="Time of day", instead="Instead of:",
+  review=("What coaches say", "2,000+ coaches · ★ 5.0 on the App Store", "I couldn't handle more than 20 clients in Telegram and spreadsheets, I kept losing things. Now workouts, measurements, photos, nutrition - it's all in StableFit! Very convenient, I recommend it", "Roman Korostenskyi", "coach, Warsaw", "Photo of Roman Korostenskyi"),
   title="StableFit - the app for personal trainers",
   desc="All your clients in one app, not in 30 chats: workouts, food, measurements and payments. Up to 3 clients free forever, no card needed.",
   offer="Up to 3 clients - free forever, no card needed",
@@ -175,6 +177,7 @@ T = {
  "pl": dict(
   dir="pl/", html_lang="pl", og="pl_PL", schema="pl-PL", page_url=f"{ORIGIN}/pl/",
   cta="Wypróbuj za darmo", you="Ty widzisz", cl="Klient widzi", startl="Start", clock="Pora dnia", instead="Zamiast:",
+  review=("Co mówią trenerzy", "2 000+ trenerów · ★ 5.0 w App Store", "Nie dawałem rady prowadzić więcej niż 20 klientów w Telegramie i arkuszach, ciągle coś gubiłem. Teraz treningi, pomiary, zdjęcia, żywienie - wszystko w StableFit! Bardzo wygodne, polecam", "Roman Korostenskyi", "trener, Warszawa", "Zdjęcie Romana Korostenskyiego"),
   title="StableFit - aplikacja dla trenerów personalnych",
   desc="Wszyscy klienci w jednej aplikacji, a nie w 30 czatach: treningi, jedzenie, pomiary i płatności. Do 3 klientów za darmo, na zawsze i bez karty.",
   offer="Do 3 klientów - za darmo, na zawsze i bez karty",
@@ -324,6 +327,10 @@ def build(lang, t):
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
+    rv_h, rv_proof, rv_q, rv_n, rv_role, rv_alt = t["review"]
+    review = (f'<section class="band reviews" id="reviews"><div class="wrap"><h2 class="center">{e(rv_h)}</h2><p class="proof center">{e(rv_proof)}</p>'
+              f'<figure class="quote"><blockquote>«{e(rv_q)}»</blockquote><figcaption><img src="{A}review_roman.jpg" alt="{e(rv_alt)}" width="48" height="48" loading="lazy">'
+              f'<span><b>{e(rv_n)}</b><span class="mute">{e(rv_role)} · <a href="https://www.instagram.com/roman_korostenski/" target="_blank" rel="noopener nofollow">@roman_korostenski</a></span></span></figcaption></figure></div></section>')
     fq_h, fq = t["faq"]
     faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
            + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{e(a)}</p></details>" for q, a in fq) + "</div></div></section>")
@@ -346,7 +353,7 @@ def build(lang, t):
             f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
             + '<div class="day">' + clock + story(chs[:3], chaos) + strip + story(chs[3:])
             + f'<section class="band more" id="more"><div class="wrap"><h2>{e(more_h)}</h2>{items(more)}</div></section>'
-            + start + "</div>" + prices + faq + dl + f'</main>{footer}<div class="sticky-cta off">{store_btn("sticky")}</div>')
+            + start + "</div>" + review + prices + faq + dl + f'</main>{footer}<div class="sticky-cta off">{store_btn("sticky")}</div>')
 
     alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}">' for _, _, hl, d in langs) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
     schema = {"@context": "https://schema.org", "@graph": [

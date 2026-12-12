@@ -326,3 +326,12 @@ footer nav a:hover{color:#fff}
 .price-cta .link{margin-top:0}
 @media (max-width:899px){.strip .ctas,.dl .mob-only,.price-cta{width:100%}.strip .ctas .btn,.dl .mob-only .btn,.price-cta .btn{width:100%}.dl .mob-only{display:block}#faq{padding-bottom:12px}}
 @media (max-width:899px){.price-cta .desk-only{display:none}}
+/* review (owner 12.12: the one real coach review; more to come) */
+.proof{margin-top:10px;color:var(--mute);font-weight:600}
+.quote{max-width:680px;margin:24px auto 0;padding:24px;border-radius:24px;background:var(--card)}
+.quote blockquote{margin:0;font-size:19px;line-height:1.5;color:#e6e7ea}
+.quote figcaption{display:flex;gap:12px;align-items:center;margin-top:18px}
+.quote img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.quote figcaption>span{display:flex;flex-direction:column;font-size:15px}
+.quote a{color:var(--v2);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
+@media (max-width:899px){.quote{padding:18px;border-radius:20px}.quote blockquote{font-size:17px}}
