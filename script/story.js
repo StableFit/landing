@@ -76,7 +76,7 @@ const activate = (step) => {
   if (!stage) return;
   const t = stage.querySelector(".t"), k = stage.querySelector(".k");
   paint(t.querySelector(".scr"), step.dataset.t);
-  const dual = !!step.dataset.k;
+  const dual = !!(step.dataset.k && IMG[step.dataset.k]); // no client shot in this language: one phone
   stage.classList.toggle("dual", dual);
   if (dual) paint(k.querySelector(".scr"), step.dataset.k);
   const acts = step.dataset.acts || "t";
@@ -110,9 +110,9 @@ document.querySelectorAll("[data-chapter]").forEach((ch) => {
   const names = [];
   ss.forEach((s) => {
     const kFirst = s.dataset.acts === "k" && s.dataset.k;
-    // extra screens (data-x) only where this language has the shot
-    [kFirst ? s.dataset.k : s.dataset.t, kFirst ? s.dataset.t : s.dataset.k, ...(s.dataset.x || "").split(",").filter((n) => IMG[n])]
-      .forEach((n) => n && !names.includes(n) && !names.some((m) => IMG[m] && IMG[m] === IMG[n]) && names.push(n));
+    // only screens this language has a shot for (no black phones)
+    [kFirst ? s.dataset.k : s.dataset.t, kFirst ? s.dataset.t : s.dataset.k, ...(s.dataset.x || "").split(",")]
+      .forEach((n) => n && IMG[n] && !names.includes(n) && !names.some((m) => IMG[m] && IMG[m] === IMG[n]) && names.push(n));
   });
   const box = document.createElement("div"); box.className = "mini reel";
   names.forEach((n) => { const p = phone("t", ""); box.append(p); if (!desk.matches) paint(p.querySelector(".scr"), n); });
