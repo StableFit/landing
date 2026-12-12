@@ -429,3 +429,5 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
   .scr>*{transition:opacity 0s .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
   .scr>.on{transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 }
+@media (max-width:899px){.prices .bill{min-height:0}}
+@media (min-width:900px){.strip{flex-direction:column;justify-content:center;text-align:center;gap:20px}} /* owner 12.12: button centred under the text */
