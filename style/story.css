@@ -444,8 +444,14 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(45vh,42
 .clock .wrap.fade-l.fade-r{mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 .logo img.ny{margin-top:-10px}
 /* laptops: the time only on the current chapter, so all 9 fit without cutting */
-@media (min-width:900px) and (max-width:1399px){.clock a:not(.now) b{display:none}}
 /* owner 13.12: QR cards on the same flat card as the rest; footer in the header's format (dark blurred bar, thin line) */
 .qrc{background:var(--card);border:0;border-radius:24px}.qrc:hover{background:#1b1b1b}
 footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
 .more ul.pts li{display:block}  /* owner 13.12: lead + text flow as one line, not two columns */
+/* owner 13.12: the time strip runs to the screen edge - starts under the logo, scrolls off the right edge, no cut at the column */
+.clock .wrap{max-width:none;justify-content:flex-start;padding-left:max(max(5vw,16px),calc((100% - 1200px)/2 + max(5vw,16px)));padding-right:max(5vw,16px);scroll-padding-left:max(max(5vw,16px),calc((100% - 1200px)/2 + max(5vw,16px)))}
+/* owner 13.12: mobile bottom CTA like the app (layout-rules 3.11): opaque #0A0A0A bar with a thin top line, no fade; the brand glow sits above the bar */
+@media (max-width:899px){
+  .sticky-cta::before{top:-16px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,.06)}
+  body:has(.sticky-cta:not(.off))::after{bottom:calc(64px + max(16px, calc(env(safe-area-inset-bottom) + 8px)));transition:bottom .3s}
+}
