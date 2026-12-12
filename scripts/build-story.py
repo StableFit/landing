@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213i"
+V = "20261213j"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -303,7 +303,7 @@ def build(lang, t):
     F = FOOT[lang]
 
     def li(b, r, p):
-        return f'<li><b>{e(b.rstrip(":"))}</b> {e(r)}{PLUS if p else ""}</li>'  # one format: no colon after the lead
+        return f'<li><b>{e(b.rstrip(":"))}</b> {e(r)}</li>'  # one format: no colon after the lead; owner 13.12: no Plus badges on the page
 
     def items(lst, cap=None):  # owner 12.12: lighter page - 2 points per step, the rest behind «Ще N»
         if not cap or len(lst) <= cap + 1:  # never a lonely «Ще 1»
