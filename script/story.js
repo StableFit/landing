@@ -118,13 +118,17 @@ if (steps.length && "IntersectionObserver" in window) {
 document.querySelectorAll("[data-chapter]").forEach((ch) => {
   const ss = [...ch.querySelectorAll(".step")].filter((s) => !s.classList.contains("chaos-step"));
   if (!ss.length) return;
-  const names = [];
+  // owner 13.12: coach screens first (in the order of the points), then the client's; extras belong to the side that acts
+  const coach = [], client = [];
   ss.forEach((s) => {
-    const kFirst = s.dataset.acts === "k" && s.dataset.k;
-    // only screens this language has a shot for (no black phones)
-    [kFirst ? s.dataset.k : s.dataset.t, kFirst ? s.dataset.t : s.dataset.k, ...(s.dataset.x || "").split(",")]
-      .forEach((n) => n && IMG[n] && !names.includes(n) && !names.some((m) => IMG[m] && IMG[m] === IMG[n]) && names.push(n));
+    const x = (s.dataset.x || "").split(",");
+    const kx = (n) => s.dataset.acts === "k" || n === "join"; // join = the client's side of the invite
+    coach.push(s.dataset.t, ...x.filter((n) => !kx(n)));
+    client.push(s.dataset.k, ...x.filter(kx));
   });
+  const names = [];
+  // only screens this language has a shot for (no black phones), no repeated shot
+  [...coach, ...client].forEach((n) => n && IMG[n] && !names.includes(n) && !names.some((m) => IMG[m] === IMG[n]) && names.push(n));
   const box = document.createElement("div"); box.className = "mini reel";
   names.forEach((n, i) => { const p = phone("t", ""); box.append(p); if (!desk.matches) { paint(p.querySelector(".scr"), n); const im = p.querySelector("img"); if (im && i < 2) im.loading = "eager"; } });
   (ss[0].querySelector(".was") || ss[0].querySelector("h2")).after(box);
