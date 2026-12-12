@@ -128,6 +128,7 @@ document.querySelectorAll("[data-chapter]").forEach((ch) => {
 const cs = document.querySelector(".chaos-step");
 if (cs) {
   const cards = [...cs.querySelectorAll(".junk")], n = cards.length;
+  const END = .04 + (n - 1) * .14 + .2; // progress where the last card has landed
   const ph = cs.closest(".story")?.querySelector(".stage .t");
   const root = document.documentElement;
   const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -138,7 +139,8 @@ if (cs) {
     raf = 0;
     if (!desk.matches || !ph) return reset();
     const r = cs.getBoundingClientRect();
-    const p = clamp(-r.top / (r.height - innerHeight));
+    const span = .7 * innerHeight, endPx = END * span; // cards fly over a fixed scroll length, then the text scrolls (owner 12.12)
+    const p = clamp(-r.top / span);
     const pr = ph.getBoundingClientRect(), cx = pr.left + pr.width / 2, cy = pr.top + pr.height / 2;
     const k = clamp((innerWidth - 900) / 540) * .4 + .6; // narrower desktops pull the cards closer so none is cut
     let done = 0, lit = 0;
@@ -160,7 +162,9 @@ if (cs) {
     got = done;
     root.style.setProperty("--lit", (lit / n).toFixed(3));
     cs.style.setProperty("--fade", clamp((p - .72) / .15).toFixed(3));
-    cs.style.setProperty("--up", Math.max(0, -r.top).toFixed(0) + "px"); // hero scrolls away with the page (owner 12.12), not fades
+    // left text waits until every card is in the phone, then scrolls 1:1; «Тепер усе...» comes up from below and lands centred at the end
+    cs.style.setProperty("--up", Math.max(0, -r.top - endPx).toFixed(0) + "px");
+    cs.style.setProperty("--D", Math.max(0, r.height - innerHeight - endPx).toFixed(0) + "px");
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener("resize", tick); desk.addEventListener?.("change", tick); tick();
