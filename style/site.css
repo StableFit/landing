@@ -46,3 +46,6 @@ main.doc-page{padding-top:56px}
 .support-card,.how-to-start-card,.blog-index-card,.download-app-card,.page-client .card,.shadow-custom{background:var(--card);border-color:transparent;box-shadow:none}
 .blog-index-card:hover,.page-client .card:hover{background:#1b1b1b;border-color:transparent;box-shadow:none}
 .support-note,.support-note--action,.support-note--info,.support-note--action:hover{background:#1b1b1b;border-color:transparent;box-shadow:none}
+/* blog cards: match the old, more specific selectors (owner 13.12: opaque like the main page cards) */
+.page-blog .doc-content a.blog-index-card,.blog-index-card:not(.blog-index-card--image){background:var(--card);border-color:transparent;box-shadow:none}
+.page-blog .doc-content a.blog-index-card:hover,.page-blog .doc-content a.blog-index-card:focus-visible{background:#1b1b1b;border-color:transparent;box-shadow:none}
