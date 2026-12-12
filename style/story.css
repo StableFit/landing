@@ -453,7 +453,7 @@ footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop
 .clock .wrap{max-width:none;justify-content:flex-start;padding-left:max(max(5vw,16px),calc((100% - 1200px)/2 + max(5vw,16px)));padding-right:max(5vw,16px);scroll-padding-left:max(max(5vw,16px),calc((100% - 1200px)/2 + max(5vw,16px)))}
 /* owner 13.12: mobile bottom CTA like the app (layout-rules 3.11): opaque #0A0A0A bar with a thin top line, no fade; the brand glow sits above the bar */
 @media (max-width:899px){
-  .sticky-cta::before{top:-16px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,.06)}
+  .sticky-cta::before{top:-16px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,.2)}  /* brighter than the header: it sits against the glow */
   body:has(.sticky-cta:not(.off))::after{bottom:calc(64px + max(16px, calc(env(safe-area-inset-bottom) + 8px)));transition:bottom .3s}
 }
 /* owner 13.12: Plus card - the cancel note is the caption right under the button */
