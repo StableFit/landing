@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213h"
+V = "20261213i"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -411,7 +411,7 @@ def build(lang, t):
     langs = (("ua", "UA", "uk", ""), ("en", "EN", "en", "en/"), ("pl", "PL", "pl", "pl/"))
     switch = "".join(f'<a href="{up}{d or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hl, d in langs)
     d = t["dir"]
-    footer = (f'<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="{up}{d or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27" loading="lazy"></a>'
+    footer = (f'<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="{up}{d or "./"}">' + LOGO.format(up=up) + f' loading="lazy"></a>'
               f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
               f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
               f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{up}{d or "./"}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
