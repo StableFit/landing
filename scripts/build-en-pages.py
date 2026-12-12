@@ -2,7 +2,7 @@
 """Generate localized HTML under /en/ and /pl/ from UA sources.
 
 Re-run after editing source HTML or locale files:
-  python3 scripts/build-en-pages.py
+  python3 scripts/build-en-pages.py && python3 scripts/build-story.py  # the second stamps the site header/footer in each language
 """
 
 from __future__ import annotations

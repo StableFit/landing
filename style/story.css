@@ -355,7 +355,7 @@ footer nav a:hover{color:#fff}
 
 /* phones: two whole chaos cards above the phone, no half-cut text */
 @media (max-width:899px){
-  .junks{padding-top:56px;padding-bottom:104px}
+  .junks{padding-top:100px;padding-bottom:104px}
   .junks .junk.tg{bottom:0;left:3%;top:auto;width:clamp(130px,40vw,170px)}  /* owner 13.12: four cards on phones - two above the phone, two below */
   .junks .junk.paper{bottom:10px;right:3%;top:auto;width:clamp(130px,40vw,170px)}
   .junks .junk.note{top:0;left:3%;width:clamp(130px,40vw,170px)}

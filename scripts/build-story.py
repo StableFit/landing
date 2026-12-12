@@ -6,12 +6,12 @@ open on stable-fit.com and in a preview. Copy: docs/marketing/proposals/landing-
 Screens: assets/story/*.webp (UA site = app in UA, EN/PL = app in EN; owner 07.12).
 Re-run after editing:  python3 scripts/build-story.py
 """
-import html, json
+import html, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213t"
+V = "20261213y"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -300,6 +300,59 @@ CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"),
             ("threads", "https://www.threads.com/@stablefit.app", "threads.com/@stablefit.app"),
             ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
 
+
+def site_footer(lang, up, d, switch, cls=""):
+    """The site footer; also stamped on the secondary pages by restyle_pages (up="/")."""
+    F = FOOT[lang]; home = (up + d) or "./"
+    return (f'<footer{cls}><div class="wrap foot"><div class="foot-brand"><a class="logo" href="{home}">' + LOGO.format(up=up) + f' loading="lazy"></a>'
+            f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
+            f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
+            f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{home}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
+            f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
+            f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
+            f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
+
+
+SITE_SKIP = {"index.html", "en/index.html", "pl/index.html"}  # the story pages build their own frame
+
+
+def restyle_pages():
+    """owner 13.12: every other page (support, legal, blog, for-clients, get, 404; UA sources and the EN/PL that
+    build-en-pages.py makes from them) gets the main page's header and footer, glow and snow. Idempotent:
+    run after build-en-pages.py, it rewrites the frame again in each page's own language."""
+    hdr = re.compile(r'<header>\s*<div class="header-wrp">.*?</header>|<header class="top" data-site>.*?</header>', re.S)
+    ftr = re.compile(r'<footer(?: class="site")?>.*?</footer>', re.S)
+    langs = (("ua", "UA", "uk", ""), ("en", "EN", "en", "en/"), ("pl", "PL", "pl", "pl/"))
+    done = 0
+    for f in sorted(ROOT.rglob("*.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel in SITE_SKIP or rel.split("/")[0] in ("scripts", "assets", "node_modules", "content", "coach"):
+            continue
+        h = f.read_text()
+        if not hdr.search(h):
+            continue
+        hl = re.search(r'<html[^>]*\blang="([a-z]+)"', h).group(1)
+        lang = {"uk": "ua"}.get(hl, hl)
+        d = "" if lang == "ua" else lang + "/"
+        base = rel[len(d):] if d and rel.startswith(d) else rel
+        base = base[:-len("index.html")] if base.endswith("index.html") else ""  # 404.html -> the language home
+        def href(dd):
+            r = dd + base
+            return "/" + (r if (ROOT / r / "index.html").exists() else dd)
+        switch = "".join(f'<a href="{href(dd)}" hreflang="{hh}" lang="{hh}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hh, dd in langs)
+        header = (f'<header class="top" data-site><div class="wrap"><a class="logo" href="/{d}">' + LOGO.format(up="/") + '></a>'
+                  f'<nav><div class="lang">{switch}</div><a class="btn" href="/{d}#download">{T[lang]["cta"]}</a></nav></div></header>')
+        h = hdr.sub(lambda m: header, h, count=1)
+        h = ftr.sub(lambda m: site_footer(lang, "/", d, switch, ' class="site"'), h, count=1)
+        h = re.sub(r'<html([^>]*?)(?: class="winter")?>', lambda m: f'<html{m.group(1)}{" class=" + chr(34) + "winter" + chr(34) if WINTER else ""}>', h, count=1)
+        h = re.sub(r'\s*<link rel="stylesheet" href="/style/site\.css[^"]*">', "", h)
+        h = h.replace("</head>", f'  <link rel="stylesheet" href="/style/site.css?v={V}">\n</head>', 1)
+        h = re.sub(r'\s*<script src="/script/winter\.js[^"]*" defer></script>', "", h)
+        h = re.sub(r'/script/main\.js\?v=[0-9a-z]+', f"/script/main.js?v={V}", h)  # main.js skips the hreflang links now
+        h = h.replace("</body>", f'  <script src="/script/winter.js?v={V}" defer></script>\n</body>', 1)
+        f.write_text(h); done += 1
+    return done
+
 HERO_SHOT = {"ua": "v2_clients", "en": "en_01_coach_clients_live", "pl": "en_01_coach_clients_live"}
 
 
@@ -422,13 +475,7 @@ def build(lang, t):
     langs = (("ua", "UA", "uk", ""), ("en", "EN", "en", "en/"), ("pl", "PL", "pl", "pl/"))
     switch = "".join(f'<a href="{up}{d or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hl, d in langs)
     d = t["dir"]
-    footer = (f'<footer><div class="wrap foot"><div class="foot-brand"><a class="logo" href="{up}{d or "./"}">' + LOGO.format(up=up) + f' loading="lazy"></a>'
-              f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
-              f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
-              f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{up}{d or "./"}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
-              f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
-              f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
-              f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
+    footer = site_footer(lang, up, d, switch)
 
     body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}">' + LOGO.format(up=up) + f'></a>'
             f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
@@ -471,7 +518,7 @@ def build(lang, t):
 </head>
 <body>
 '''
-    tail = f'\n<script src="{up}script/story.js?v={V}" defer></script><script src="{up}script/analytics.js?v={V}" defer></script>\n</body>\n</html>\n'
+    tail = f'\n<script src="{up}script/story.js?v={V}" defer></script><script src="{up}script/winter.js?v={V}" defer></script><script src="{up}script/analytics.js?v={V}" defer></script>\n</body>\n</html>\n'
     out = ROOT / t["dir"] / "index.html"
     out.write_text(head + body + tail)
     return out
@@ -480,3 +527,4 @@ def build(lang, t):
 if __name__ == "__main__":
     for lang, t in T.items():
         print("ok", build(lang, t).relative_to(ROOT))
+    print("restyled", restyle_pages(), "pages")

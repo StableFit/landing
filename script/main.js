@@ -141,7 +141,7 @@
 
   function relocalizeInternalLinks(dictLang) {
     document.querySelectorAll("a[href]").forEach((anchor) => {
-      if (anchor.classList.contains("localisation-item")) return;
+      if (anchor.classList.contains("localisation-item") || anchor.hasAttribute("hreflang")) return; // language links already point to their own language
       const href = anchor.getAttribute("href");
       if (!href || /^(https?:|mailto:|tel:|#)/i.test(href)) return;
       let url;
