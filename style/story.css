@@ -247,7 +247,7 @@ footer{overflow-wrap:anywhere;padding:40px 0 calc(90px + env(safe-area-inset-bot
   .script:has(> .chaos-step){padding-top:0}
   .chaos-step{height:170vh;min-height:0;display:block;opacity:1;padding:0}
   .chaos-step .chaos-in{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center;overflow:visible}
-  .chaos-step .hero-copy{position:relative;left:auto;top:auto;transform:translateY(calc(var(--fade,0) * -24px));max-width:460px;opacity:calc(1 - var(--fade,0) * 2)} /* hero leaves fully before the next line comes in */
+  .chaos-step .hero-copy{position:relative;left:auto;top:auto;transform:translateY(calc(var(--up,0px) * -1));max-width:460px;opacity:1} /* hero leaves fully before the next line comes in */
   .chaos-step .order{position:absolute;left:0;top:50%;transform:translateY(calc(-50% + (1 - var(--fade,0)) * 24px));max-width:440px;opacity:calc(var(--fade,0) * 2 - 1)}
   .chaos-step .junk{position:fixed;transition:none;will-change:transform,opacity,filter}
   .day .clock{margin-bottom:-52px}

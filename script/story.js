@@ -160,6 +160,7 @@ if (cs) {
     got = done;
     root.style.setProperty("--lit", (lit / n).toFixed(3));
     cs.style.setProperty("--fade", clamp((p - .72) / .15).toFixed(3));
+    cs.style.setProperty("--up", Math.max(0, -r.top).toFixed(0) + "px"); // hero scrolls away with the page (owner 12.12), not fades
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener("resize", tick); desk.addEventListener?.("change", tick); tick();
