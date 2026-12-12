@@ -448,3 +448,4 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(45vh,42
 /* owner 13.12: QR cards on the same flat card as the rest; footer in the header's format (dark blurred bar, thin line) */
 .qrc{background:var(--card);border:0;border-radius:24px}.qrc:hover{background:#1b1b1b}
 footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
+.more ul.pts li{display:block}  /* owner 13.12: lead + text flow as one line, not two columns */
