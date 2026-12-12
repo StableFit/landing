@@ -11,7 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212t"
+V = "20261213b"
+# owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
+WINTER = True
+LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -416,7 +419,7 @@ def build(lang, t):
               f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
               f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
-    body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}"><img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"></a>'
+    body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}">' + LOGO.format(up=up) + f'></a>'
             f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
             + '<div class="day">' + clock + story(chs[:3], chaos) + strip + story(chs[3:])
             + f'<section class="band more" id="more"><div class="wrap"><h2>{e(more_h)}</h2>{items(more)}</div></section>'
@@ -434,7 +437,7 @@ def build(lang, t):
         {"@type": "FAQPage", "@id": f"{t['page_url']}#faq", "inLanguage": t["schema"],
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
     head = f'''<!DOCTYPE html>
-<html lang="{t["html_lang"]}" data-assets="{A}">
+<html lang="{t["html_lang"]}" data-assets="{A}"{" class=winter" if WINTER else ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

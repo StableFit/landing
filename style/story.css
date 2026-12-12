@@ -431,3 +431,9 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
 }
 @media (max-width:899px){.prices .bill{min-height:0}}
 @media (min-width:900px){.strip{flex-direction:column;justify-content:center;text-align:center;gap:20px}} /* owner 12.12: button centred under the text */
+/* owner 13.12: brand glow at the bottom like the apps (kit SfBottomGlow: radial from the bottom centre, #7C5FFE 35% to transparent) */
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(45vh,420px);z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 100% at 50% 100%,rgba(124,95,254,.35),rgba(117,90,233,0) 100%)}
+/* winter look (build flag WINTER): hat logo from the app icon, snow behind the content */
+.logo img.ny{height:39px;margin-top:-12px}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
