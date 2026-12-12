@@ -90,7 +90,8 @@ const activate = (step) => {
   if (prev) track("chapter_view", { step: step.id || step.dataset.t });
 };
 if (steps.length && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activate(e.target)), { rootMargin: "-45% 0px -45% 0px" });
+  // the band sits where the step text is read (upper third), so the screen changes with the text, not after it
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activate(e.target)), { rootMargin: "-32% 0px -58% 0px" });
   steps.forEach((s) => io.observe(s));
   activate(steps[0]);
   // every stage shows its first screens at once, not a black phone until a step reaches the middle

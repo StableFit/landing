@@ -17,6 +17,9 @@ CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cur
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 IOS = "https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178"
 AND = "https://play.google.com/store/apps/details?id=com.fit.stable.pro"
+SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+SEND = SVG + '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'
+MAIL = SVG + '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>'
 PLUS = '<span class="plus"><span>PLUS</span></span>'
 
 # Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
@@ -89,11 +92,13 @@ T = {
          (("Скачай StableFit", "iPhone або Android."), ("Відкрий демо-клієнта", "Гайд покаже, що де."),
           ("Додай свого клієнта", "Надішли запрошення або веди сам."))),
   prices=("Почни безкоштовно. Plus - коли клієнтів стане більше.",
-          ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Демо-клієнт не рахується", "Без картки"), "Почати безкоштовно"),
-          ("Plus", "Клієнти без ліміту, «Минулого разу», прогноз у замірах.",
+          ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Демо-клієнт не рахується", "Клієнту застосунок - безкоштовно", "Клієнта можна вести самому", "Без картки"), "Почати безкоштовно"),
+          ("Plus", "від $8,33 / міс",
            (("На рік", "$8,33", "/ міс", "$99,99 за рік", "14 днів безкоштовно"), ("На місяць", "$19,99", "/ міс", "", "7 днів безкоштовно")),
-           "Спробувати Plus безкоштовно"),
-          "Ціна в сторі у твоїй валюті може відрізнятися. Клієнту застосунок - безкоштовно."),
+           "Спробувати Plus безкоштовно",
+           ("Клієнти без ліміту", "«Минулого разу» - вага з минулого тренування біля кожного підходу", "Прогноз у замірах", "Відсоток жиру із замірів", "Анкети в PDF і CSV"),
+           "Скасуй будь-коли в App Store чи Google Play - до кінця пробного періоду нічого не спишеться."),
+          "Ціна в сторі у твоїй валюті може відрізнятися."),
   faq=("Питання", (
        ("Клієнту обовʼязково ставити застосунок?", "Ні. Можеш вести клієнта сам: тренування, їжа і заміри - у твоїй картці. Якщо поставить - вноситиме все сам, безкоштовно."),
        ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: $19,99 на місяць або $99,99 на рік, з пробним періодом."),
@@ -101,9 +106,10 @@ T = {
        ("Працює на iPhone і Android?", "Так, і в тебе, і в клієнта. Можна по-різному: ти на iPhone, клієнт на Android."),
        ("Як перенести клієнтів з Telegram і таблиць?", "Додай клієнта за хвилину: імʼя і формат роботи. Історію не обовʼязково переносити - почни з наступного тренування."),
        ("Якщо щось не зрозуміло?", "Пиши в чат ком'юніті тренерів у Telegram або на support@stable-fit.com - відповідаємо українською."))),
-  support="Підтримка українською - в чаті ком'юніті тренерів у Telegram або на support@stable-fit.com. Поради для тренерів - у нашому Telegram-каналі",
+  support=("Підтримка українською", "Чат тренерів у Telegram", "Поради для тренерів - у нашому Telegram-каналі"),
   final="Твій наступний робочий день - уже в StableFit",
   qr=("QR-код StableFit в App Store", "QR-код StableFit у Google Play"),
+  qrhint="Наведи камеру телефона - відкриється стор",
   foot=("Для клієнтів", "Блог", "Підтримка", "Політика конфіденційності", "Умови використання", "Мова"),
  ),
  "en": dict(
@@ -161,11 +167,13 @@ T = {
          (("Download StableFit", "iPhone or Android."), ("Open the demo client", "A short guide shows what's where."),
           ("Add your client", "Send an invite or track them yourself."))),
   prices=("Start free. Plus - when you have more clients.",
-          ("Free", "$0", "forever", ("Up to 3 clients", "The demo client doesn't count", "No card"), "Start free"),
-          ("Plus", "Unlimited clients, «Last time», forecast in measurements.",
+          ("Free", "$0", "forever", ("Up to 3 clients", "The demo client doesn't count", "Free app for your clients", "Track a client yourself, no invite needed", "No card"), "Start free"),
+          ("Plus", "from $8.33 / mo",
            (("Yearly", "$8.33", "/ mo", "$99.99 a year", "14 days free"), ("Monthly", "$19.99", "/ mo", "", "7 days free")),
-           "Try Plus free"),
-          "The store price in your currency may differ. The app is free for your clients."),
+           "Try Plus free",
+           ("Unlimited clients", "“Last time” - last session's weight next to every set", "Forecast in measurements", "Body fat % from measurements", "Questionnaires as PDF and CSV"),
+           "Cancel anytime in the App Store or Google Play - you won't be charged before the trial ends."),
+          "The store price in your currency may differ."),
   faq=("Questions", (
        ("Does my client have to install the app?", "No. You can track a client yourself: workouts, food and measurements live in your client card. If they install it, they log everything themselves, for free."),
        ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
@@ -175,6 +183,8 @@ T = {
        ("What if something is unclear?", "Email us at support@stable-fit.com - a real person answers."))),
   final="Your next working day - already in StableFit",
   qr=("StableFit QR code in the App Store", "StableFit QR code on Google Play"),
+  qrhint="Point your phone camera - the store opens",
+  support=("Questions?", None, None),
   foot=("For clients", "Blog", "Support", "Privacy policy", "Terms of use", "Language"),
  ),
  "pl": dict(
@@ -232,11 +242,13 @@ T = {
          (("Pobierz StableFit", "iPhone lub Android."), ("Otwórz klienta demo", "Krótki przewodnik pokaże, co gdzie jest."),
           ("Dodaj swojego klienta", "Wyślij zaproszenie albo prowadź go sam."))),
   prices=("Zacznij za darmo. Plus - gdy klientów będzie więcej.",
-          ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Klient demo się nie liczy", "Bez karty"), "Zacznij za darmo"),
-          ("Plus", "Klienci bez limitu, «Ostatnio», prognoza w pomiarach.",
+          ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Klient demo się nie liczy", "Dla klienta aplikacja za darmo", "Możesz prowadzić klienta sam", "Bez karty"), "Zacznij za darmo"),
+          ("Plus", "od $8,33 / mies.",
            (("Rocznie", "$8,33", "/ mies.", "$99,99 za rok", "14 dni za darmo"), ("Miesięcznie", "$19,99", "/ mies.", "", "7 dni za darmo")),
-           "Wypróbuj Plus za darmo"),
-          "Cena w sklepie w twojej walucie może się różnić. Dla klienta aplikacja jest darmowa."),
+           "Wypróbuj Plus za darmo",
+           ("Klienci bez limitu", "„Ostatnio” - ciężar z poprzedniego treningu przy każdej serii", "Prognoza w pomiarach", "Procent tkanki tłuszczowej z pomiarów", "Ankiety w PDF i CSV"),
+           "Anuluj w dowolnej chwili w App Store lub Google Play - do końca okresu próbnego nic nie zostanie pobrane."),
+          "Cena w sklepie w twojej walucie może się różnić."),
   faq=("Pytania", (
        ("Czy klient musi instalować aplikację?", "Nie. Możesz prowadzić klienta sam: treningi, jedzenie i pomiary są w twojej karcie klienta. Jeśli zainstaluje - wpisuje wszystko sam, za darmo."),
        ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: $19,99 miesięcznie lub $99,99 rocznie, z okresem próbnym."),
@@ -246,6 +258,8 @@ T = {
        ("Co jeśli coś jest niejasne?", "Napisz na support@stable-fit.com - odpowiada prawdziwy człowiek."))),
   final="Twój następny dzień pracy - już w StableFit",
   qr=("Kod QR StableFit w App Store", "Kod QR StableFit w Google Play"),
+  qrhint="Skieruj aparat telefonu - otworzy się sklep",
+  support=("Pytania?", None, None),
   foot=("Dla klientów", "Blog", "Wsparcie", "Polityka prywatności", "Regulamin", "Język"),
  ),
 }
@@ -321,14 +335,14 @@ def build(lang, t):
              + "</div></div></section>")
     ph, fr, pl, pnote = t["prices"]
     SAVE = ' <span class="save">-58%</span>'  # $99.99/yr vs 12 x $19.99
-    rows = "".join(f'<div class="opt"><div class="opt-h"><span>{e(n)}{SAVE if bill else ""}</span><span class="trial">{e(tr)}</span></div>'
+    rows = "".join(f'<div class="opt{" best" if bill else ""}"><div class="opt-h"><span>{e(n)}{SAVE if bill else ""}</span><span class="trial">{e(tr)}</span></div>'
                    f'<div class="price">{p} <small>{e(per)}</small></div>{f"<p class=mute>{e(bill)}</p>" if bill else ""}</div>'
                    for n, p, per, bill, tr in pl[2])
     prices = f'''<section class="band" id="prices"><div class="wrap">
 <h2 class="center">{e(ph)}</h2>
 <div class="prices">
-<div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="link desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
-<div class="card hi"><h3>{e(pl[0])}</h3><p class="mute">{e(pl[1])}</p><div class="opts">{rows}</div><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="link desk-only" href="#download" data-place="price_plus_desk">{e(pl[3])}</a></div></div>
+<div class="card"><h3>{e(fr[0])}</h3><div class="price">{fr[1]} <small>{e(fr[2])}</small></div><ul class="ticks mute">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in fr[3])}</ul><div class="ctas price-cta"><a class="btn ghost only-ios" href="{IOS}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost only-android" href="{AND}" data-place="price_free" target="_blank" rel="noopener">{e(fr[4])}</a><a class="btn ghost desk-only" href="#download" data-place="price_free_desk">{e(fr[4])}</a></div></div>
+<div class="card hi"><h3>{e(pl[0])} <span class="from">{e(pl[1])}</span></h3><ul class="ticks">{"".join(f"<li>{CHECK}{e(x)}</li>" for x in pl[4])}</ul><div class="opts">{rows}</div><div class="ctas price-cta"><a class="btn only-ios" href="{IOS}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn only-android" href="{AND}" data-place="price_plus" target="_blank" rel="noopener">{e(pl[3])}</a><a class="btn desk-only" href="#download" data-place="price_plus_desk">{e(pl[3])}</a></div><p class="mute risk">{e(pl[5])}</p></div>
 </div>
 <p class="mute center note">{e(pnote)}</p>
 </div></section>'''
@@ -336,11 +350,20 @@ def build(lang, t):
         h = h.replace("support@stable-fit.com", '<a href="mailto:support@stable-fit.com" data-place="support_email">support@stable-fit.com</a>')
         h = h.replace("нашому Telegram-каналі", '<a href="https://t.me/stable_fit_channel" target="_blank" rel="noopener">нашому Telegram-каналі</a>')
         return h.replace("чаті ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чаті ком&#x27;юніті тренерів у Telegram</a>').replace("чат ком&#x27;юніті тренерів у Telegram", '<a href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">чат ком&#x27;юніті тренерів у Telegram</a>')
+    def support_block():  # Lucide send / mail / megaphone
+        sh, tg, ch = t["support"]
+        b = f'<div class="support"><p class="support-h">{e(sh)}</p><div class="support-btns">'
+        if tg:
+            b += f'<a class="btn ghost" href="https://t.me/stable_fit" target="_blank" rel="noopener" data-place="support_tg">{SEND}{e(tg)}</a>'
+        b += f'<a class="btn ghost" href="mailto:support@stable-fit.com" data-place="support_email">{MAIL}support@stable-fit.com</a></div>'
+        if ch:
+            b += f'<a class="support-ch" href="https://t.me/stable_fit_channel" target="_blank" rel="noopener">{e(ch)}</a>'
+        return b + "</div>"
     rv_h, rv_proof, rv_q, rv_n, rv_role, rv_alt = t["review"]
     review = (f'<section class="band reviews" id="reviews"><div class="wrap"><h2 class="center">{e(rv_h)}</h2><p class="proof center">{e(rv_proof)}</p>'
               f'<figure class="quote"><blockquote>«{e(rv_q)}»</blockquote><figcaption><img src="{A}review_roman.jpg" alt="{e(rv_alt)}" width="48" height="48" loading="lazy">'
               f'<span><b>{e(rv_n)}</b><span class="mute">{e(rv_role)} · <a href="https://www.instagram.com/roman_korostenski/" target="_blank" rel="noopener nofollow">@roman_korostenski</a></span></span></figcaption></figure>'
-              + (f'<p class="mute center support">{links(e(t["support"]))}</p>' if t.get("support") else "") + '</div></section>')
+              + support_block() + '</div></section>')
     fq_h, fq = t["faq"]
     faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
            + "".join(f"<details><summary>{e(q)}{DOWN}</summary><p>{links(e(a))}</p></details>" for q, a in fq) + "</div></div></section>")
@@ -348,6 +371,7 @@ def build(lang, t):
 <h2>{e(t["final"])}</h2>
 <p>{e(t["offer"])}.</p>
 <div class="mob-only">{store_btn("final")}</div>
+<p class="qrhint">{e(t["qrhint"])}</p>
 <div class="qr"><a href="{IOS}" data-place="qr_ios" target="_blank" rel="noopener"><img src="{A}qr-ios.jpg" alt="{e(t["qr"][0])}" width="132" height="132" loading="lazy">StableFit · App Store</a>
 <a href="{AND}" data-place="qr_android" target="_blank" rel="noopener"><img src="{A}qr-android.jpg" alt="{e(t["qr"][1])}" width="132" height="132" loading="lazy">StableFit · Google Play</a></div>
 </div></section>'''
