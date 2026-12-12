@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261212h"
+V = "20261212i"
 e = html.escape
 CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
@@ -94,7 +94,7 @@ T = {
           ("Додай свого клієнта", "Надішли запрошення або веди сам."))),
   prices=("Почни безкоштовно. Plus - коли клієнтів стане більше.",
           ("Безкоштовно", "$0", "назавжди", ("До 3 клієнтів", "Клієнту застосунок - безкоштовно", "Клієнта можна вести самому", "Без картки"), "Почати безкоштовно", "Для старту і перших клієнтів"),
-          ("Plus", ("від", "$8,33", "/ міс", "$99,99 за рік або $19,99 щомісяця · пробний період до 14 днів"),
+          ("Plus", ("від", "$8,33", "/ міс", "$99,99 за рік або $19,99 щомісяця · пробний період до 14 днів"),
            "Спробувати Plus безкоштовно",
            ("Клієнти без ліміту", "«Минулого разу» - вага з минулого тренування біля кожного підходу", "Прогноз, коли клієнт дійде до цілі", "Відсоток жиру із замірів", "Анкети в PDF і CSV"),
            "Скасуй будь-коли в App Store чи Google Play."),
@@ -170,7 +170,7 @@ T = {
           ("Add your client", "Send an invite or track them yourself."))),
   prices=("Start free. Plus - when you have more clients.",
           ("Free", "$0", "forever", ("Up to 3 clients", "Free app for your clients", "Track a client yourself, no invite needed", "No card"), "Start free", "To start with your first clients"),
-          ("Plus", ("from", "$8.33", "/ mo", "$99.99 a year or $19.99 monthly · free trial up to 14 days"),
+          ("Plus", ("from", "$8.33", "/ mo", "$99.99 a year or $19.99 monthly · free trial up to 14 days"),
            "Try Plus free",
            ("Unlimited clients", "“Last time” - last session's weight next to every set", "A forecast of when your client hits the goal", "Body fat % from measurements", "Questionnaires as PDF and CSV"),
            "Cancel anytime in the App Store or Google Play."),
@@ -246,7 +246,7 @@ T = {
           ("Dodaj swojego klienta", "Wyślij zaproszenie albo prowadź go sam."))),
   prices=("Zacznij za darmo. Plus - gdy klientów będzie więcej.",
           ("Za darmo", "$0", "na zawsze", ("Do 3 klientów", "Dla klienta aplikacja za darmo", "Możesz prowadzić klienta sam", "Bez karty"), "Zacznij za darmo", "Na start, dla pierwszych klientów"),
-          ("Plus", ("od", "$8,33", "/ mies.", "$99,99 rocznie lub $19,99 miesięcznie · okres próbny do 14 dni"),
+          ("Plus", ("od", "$8,33", "/ mies.", "$99,99 rocznie lub $19,99 miesięcznie · okres próbny do 14 dni"),
            "Wypróbuj Plus za darmo",
            ("Klienci bez limitu", "„Ostatnio” - ciężar z poprzedniego treningu przy każdej serii", "Prognoza, kiedy klient osiągnie cel", "Procent tkanki tłuszczowej z pomiarów", "Ankiety w PDF i CSV"),
            "Anuluj w dowolnej chwili w App Store lub Google Play."),
@@ -300,7 +300,7 @@ def build(lang, t):
     F = FOOT[lang]
 
     def li(b, r, p):
-        return f'<li><b>{e(b)}</b> {e(r)}{PLUS if p else ""}</li>'
+        return f'<li><b>{e(b.rstrip(":"))}</b> {e(r)}{PLUS if p else ""}</li>'  # one format: no colon after the lead
 
     def items(lst, cap=None):  # owner 12.12: lighter page - 2 points per step, the rest behind «Ще N»
         if not cap or len(lst) <= cap + 1:  # never a lonely «Ще 1»
