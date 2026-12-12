@@ -6,9 +6,9 @@ const IMG_UA = {
   builder: "v5_builder", run: "v5_run", workouts: "v2_live", live: "v2_live", overview: "v4_overview",
   survey: "v4_survey", measure: "v4_measure", cfin: "v4_cfin", cnutri: "v4_cnutri",
   finance: "v5_finance", chat: "v4_chat", chatq: "v5_chatq", home: "v5_home",
-  crun: "v2_crun", cprog: "v4_cprog", cnut: "v4_cnut", tariff: "v2_tariff",
+  crun: "v5_crun", cprog: "v4_cprog", cnut: "v4_cnut", tariff: "v2_tariff",
   cchat: "v4_cchat", cchatq: "17b_client_chat_quotes",
-  now: "v3_now", exvideo: "v5_exvideo", crest: "v3_crest", nmeals: "v3_nmeals", nstats: "v3_nstats", cmeals: "v3_cmeals",
+  now: "v3_now", exvideo: "v5_exvideo", crest: "v5_crest", nmeals: "v3_nmeals", nstats: "v3_nstats", cmeals: "v3_cmeals",
   mbody: "v3_mbody", before: "v3_before", myplan: "v3_myplan", stats: "v3_stats", exstats: "v3_exstats", tabata: "v5_tabata", addmenu: "v5_addmenu", addpick: "v5_addpick", addsets: "v5_addsets", addset: "v5_addset", adddone: "v5_adddone",
   chatmedia: "v4_chatmedia", cnorm: "v4_cnorm", mremind: "v4_mremind", premind: "v4_premind", newsurvey: "v4_newsurvey",
 };
