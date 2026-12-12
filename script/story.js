@@ -2,14 +2,14 @@
 // Built pages: scripts/build-story.py. Screens: assets/story (UA site = app in UA, EN/PL = app in EN).
 {
 const IMG_UA = {
-  digest: "v2_digest", clients: "v4_clients", newclient: "v4_newclient", lib: "v2_lib", newex: "v2_newex",
-  builder: "v2_builder", run: "04_coach_workout_run", workouts: "v2_live", live: "v2_live", overview: "v4_overview",
+  digest: "v2_digest", clients: "v4_clients", newclient: "v4_newclient", lib: "v5_lib", newex: "v2_newex",
+  builder: "v5_builder", run: "v5_run", workouts: "v2_live", live: "v2_live", overview: "v4_overview",
   survey: "v4_survey", measure: "v4_measure", cfin: "v4_cfin", cnutri: "v4_cnutri",
-  finance: "v2_finance", chat: "v4_chat", chatq: "v2_chatq", home: "13_client_home",
+  finance: "v5_finance", chat: "v4_chat", chatq: "v5_chatq", home: "v5_home",
   crun: "v2_crun", cprog: "v4_cprog", cnut: "v4_cnut", tariff: "v2_tariff",
   cchat: "v4_cchat", cchatq: "17b_client_chat_quotes",
-  now: "v3_now", exvideo: "v3_exvideo", crest: "v3_crest", nmeals: "v3_nmeals", nstats: "v3_nstats", cmeals: "v3_cmeals",
-  mbody: "v3_mbody", before: "v3_before", myplan: "v3_myplan", stats: "v3_stats", exstats: "v3_exstats", tabata: "v3_tabata", addmenu: "v3_addmenu", addpick: "v3_addpick", addsets: "v3_addsets", addset: "v3_addset", adddone: "v3_adddone",
+  now: "v3_now", exvideo: "v5_exvideo", crest: "v3_crest", nmeals: "v3_nmeals", nstats: "v3_nstats", cmeals: "v3_cmeals",
+  mbody: "v3_mbody", before: "v3_before", myplan: "v3_myplan", stats: "v3_stats", exstats: "v3_exstats", tabata: "v5_tabata", addmenu: "v5_addmenu", addpick: "v5_addpick", addsets: "v5_addsets", addset: "v5_addset", adddone: "v5_adddone",
   chatmedia: "v4_chatmedia", cnorm: "v4_cnorm", mremind: "v4_mremind", premind: "v4_premind", newsurvey: "v4_newsurvey",
 };
 // EN/PL pages: the app fully in English (owner 07.12); no EN shot for the exercise video (UA subtitles) and survey
