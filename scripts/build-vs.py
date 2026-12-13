@@ -218,14 +218,18 @@ ART_SRC = ROOT / "content" / "articles"
 ARTICLES = {
     "pricing": ("ua", "en", "pl"),
     "free-app-for-personal-trainers": ("ua", "en", "pl"),
-    "personal-training-prices": ("ua",),
-    "how-much-personal-trainers-earn": ("ua",),
+    "personal-training-prices": ("ua", "en", "pl"),
+    "how-much-personal-trainers-earn": ("ua", "en", "pl"),
     "best-apps-for-personal-trainers-2026": ("ua", "en", "pl"),
     "fop-for-personal-trainer": ("ua",),  # package 2
     "client-payments-for-trainers": ("ua", "en", "pl"),
     "personal-trainer-client-tracking-template": ("ua", "en", "pl"),
-    "client-intake-form-for-personal-trainers": ("ua",),
-    "gym-vs-online-personal-training": ("ua",),  # package 3
+    "client-intake-form-for-personal-trainers": ("ua", "en", "pl"),
+    "gym-vs-online-personal-training": ("ua", "en", "pl"),  # package 3-4
+    "how-to-become-a-personal-trainer": ("ua",),
+    "how-to-write-a-workout-program-for-clients": ("ua",),
+    "how-to-get-personal-training-clients": ("ua",),
+    "trainer-during-blackouts": ("ua",),
 }
 FAQ_H = ("Часті питання", "FAQ", "Najczęstsze pytania")
 DIR = {"ua": "", "en": "en/", "pl": "pl/"}
@@ -240,6 +244,12 @@ def date_label(iso, lang):
     y, m, d = iso.split("-")
     mon = MONTHS[lang].split()[int(m) - 1]
     return f"{mon} {int(d)}, {y}" if lang == "en" else f"{int(d)} {mon} {y}"
+
+
+def cover(a):
+    """Article cover from the og-images template (assets/images/blog/<slug>.<uk|en|pl>.jpg), None if not drawn."""
+    rel = f"/assets/images/blog/{a['slug']}.{HL[a['lang']]}.jpg"
+    return rel if (ROOT / rel.lstrip("/")).is_file() else None
 
 
 def article(lang, slug):
@@ -310,7 +320,9 @@ def article_page(a, langs):
     if len(alts) > 1:
         alt_links = "".join(f'\n  <link rel="alternate" hreflang="{c}" href="{u}">' for c, u in alts.items())
         alt_links += f'\n  <link rel="alternate" hreflang="x-default" href="{alts.get("uk", url)}">'
-    og = f"{ORIGIN}/assets/images/og/{'blog' if not a['page'] else 'home'}.{HL[lang]}.jpg"  # shortcut: section images until og-images draws per-article covers
+    cov = cover(a)
+    og = ORIGIN + cov if cov else f"{ORIGIN}/assets/images/og/{'blog' if not a['page'] else 'home'}.{HL[lang]}.jpg"
+    ogw, ogh = ("1024", "448") if cov else ("1200", "630")
     title = m["title"] if "StableFit" in m["title"] else m["title"] + " - StableFit"
     e = lambda s: html.escape(s, quote=True)
     graph = [{"@type": "WebPage" if a["page"] else "BlogPosting", "@id": url + "#page", "url": url, "inLanguage": HL[lang],
@@ -327,6 +339,8 @@ def article_page(a, langs):
     crumb = "" if a["page"] else f'<p class="blog-meta"><a href="/{DIR[lang]}blog/">{BLOG[lang]}</a> · <time datetime="{m["date"]}">{date_label(m["date"], lang)}</time></p>'
     content = render_article(a["body"]).replace('href="/#download"', f'href="/{DIR[lang]}#download"')
     cls = "page-doc page-vs" + ("" if a["page"] else " page-blog")
+    figure = (f'<figure class="blog-cover"><img src="{cov}" alt="{e(m.get("cover_alt", m["title"]))}" width="1024" height="448" fetchpriority="high" decoding="async"></figure>'
+              if cov and not a["page"] else "")
     return f"""<!DOCTYPE html>
 <html lang="{HL[lang]}">
 <head>
@@ -344,8 +358,8 @@ def article_page(a, langs):
   <meta property="og:title" content="{e(m['title'])}">
   <meta property="og:description" content="{e(m['description'])}">
   <meta property="og:image" content="{og}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="{ogw}">
+  <meta property="og:image:height" content="{ogh}">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="{OGL[lang]}">
   <meta name="twitter:card" content="summary_large_image">
@@ -369,6 +383,7 @@ def article_page(a, langs):
         <header class="doc-hero">
           <h1 id="doc-main-title" class="doc-title">{inline(m['title'])}</h1>
           {crumb}
+          {figure}
         </header>
         <div class="doc-content">
           {content}
@@ -407,7 +422,9 @@ def blog_cards(lang):
     cards = []
     for a in sorted((x for x in all_articles() if x["lang"] == lang and not x["page"]), key=lambda x: x["meta"]["date"], reverse=True):
         m = a["meta"]
-        cards.append(f'<a class="blog-index-card" href="{a["path"]}" data-md><span class="blog-index-card-body">'
+        cov = cover(a)
+        media = (f'<span class="blog-index-card-media"><img class="blog-index-card-cover" src="{cov}" alt="" width="1024" height="448" loading="lazy" decoding="async"></span>' if cov else "")
+        cards.append(f'<a class="blog-index-card{" blog-index-card--image" if cov else ""}" href="{a["path"]}" data-md>{media}<span class="blog-index-card-body">'
                      f'<h2 class="blog-index-card-title">{html.escape(m["title"])}</h2><p class="blog-index-card-lead">{html.escape(m["description"])}</p>'
                      f'<span class="blog-index-card-foot"><time class="blog-index-card-meta" datetime="{m["date"]}">{date_label(m["date"], lang)}</time>'
                      f'<span class="blog-index-card-action"><span>{READ[lang]}</span></span></span></span></a>')
@@ -442,7 +459,7 @@ def build_articles():
         f.write_text(re.sub(r'<a href="(/[^"#?]*)[^"]*">(.*?)</a>', lambda m: m.group(0) if live(m.group(1)) else m.group(2), f.read_text()))
     for lang in ("ua", "en", "pl"):
         f = ROOT / DIR[lang] / "blog" / "index.html"
-        h = re.sub(r'<a class="blog-index-card" href="[^"]*" data-md>.*?</a>\n\s*', "", f.read_text(), flags=re.S)
+        h = re.sub(r'<a class="blog-index-card[^"]*" href="[^"]*" data-md>.*?</a>\n\s*', "", f.read_text(), flags=re.S)
         h = re.sub(r'\s*<section class="vs-block" data-vsblock>.*?</section>', "", h, flags=re.S)
         h = h.replace('<div class="blog-index-list">', vs_block(lang) + '\n          <div class="blog-index-list">', 1)
         first = h.find("<a\n", h.find("blog-index-card") - 300)

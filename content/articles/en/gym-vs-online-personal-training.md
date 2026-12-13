@@ -65,7 +65,7 @@ Taxes depend on your state or country. In the US, a self-employed trainer pays s
 | Who owns the client | the gym | you |
 | Online clients on the side | check your contract | your call |
 
-Employment is the safer start: clients walk in, pay is steady, insurance and equipment are usually covered. Self-employment pays more per session once your schedule is full, and the clients are yours if you move. Before you sign with any gym, ask: the exact split in writing, who takes payment, whether you can bring your own clients, and whether you can coach clients online at the same time.
+Employment is the safer start: clients walk in, pay is steady, and the gym often covers insurance and equipment. Self-employment can pay more per session once your schedule is full, and the clients are yours if you move. Before you sign with any gym, ask: the exact split in writing, who takes payment, whether you can bring your own clients, and whether you can coach clients online at the same time.
 
 ## Time: what fills your day
 

@@ -1,6 +1,6 @@
 ---
 title: "Trener na siłowni czy online: co się bardziej opłaca"
-description: "Trener na siłowni czy online: porównanie pracy w klubie, prowadzenia podopiecznych online i modelu hybrydowego - pieniądze, czas, ryzyka, tabela i przykład."
+description: "Trener na siłowni czy online: porównanie pracy w klubie, prowadzenia podopiecznych online i modelu hybrydowego: pieniądze, czas, ryzyka, tabela i przykład."
 date: 2026-12-13
 lang: pl
 slug: gym-vs-online-personal-training
@@ -26,7 +26,7 @@ Poniżej: jak wyglądają pieniądze, czas i ryzyka w każdym modelu, przykład 
 
 Dochód na siłowni liczysz prosto: liczba treningów w miesiącu × stawka - część dla klubu albo opłata za wejście - ZUS i podatek.
 
-Ile zabiera klub? Według zestawienia Freenance z 2026 roku trener zatrudniony w klubie dostaje zwykle 25-40 zł za godzinę dyżuru i 30-50% od sprzedanych pakietów treningów, a klub zostawia sobie 50-70% stawki. Trener na własny rachunek płaci klubowi prowizję albo "kilkaset zł miesięcznie" za wejście, a sam bierze zwykle 120-250 zł za trening ([Freenance](https://freenance.io/zarobki/zarobki-trenera-personalnego-2026/), 2026, dane bez podanego źródła, traktuj je jako orientacyjne). Kluby nie publikują cenników dla trenerów zewnętrznych, więc o warunki trzeba zapytać kierownika.
+Ile zabiera klub? Według zestawienia Freenance z 2026 roku trener zatrudniony w klubie dostaje zwykle 25-40 zł za godzinę dyżuru i 30-50% od sprzedanych pakietów treningów, a klub zostawia sobie 50-70% stawki. Trener na własny rachunek płaci klubowi prowizję albo "kilkaset zł miesięcznie" za wejście, a sam bierze zwykle 120-250 zł za trening ([Freenance](https://freenance.io/zarobki/zarobki-trenera-personalnego-2026/), 2026, dane bez podanego źródła, traktuj je jako orientacyjne). Nie znaleźliśmy publicznych cenników dla trenerów zewnętrznych, więc o warunki trzeba zapytać kierownika klubu.
 
 Twardy limit to twoje godziny. Pięć treningów dziennie przez pięć dni w tygodniu to około 100 treningów w miesiącu, a więcej większość trenerów nie poprowadzi bez straty na jakości. Na siłowni dochód rośnie więc tylko na dwa sposoby: wyższa stawka albo kilku podopiecznych w tej samej godzinie.
 
@@ -52,7 +52,7 @@ To przykład, nie średnia rynkowa: wstaw swoją stawkę, opłatę dla klubu i l
 
 ZUS i podatek zależą od formy: przy JDG wybierasz ryczałt, skalę albo podatek liniowy, a składki ZUS zmieniają się co roku. Policz to z księgowym na swoich liczbach, zanim porównasz modele.
 
-## Praca w klubie fitness: warunki, o które trzeba zapytać
+## Praca w klubie fitness czy na własny rachunek: warunki
 
 | | Praca w klubie | Własny rachunek na siłowni |
 |---|---|---|
@@ -63,7 +63,7 @@ ZUS i podatek zależą od formy: przy JDG wybierasz ryczałt, skalę albo podate
 | Czyj jest klient | klubu | twój |
 | Podopieczni online obok | sprawdź umowę | twoja decyzja |
 
-Praca w klubie to bezpieczniejszy start: klienci przychodzą sami, część dochodu jest stała. Własny rachunek daje więcej z jednego treningu, gdy grafik jest pełny, a klienci zostają z tobą, jeśli zmienisz klub. Zanim podpiszesz umowę, ustal na piśmie: formę umowy, stawkę i prowizję, kto przyjmuje płatności od klientów, czy możesz przyprowadzać swoich podopiecznych i czy możesz równolegle prowadzić ich online.
+Praca w klubie to bezpieczniejszy start: klienci przychodzą sami, część dochodu jest stała. Własny rachunek może dać więcej z jednego treningu, gdy grafik jest pełny, a klienci zostają z tobą, jeśli zmienisz klub. Zanim podpiszesz umowę, ustal na piśmie: formę umowy, stawkę i prowizję, kto przyjmuje płatności od klientów, czy możesz przyprowadzać swoich podopiecznych i czy możesz równolegle prowadzić ich online.
 
 ## Czas: co zjada dzień
 
