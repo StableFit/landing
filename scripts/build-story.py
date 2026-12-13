@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214b"
+V = "20261214c"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -386,6 +386,20 @@ def related_block(lang, d, slug):
     return f'<aside class="related" data-related><h2>{h2}</h2><ul>{"".join(items)}</ul><p>{line.format(link)}</p></aside>'
 
 
+OGL = {"ua": "uk", "en": "en", "pl": "pl"}  # og images per language (SEO 13.12, docs/marketing/seo/og)
+OG_BLOG_ALT = {"ua": "Блог StableFit", "en": "StableFit blog", "pl": "Blog StableFit"}
+
+
+def og_blog(h, lang):
+    """Blog index: its own og image per language (the hand-written UA source and the generated EN/PL)."""
+    img = f"{ORIGIN}/assets/images/og/blog.{OGL[lang]}.jpg"
+    h = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), h)
+    h = h.replace('<meta property="og:image:type" content="image/png">', '<meta property="og:image:type" content="image/jpeg">')
+    h = re.sub(r'\s*<meta property="og:image:alt" content="[^"]*">', "", h)
+    return h.replace('<meta property="og:image:type" content="image/jpeg">',
+                     f'<meta property="og:image:type" content="image/jpeg">\n  <meta property="og:image:alt" content="{OG_BLOG_ALT[lang]}">', 1)
+
+
 def restyle_pages():
     """owner 13.12: every other page (support, legal, blog, for-clients, get, 404; UA sources and the EN/PL that
     build-en-pages.py makes from them) gets the main page's header and footer, glow and snow. Idempotent:
@@ -420,6 +434,8 @@ def restyle_pages():
         h = re.sub(r'\s*<script src="/script/winter\.js[^"]*" defer></script>', "", h)
         h = re.sub(r'/script/main\.js\?v=[0-9a-z]+', f"/script/main.js?v={V}", h)  # main.js skips the hreflang links now
         h = h.replace("</body>", f'  <script src="/script/winter.js?v={V}" defer></script>\n</body>', 1)
+        if base == "blog/":
+            h = og_blog(h, lang)
         m = re.fullmatch(r"blog/([\w-]+)/", base)
         if m:
             h = re.sub(r'\s*<aside class="related" data-related>.*?</aside>', "", h, flags=re.S)
@@ -585,8 +601,9 @@ def build(lang, t):
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="StableFit"><meta property="og:url" content="{t["page_url"]}">
 <meta property="og:title" content="{e(t["title"])}"><meta property="og:description" content="{e(t["desc"])}"><meta property="og:locale" content="{t["og"]}">
-<meta property="og:image" content="{ORIGIN}/assets/images/preview-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ORIGIN}/assets/images/preview-og.png">
+<meta property="og:image" content="{ORIGIN}/assets/images/og/home.{OGL[lang]}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{e("StableFit: " + re.sub("&nbsp;", " ", t["hero"][1]))}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ORIGIN}/assets/images/og/home.{OGL[lang]}.jpg">
 <link rel="canonical" href="{t["page_url"]}">{alt}
 <link rel="icon" href="{up}assets/favicon/favicon.ico" type="image/x-icon"><link rel="apple-touch-icon" sizes="180x180" href="{up}assets/favicon/apple-touch-icon.png">
 <meta name="apple-itunes-app" content="app-id=6755842178">
