@@ -3,21 +3,21 @@
 - **Slug:** `/en/vs/truecoach/`
 - **hreflang:** uk `/vs/truecoach/`, en `/en/vs/truecoach/`, pl `/pl/vs/truecoach/`, x-default = en
 - **Title (≤60):** `TrueCoach Alternative with a Free Plan - StableFit`
-- **Description (≤155):** `Looking for a TrueCoach alternative? StableFit is free for up to 3 clients and $19.99/mo for unlimited, with nutrition logging built in. Checked Dec 2026.`
+- **Description (≤155):** `TrueCoach alternative with a free plan: StableFit is free for up to 3 clients, then from $8.33/mo billed yearly, food logging built in. Dec 2026.`
 - **Primary query:** truecoach alternative · also: stablefit vs truecoach, free truecoach alternative, apps like truecoach
 
 ---
 
 ## H1: StableFit vs TrueCoach: an alternative with a free plan for solo trainers
 
-**Short answer.** StableFit fits a solo personal trainer who wants to start free (up to 3 clients, no card) and keep one price as the client list grows: $19.99 a month for unlimited clients, with food logging by photo, barcode or voice inside the app. TrueCoach fits trainers who want a web app, card payments through Stripe in the US, UK, Canada or Australia, a large video library and MyFitnessPal for nutrition, and are fine paying by client tier.
+**Short answer.** StableFit fits a solo personal trainer who wants to start free (up to 3 clients, no card) and keep one price as the client list grows: from $8.33 a month (billed yearly at $99.99) for unlimited clients, with food logging by photo, barcode or voice inside the app. TrueCoach fits trainers who want a web app, card payments through Stripe in the US, UK, Canada or Australia, a large video library and MyFitnessPal for nutrition, and are fine paying by client tier.
 
 ## At a glance
 
 | | StableFit | TrueCoach |
 |---|---|---|
 | Free plan | Up to 3 clients, forever, no card | Not listed on their pricing page |
-| Paid price | Plus: $19.99 / mo or $99.99 / yr, unlimited clients | Starter $26.34 / mo (up to 5 active clients), Standard $57.99 (up to 20), Pro $136.99 (up to 50); over 50 on request |
+| Paid price | Plus: $19.99 / mo or $99.99 / yr (from $8.33 / mo), unlimited clients | Starter $26.34 / mo (up to 5 active clients), Standard $57.99 (up to 20), Pro $136.99 (up to 50); over 50 on request |
 | Free trial | Up to 14 days of Plus | 14 days, no card |
 | Client app | Free, iOS + Android; optional (you can track a client yourself) | Free, iOS, Android and web |
 | Web app | No, mobile only | Yes |
@@ -38,7 +38,7 @@ Checked 13 Dec 2026 on the vendors' public pages: [truecoach.co/pricing](https:/
 
 TrueCoach has no free plan on its pricing page: there is a 14-day trial, then Starter at $26.34 a month for up to 5 active clients, $57.99 for up to 20 and $136.99 for up to 50.
 
-StableFit is free for up to 3 clients with no time limit. When you need more, Plus is $19.99 a month or $99.99 a year, and the number of clients doesn't change the price. For a trainer with 15 clients, that is the difference between a tier upgrade and the same bill.
+StableFit is free for up to 3 clients with no time limit. When you need more, Plus is from $8.33 a month (billed yearly at $99.99) or $19.99 month to month, and the number of clients doesn't change the price. For a trainer with 15 clients, that is the difference between a tier upgrade and the same bill.
 
 ### 2. Nutrition inside the app
 
@@ -74,7 +74,7 @@ For a solo personal trainer who works from the phone, yes: programs, nutrition l
 Its pricing page lists a 14-day free trial and paid plans from $26.34 a month; a free plan is not listed. StableFit is free forever for up to 3 clients.
 
 **How much does StableFit cost compared with TrueCoach?**
-StableFit Plus is $19.99 a month or $99.99 a year for unlimited clients. TrueCoach lists $26.34 a month for up to 5 active clients, $57.99 for up to 20 and $136.99 for up to 50.
+StableFit Plus is from $8.33 a month (billed yearly at $99.99) or $19.99 month to month for unlimited clients. TrueCoach lists $26.34 a month for up to 5 active clients, $57.99 for up to 20 and $136.99 for up to 50.
 
 **Can clients log food without MyFitnessPal?**
 In StableFit, yes: clients log meals by photo, barcode or voice right in the StableFit client app, against the targets you set.
@@ -103,7 +103,7 @@ Small print: *TrueCoach is a trademark of its owner. StableFit is not affiliated
       "@id": "https://stable-fit.com/en/vs/truecoach/#webpage",
       "url": "https://stable-fit.com/en/vs/truecoach/",
       "name": "TrueCoach Alternative with a Free Plan - StableFit",
-      "description": "Looking for a TrueCoach alternative? StableFit is free for up to 3 clients and $19.99/mo for unlimited, with nutrition logging built in. Checked Dec 2026.",
+      "description": "TrueCoach alternative with a free plan: StableFit is free for up to 3 clients, then from $8.33/mo billed yearly, food logging built in. Dec 2026.",
       "inLanguage": "en",
       "dateModified": "2026-12-13",
       "isPartOf": { "@id": "https://stable-fit.com/#website" },
@@ -128,7 +128,7 @@ Small print: *TrueCoach is a trademark of its owner. StableFit is not affiliated
       "mainEntity": [
         { "@type": "Question", "name": "Is StableFit a good TrueCoach alternative?", "acceptedAnswer": { "@type": "Answer", "text": "For a solo personal trainer who works from the phone, yes: programs, nutrition logging, progress, chat and payment tracking in one app, free for up to 3 clients. If you need a web app or built-in card payments, TrueCoach has them and StableFit does not." } },
         { "@type": "Question", "name": "Does TrueCoach have a free plan?", "acceptedAnswer": { "@type": "Answer", "text": "Its pricing page lists a 14-day free trial and paid plans from $26.34 a month; a free plan is not listed. StableFit is free forever for up to 3 clients." } },
-        { "@type": "Question", "name": "How much does StableFit cost compared with TrueCoach?", "acceptedAnswer": { "@type": "Answer", "text": "StableFit Plus is $19.99 a month or $99.99 a year for unlimited clients. TrueCoach lists $26.34 a month for up to 5 active clients, $57.99 for up to 20 and $136.99 for up to 50." } },
+        { "@type": "Question", "name": "How much does StableFit cost compared with TrueCoach?", "acceptedAnswer": { "@type": "Answer", "text": "StableFit Plus is from $8.33 a month (billed yearly at $99.99) or $19.99 month to month for unlimited clients. TrueCoach lists $26.34 a month for up to 5 active clients, $57.99 for up to 20 and $136.99 for up to 50." } },
         { "@type": "Question", "name": "Can clients log food without MyFitnessPal?", "acceptedAnswer": { "@type": "Answer", "text": "In StableFit, yes: clients log meals by photo, barcode or voice right in the StableFit client app, against the targets you set." } },
         { "@type": "Question", "name": "Do my clients pay for the app?", "acceptedAnswer": { "@type": "Answer", "text": "No. The client app is free in both. In StableFit it is also optional: you can track a client yourself." } }
       ]
