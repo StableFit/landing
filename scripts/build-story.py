@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214u"
+V = "20261214w"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -441,6 +441,12 @@ def site_footer(lang, up, d, switch, cls=""):
 FB_DOMAIN_VERIFICATION = ""  # Meta Business > Brand safety > Domains > meta-tag content; owner gives it. Empty = no tag.
 
 
+# Owner 13.12 (Xiaomi, Android 13): Chrome "Desktop site" switched on for all sites reports a 980px viewport and the
+# phone gets the desktop layout. A touch screen narrower than 900 with a 900+ viewport is that case: ask for the real width.
+VPFIX = ('<script data-vpfix>(function(){var s=screen.width;if(navigator.maxTouchPoints>0&&s<900&&innerWidth>=900){'
+         'var m=document.querySelector("meta[name=viewport]");if(m)m.setAttribute("content","width="+s+",initial-scale=1,viewport-fit=cover")}})()</script>')
+
+
 SITE_SKIP = {"index.html", "en/index.html", "pl/index.html", "ru/index.html"}  # the story pages build their own frame
 
 
@@ -527,6 +533,8 @@ def restyle_pages():
         h = ftr.sub(lambda m: site_footer(lang, "/", d, switch, ' class="site"'), h, count=1)
         h = re.sub(r'<html([^>]*?)(?: class="winter")?>', lambda m: f'<html{m.group(1)}{" class=" + chr(34) + "winter" + chr(34) if WINTER else ""}>', h, count=1)
         h = re.sub(r'\s*<link rel="stylesheet" href="/style/site\.css[^"]*">', "", h)
+        h = re.sub(r'<script data-vpfix>.*?</script>', "", h)
+        h = re.sub(r'(<meta name="viewport"[^>]*>)', lambda m: m.group(1) + VPFIX, h, count=1)
         h = h.replace("</head>", f'  <link rel="stylesheet" href="/style/site.css?v={V}">\n</head>', 1)
         h = re.sub(r'\s*<script src="/script/winter\.js[^"]*" defer></script>', "", h)
         h = re.sub(r'/script/main\.js\?v=[0-9a-z]+', f"/script/main.js?v={V}", h)  # main.js skips the hreflang links now
@@ -703,7 +711,7 @@ def build(lang, t):
 <html lang="{t["html_lang"]}" data-assets="{A}"{" class=winter" if WINTER else ""}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{VPFIX}
 <meta name="theme-color" content="#0A0A0A"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">{fb_verify}
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
