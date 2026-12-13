@@ -8,7 +8,7 @@ cover_alt: "A table of 2026 personal training rates per session and per month ne
 keyword: "how much to charge for personal training"
 ---
 
-How much to charge for personal training in 2026 depends on your market, but the public numbers cluster tightly: in the US, most one-on-one sessions sell for $50-100 (NASM members report $61 an hour on average), in the UK £30-65 per session, and online coaching runs about $100-500 a month. The rate you should charge comes from a simple sum: the income you want plus your costs, divided by the sessions clients actually pay for. Below are the 2026 benchmarks with their sources, the formula with two worked examples, and how to price online coaching and packages.
+How much to charge for personal training in 2026 depends on your market, but the public numbers give you a clear range: in the US, most one-on-one sessions sell for $50-100 (NASM members report $61 an hour on average), in the UK £30-65 per session, and online coaching runs about $100-500 a month. The rate you should charge comes from a simple sum: the income you want plus your costs, divided by the sessions clients actually pay for. Below are the 2026 benchmarks with their sources, the formula with two worked examples, and how to price online coaching and packages.
 
 ## 2026 personal training rates at a glance
 
@@ -69,7 +69,7 @@ How much trainers end up taking home in each model is covered in [how much perso
 
 ## How much to charge for online personal training
 
-Online coaching is priced by the month, not by the hour. Clients get a program on their phone, form checks from video, messaging and plan changes. The published tiers look like this (Trainerize estimates, March 2026):
+Online personal training usually sells for $100-500 a month in 2026, priced by the month, not by the hour. Clients get a program on their phone, form checks from video, messaging and plan changes. The published tiers look like this (Trainerize estimates, March 2026):
 
 | Level of support | What the client gets | Typical monthly price |
 |---|---|---|
@@ -77,15 +77,15 @@ Online coaching is priced by the month, not by the hour. Clients get a program o
 | Mid-touch | custom program, check-ins every two weeks | $150-250 |
 | High-touch | fully custom training, nutrition and habit coaching | $300-500+ |
 
-Real UK price pages collected by Origym (updated November 27, 2026) fall in the same band: £180 a month for 4 sessions at one coach, £247-342 a month at another. Kickoff, a US remote-coaching service, charges $95 a month for a matched certified trainer, which shows where the budget end sits.
+Real UK price pages collected by Origym (updated November 27, 2026) fall in the same band: £180 a month for 4 sessions at one coach, £247-342 a month at another. Kickoff, a US remote-coaching service, listed $95 a month for a matched certified trainer in a 2023 article, which gives you an idea of the budget end.
 
 The same formula works online, with one change: divide by clients, not sessions. Decide how many clients you can coach well, then work out the monthly price. If you want $4,000 a month from online coaching and can handle 25 clients with weekly check-ins, that is $160 per client. If you can only handle 15 properly, it is $267. Check-ins and messages take real time, so count your hours before you add clients.
 
 ## Packages and prepayment
 
-Packages give the client a lower price per session and give you money up front and a steady calendar. A common structure:
+Packages give the client a lower price per session and give you money up front and a steady calendar. Here is an example structure at an $80 single rate:
 
-| Option | Price per session (example at a $80 single rate) | Discount |
+| Option | Price per session | Discount |
 |---|---|---|
 | Single session | $80 | - |
 | 10 sessions | $72 | 10% |
@@ -93,7 +93,7 @@ Packages give the client a lower price per session and give you money up front a
 
 Rules that keep packages from turning into a loan you gave the client:
 
-- **Expiry date.** A 10-pack valid for 6 weeks keeps people coming. Without a deadline, a 10-pack stretches over a season.
+- **Expiry date.** Give every package one, for example 6 weeks for a 10-pack. Without a deadline, a 10-pack can stretch over a whole season.
 - **Cancellation rule.** For example, sessions cancelled less than 24 hours ahead count as used. Nuffield Health uses a 24-hour rule in its personal training terms. Put yours in writing before the first payment.
 - **Pay first.** The package is paid before the first session, a single session on the day or before.
 - **Sell by the session, not the hour.** A 45-minute session is still a session. If you offer 30-minute slots, price them above half your hourly rate, since setup time doesn't shrink.
@@ -114,7 +114,7 @@ Start from your costs and income goal, then compare with your local market. NASM
 
 ### Is $50 an hour good for a personal trainer?
 
-For a session price in an average US market, $50 is at the low end of the typical $50-100 range in 2026, and a common starting rate for new trainers. In a big metro it is low. Remember that a session price is not take-home pay: rent, insurance, unpaid hours and self-employment tax all come out of it.
+For a session price in an average US market, $50 is at the low end of the typical $50-100 range in 2026 and close to the $48.29 an hour that NASM's first-year trainers report. In a big metro it is low. Remember that a session price is not take-home pay: rent, insurance, unpaid hours and self-employment tax all come out of it.
 
 ### How much should I charge for online personal training?
 

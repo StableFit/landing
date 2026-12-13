@@ -220,11 +220,12 @@ ARTICLES = {
     "free-app-for-personal-trainers": ("ua", "en", "pl"),
     "personal-training-prices": ("ua",),
     "how-much-personal-trainers-earn": ("ua",),
-    "best-apps-for-personal-trainers-2026": ("ua",),
+    "best-apps-for-personal-trainers-2026": ("ua", "en", "pl"),
     "fop-for-personal-trainer": ("ua",),  # package 2
-    "client-payments-for-trainers": ("ua",),
-    "personal-trainer-client-tracking-template": ("ua",),
+    "client-payments-for-trainers": ("ua", "en", "pl"),
+    "personal-trainer-client-tracking-template": ("ua", "en", "pl"),
     "client-intake-form-for-personal-trainers": ("ua",),
+    "gym-vs-online-personal-training": ("ua",),  # package 3
 }
 FAQ_H = ("Часті питання", "FAQ", "Najczęstsze pytania")
 DIR = {"ua": "", "en": "en/", "pl": "pl/"}

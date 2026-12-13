@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="StableFit">
+  <meta name="description" content="Build a personal trainer client tracker spreadsheet in Google Sheets or Excel: 4 tabs, formulas for sessions left and monthly income, color alerts.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/">
+  <link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/personal-trainer-client-tracking-template/">
+  <link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/">
+  <link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/personal-trainer-client-tracking-template/">
+  <link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/personal-trainer-client-tracking-template/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StableFit">
+  <meta property="og:url" content="https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/">
+  <meta property="og:title" content="Personal Trainer Client Tracker Spreadsheet (Free Setup)">
+  <meta property="og:description" content="Build a personal trainer client tracker spreadsheet in Google Sheets or Excel: 4 tabs, formulas for sessions left and monthly income, color alerts.">
+  <meta property="og:image" content="https://stable-fit.com/assets/images/og/blog.en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://stable-fit.com/assets/images/og/blog.en.jpg">
+  <title>Personal Trainer Client Tracker Spreadsheet (Free Setup) - StableFit</title>
+  <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style/normalize.css">
+  <link rel="stylesheet" href="/style/style.css">
+  <link rel="stylesheet" href="/style/adaptive.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/#page", "url": "https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/", "inLanguage": "en", "headline": "Personal Trainer Client Tracker Spreadsheet (Free Setup)", "description": "Build a personal trainer client tracker spreadsheet in Google Sheets or Excel: 4 tabs, formulas for sessions left and monthly income, color alerts.", "image": "https://stable-fit.com/assets/images/og/blog.en.jpg", "isPartOf": {"@id": "https://stable-fit.com/#website"}, "publisher": {"@id": "https://stable-fit.com/#organization"}, "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "StableFit", "url": "https://stable-fit.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StableFit", "item": "https://stable-fit.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://stable-fit.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Personal Trainer Client Tracker Spreadsheet (Free Setup)", "item": "https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/"}]}, {"@type": "FAQPage", "@id": "https://stable-fit.com/en/blog/personal-trainer-client-tracking-template/#faq", "mainEntity": [{"@type": "Question", "name": "How do personal trainers keep track of clients in a spreadsheet?", "acceptedAnswer": {"@type": "Answer", "text": "Use four tabs: Clients, Sessions, Payments and Measurements. Every session and every payment is its own row, and client names come from a dropdown so they match everywhere. Count sessions left with a SUMIFS minus COUNTIFS formula instead of by hand, and log data the same day."}}, {"@type": "Question", "name": "What formula counts sessions left in a package?", "acceptedAnswer": {"@type": "Answer", "text": "In Google Sheets with the US locale: =SUMIFS(Payments!D:D,Payments!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!D:D,\"done\"). The first part adds up all sessions the client bought, the second subtracts the sessions completed. In a European locale, replace the commas with semicolons."}}, {"@type": "Question", "name": "Is Google Sheets or Excel better for a personal trainer?", "acceptedAnswer": {"@type": "Answer", "text": "For a solo trainer, Google Sheets is usually more practical: free, on your phone at the gym and in the cloud. The same formulas work in Excel, with MAXIFS and MINIFS from Excel 2019 or Microsoft 365. Excel without OneDrive is tied to one computer."}}, {"@type": "Question", "name": "How many clients can a spreadsheet handle?", "acceptedAnswer": {"@type": "Answer", "text": "About 10, if you log data the same day. Past that it still counts correctly, but more and more of your time goes to copying data from messages, and the client sees neither their program nor their progress. When the spreadsheet starts slowing you down, install the app for personal trainers and move three clients over, free and without a card. Sessions left and monthly income are counted for you. Try it free"}}]}]}</script>
+  <link rel="stylesheet" href="/style/site.css?v=20261214n">
+</head>
+<body class="page-doc page-vs page-blog">
+  <header class="top" data-site><div class="wrap"><a class="logo" href="/en/"><img class="ny" src="/assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"></a><nav><div class="lang"><a href="/blog/personal-trainer-client-tracking-template/" hreflang="uk" lang="uk">UA</a><a href="/en/blog/personal-trainer-client-tracking-template/" hreflang="en" lang="en" aria-current=page>EN</a><a href="/pl/blog/personal-trainer-client-tracking-template/" hreflang="pl" lang="pl">PL</a></div><a class="btn" href="/en/#download">Try it free</a></nav></div></header>
+
+  <main class="doc-page">
+    <div class="doc-container">
+      <article class="doc-section" aria-labelledby="doc-main-title">
+        <header class="doc-hero">
+          <h1 id="doc-main-title" class="doc-title">Personal Trainer Client Tracker Spreadsheet (Free Setup)</h1>
+          <p class="blog-meta"><a href="/en/blog/">Blog</a> · <time datetime="2026-12-13">December 13, 2026</time></p>
+        </header>
+        <div class="doc-content">
+          <p>A personal trainer client tracker spreadsheet needs four tabs: Clients, Sessions, Payments and Measurements. You log every session and every payment as a new row, and formulas work out how many sessions are left in each package, what you earned this month and who hasn't been in for a while. Below is the layout of each tab, formulas you can paste into Google Sheets or Excel, and an honest look at where a spreadsheet stops working.</p>
+          <p>It is built for a solo trainer with a handful of clients, in the gym or online, and takes one evening in free Google Sheets or in Excel.</p>
+          <h2>The layout: 4 tabs</h2>
+          <p>Rule one: one event, one row. You ran a session - new row in Sessions. A client paid - new row in Payments. Don't type totals into the client's row by hand. Let the formulas count, and the file won't drift out of sync after a month.</p>
+          <p>Rule two: a client's name is spelled the same way everywhere. "Sarah K." and "Sara K." are two different people to a formula. So in Sessions, Payments and Measurements, make the Client column a dropdown: <b>Data → Data validation</b>, add a rule "Dropdown (from a range)" and point it at <code>Clients!A2:A</code>.</p>
+          <h3>Clients tab</h3>
+          <p>One row per client. Columns G and H are formulas, you fill in the rest.</p>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><th scope="row">1</th><td>Name</td><td>Contact</td><td>Goal</td><td>Start</td><td>Format</td><td>Status</td><td>Sessions left</td><td>Last session</td></tr><tr><th scope="row">2</th><td>Sarah K.</td><td>@sarah_k</td><td>lose 10 lb, get stronger</td><td>9/1/2026</td><td>gym</td><td>active</td><td>formula</td><td>formula</td></tr><tr><th scope="row">3</th><td>Mike D.</td><td>(555) 014-…</td><td>first half marathon</td><td>10/15/2026</td><td>online</td><td>active</td><td>formula</td><td>formula</td></tr></tbody></table></div>
+          <p>Make Format and Status dropdowns too: gym / online / hybrid and active / paused / left. The color alerts below use them.</p>
+          <h3>Sessions tab</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Date</td><td>Client</td><td>Program</td><td>Status</td></tr><tr><th scope="row">2</th><td>12/2/2026</td><td>Sarah K.</td><td>Legs + core, week 3</td><td>done</td></tr><tr><th scope="row">3</th><td>12/3/2026</td><td>Mike D.</td><td>Run, intervals</td><td>no-show</td></tr></tbody></table></div>
+          <p>Status is a dropdown: done / no-show / canceled. Program is a short name or a link to a separate tab or doc with the exercises. Keep sets and weights out of this tab: a row per set turns the file into thousands of rows within weeks.</p>
+          <h3>Payments tab</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td>Date</td><td>Client</td><td>Amount, $</td><td>Package, sessions</td><td>Sessions left</td></tr><tr><th scope="row">2</th><td>12/1/2026</td><td>Sarah K.</td><td>600</td><td>10</td><td>formula</td></tr><tr><th scope="row">3</th><td>12/5/2026</td><td>Mike D.</td><td>280</td><td>4</td><td>formula</td></tr></tbody></table></div>
+          <p>Amount and package size are plain numbers, no "$" or "sessions" typed into the cell, or the formulas will skip them. Use the currency format instead. The prices here are made up, put in your own.</p>
+          <h3>Measurements tab</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><th scope="row">1</th><td>Date</td><td>Client</td><td>Weight, lb</td><td>Waist, in</td><td>Hips, in</td><td>Chest, in</td><td>Weight change</td></tr><tr><th scope="row">2</th><td>9/1/2026</td><td>Sarah K.</td><td>151.0</td><td>29.0</td><td>40.0</td><td>36.0</td><td>formula</td></tr><tr><th scope="row">3</th><td>12/1/2026</td><td>Sarah K.</td><td>145.5</td><td>28.0</td><td>38.5</td><td>35.5</td><td>formula</td></tr></tbody></table></div>
+          <h2>Formulas: sessions left, monthly income, last session</h2>
+          <p>These formulas use the US locale: commas between arguments and a dot for decimals. If your sheet uses a European locale (<b>File → Settings → Locale</b>), replace <code>,</code> with <code>;</code>. Function names below are the same in Google Sheets and in English Excel.</p>
+          <h3>Sessions left in a package (SUMIFS and COUNTIFS)</h3>
+          <p>In Clients, cell G2:</p>
+          <pre><code>=SUMIFS(Payments!D:D,Payments!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!D:D,"done")</code></pre>
+          <p>SUMIFS adds up every session this client has bought in Payments. COUNTIFS counts the sessions marked "done". The difference is what's left. When a client buys a second package, nothing resets: you just add another row in Payments.</p>
+          <p>If a no-show without notice counts as a used session in your policy, subtract those too:</p>
+          <pre><code>=SUMIFS(Payments!D:D,Payments!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!D:D,"done")-COUNTIFS(Sessions!B:B,A2,Sessions!D:D,"no-show")</code></pre>
+          <p>Drag the formula down for every client. In Payments, cell E2, use the same formula with <code>B2</code> instead of <code>A2</code>, so you see the balance next to each payment.</p>
+          <p>A negative number means the client is training on credit.</p>
+          <h3>Last session (MAXIFS)</h3>
+          <p>In Clients, cell H2:</p>
+          <pre><code>=MAXIFS(Sessions!A:A,Sessions!B:B,A2,Sessions!D:D,"done")</code></pre>
+          <p>Set column H to <b>Format → Number → Date</b>. If there are no sessions yet, the formula returns zero and the cell shows 12/30/1899. That's expected.</p>
+          <h3>Income this month (SUMIFS with dates)</h3>
+          <p>In a spare cell, for example G1 in Payments:</p>
+          <pre><code>=SUMIFS(C:C,A:A,"&gt;="&amp;EOMONTH(TODAY(),-1)+1,A:A,"&lt;="&amp;EOMONTH(TODAY(),0))</code></pre>
+          <p><code>EOMONTH(TODAY(),-1)+1</code> is the first day of the current month, <code>EOMONTH(TODAY(),0)</code> is the last. On the 1st you don't change anything, the month rolls over by itself.</p>
+          <p>To check any month, type its first day in G2 (for example 11/1/2026) and put this in G3:</p>
+          <pre><code>=SUMIFS(C:C,A:A,"&gt;="&amp;G2,A:A,"&lt;"&amp;EDATE(G2,1))</code></pre>
+          <p>The date in column A has to be a real date, not text. Quick check: a date sits on the right edge of the cell. If it hugs the left edge, it's text and the formula will skip it.</p>
+          <h3>Weight change from the start (MINIFS)</h3>
+          <p>In Measurements, cell G2:</p>
+          <pre><code>=C2-SUMIFS(C:C,B:B,B2,A:A,MINIFS(A:A,B:B,B2))</code></pre>
+          <p>MINIFS finds the date of this client's first measurement, SUMIFS takes the weight from that date. The result is something like -5.5 lb or +2 lb from the start. For waist or hips, swap C for D or E. The formula assumes one measurement per client on the first day.</p>
+          <h2>Conditional formatting: "package running out" and "haven't seen them"</h2>
+          <p>In Clients, select <code>A2:H</code>, open <b>Format → Conditional formatting</b>, and under "Format rules" pick <b>Custom formula is</b>.</p>
+          <div class="vs-table vs-table--3" tabindex="0"><table><thead><tr><th>Rule</th><th>Formula</th><th>Color</th></tr></thead><tbody><tr><th scope="row">Package running out (2 sessions or fewer)</th><td><code>=AND($A2&lt;&gt;"",$G2&lt;=2)</code></td><td>yellow</td></tr><tr><th scope="row">Haven't seen them (more than 10 days)</th><td><code>=AND($A2&lt;&gt;"",$F2="active",TODAY()-$H2&gt;10)</code></td><td>red</td></tr></tbody></table></div>
+          <p><code>$A2&lt;&gt;""</code> keeps empty rows uncolored. The "active" check in the second rule skips clients who are on pause. Change 10 to fit your schedule: for someone who trains twice a week, 7 days is already a signal.</p>
+          <p>If a row matches both rules, the color comes from the rule higher in the list. Drag rules in the side panel to change the order.</p>
+          <p>In Excel the path is <b>Home → Conditional Formatting → New Rule → Use a formula to determine which cells to format</b>, with the same formulas.</p>
+          <h2>How to keep the tracker up to date</h2>
+          <p>A spreadsheet only works if the data goes in the same day. A simple routine:</p>
+          <ol><li><b>After every session</b> - a row in Sessions. From your phone, in the Google Sheets app, while the client is still in the gym.</li><li><b>After every payment</b> - a row in Payments. Whether they paid by card, Venmo, Zelle or cash, the balance in Clients updates on its own.</li><li><b>Once a week</b> - open Clients and go through the yellow and red rows: who needs a payment reminder, who needs a "how are you doing?" text.</li><li><b>Every 2-4 weeks</b> - measurements.</li><li><b>On the 1st</b> - look at last month's income.</li></ol>
+          <p>Before you start with a new client, run your intake: goals, injuries, training history, schedule. What to ask is in our client intake form for personal trainers.</p>
+          <h2>Where the spreadsheet stops working</h2>
+          <p>A spreadsheet handles roughly 10 clients well. Trainerize's own guide puts a similar line at fewer than 10-15 clients. Past that the formulas still count correctly. What breaks is everything around them:</p>
+          <ul><li><b>The client can't see their row.</b> You can't share the file with them: everyone else's payments are in it. A separate file per client means copying data by hand.</li><li><b>No reminders.</b> The sheet turns yellow when a package runs low, but only when you open it. It won't message the client. You can set up alerts with Apps Script, but that's programming.</li><li><b>Photos and progress.</b> You can drop before/after photos into a cell, but comparing them on a phone is painful and the file gets heavy.</li><li><b>The program isn't on the client's phone.</b> The client gets a screenshot or a doc link, writes their sets in Notes or a text to you, and you copy them into the sheet later. Or you don't.</li><li><b>One typo breaks it.</b> A different spelling of a name, a deleted row, a date stored as text, and "sessions left" shows the wrong number. You find out from the client.</li></ul>
+          <p>If you have three clients and all of them train with you in person, a spreadsheet can last a long time. If you have more than 10, or half of them are online, most of your admin time goes to moving data from texts into cells. More on that in <a href="/en/blog/excel-and-telegram-are-not-a-crm-for-coaches/">why Excel and Telegram are not a CRM for coaches</a>.</p>
+          <h2>When the spreadsheet gets in the way: moving clients over</h2>
+          <p>You don't need a day off to switch. Move a few clients a day while the sheet still works. Here is a day-by-day plan: <a href="/en/blog/move-clients-from-excel-in-a-week/">move your clients from Excel in a week</a>.</p>
+          <p>In StableFit, what the formulas did here is counted for you: sessions left in each client's package, income and unpaid sessions for the month, and payment reminders to you and the client. The app only records payments: the money still goes to you directly, by card, Venmo or cash, the way it does now. The client sees their program on their phone and logs sets, food and measurements themselves, and you see every set right after the workout. The workout in the client app works offline too. If a client doesn't want to install anything, you track them yourself.</p>
+          <p>Up to 3 clients is free forever, no card needed. Past three, Plus is from $8.33 a month, billed yearly ($99.99), or $19.99 billed monthly, through the App Store or Google Play.</p>
+          <h2>FAQ</h2>
+          <details class="vs-faq"><summary>How do personal trainers keep track of clients in a spreadsheet?</summary><p>Use four tabs: Clients, Sessions, Payments and Measurements. Every session and every payment is its own row, and client names come from a dropdown so they match everywhere. Count sessions left with a SUMIFS minus COUNTIFS formula instead of by hand, and log data the same day.</p></details>
+          <details class="vs-faq"><summary>What formula counts sessions left in a package?</summary><p>In Google Sheets with the US locale: <code>=SUMIFS(Payments!D:D,Payments!B:B,A2)-COUNTIFS(Sessions!B:B,A2,Sessions!D:D,"done")</code>. The first part adds up all sessions the client bought, the second subtracts the sessions completed. In a European locale, replace the commas with semicolons.</p></details>
+          <details class="vs-faq"><summary>Is Google Sheets or Excel better for a personal trainer?</summary><p>For a solo trainer, Google Sheets is usually more practical: free, on your phone at the gym and in the cloud. The same formulas work in Excel, with MAXIFS and MINIFS from Excel 2019 or Microsoft 365. Excel without OneDrive is tied to one computer.</p></details>
+          <details class="vs-faq"><summary>How many clients can a spreadsheet handle?</summary><p>About 10, if you log data the same day. Past that it still counts correctly, but more and more of your time goes to copying data from messages, and the client sees neither their program nor their progress. When the spreadsheet starts slowing you down, install the <a href="/en/">app for personal trainers</a> and move three clients over, free and without a card. Sessions left and monthly income are counted for you. <a href="/en/#download">Try it free</a></p></details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site"><div class="wrap foot"><div class="foot-brand"><a class="logo" href="/en/"><img class="ny" src="/assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39" loading="lazy"></a><p class="mute">A platform that unites fitness trainers and their clients to achieve outstanding results.</p><div class="lang"><a href="/blog/personal-trainer-client-tracking-template/" hreflang="uk" lang="uk">UA</a><a href="/en/blog/personal-trainer-client-tracking-template/" hreflang="en" lang="en" aria-current=page>EN</a><a href="/pl/blog/personal-trainer-client-tracking-template/" hreflang="pl" lang="pl">PL</a></div><a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div><div class="foot-col"><p class="foot-h">Platform</p><a href="/en/">For trainers</a><a href="/en/support/">Support</a><a href="/en/blog/">Blog</a></div><div class="foot-col"><p class="foot-h">Useful</p><a href="/en/blog/crm-for-personal-trainers/">CRM for personal trainers</a><a href="/en/blog/app-for-personal-trainers/">What a coaching app needs</a><a href="/en/blog/how-trainers-track-client-progress/">Tracking client progress</a><a href="/en/blog/personal-trainer-app-pricing/">Coaching app pricing</a><a href="/en/vs/">App comparisons</a><a href="/en/pricing/">StableFit pricing</a></div><div class="foot-col"><p class="foot-h">Contacts</p><a href="mailto:support@stable-fit.com"><img src="/assets/icons/mail-icon.svg" alt="" width="18" height="18" loading="lazy">support@stable-fit.com</a><a href="https://t.me/stable_fit" target=_blank rel=noopener><img src="/assets/icons/tg-icon.svg" alt="" width="18" height="18" loading="lazy">t.me/stable_fit</a><a href="https://www.instagram.com/stablefit.app/" target=_blank rel=noopener><img src="/assets/icons/instagram-icon.svg" alt="" width="18" height="18" loading="lazy">instagram.com/stablefit.app</a><a href="https://www.threads.com/@stablefit.app" target=_blank rel=noopener><img src="/assets/icons/threads-icon.svg" alt="" width="18" height="18" loading="lazy">threads.com/@stablefit.app</a><a href="https://www.linkedin.com/company/stablefit" target=_blank rel=noopener><img src="/assets/icons/linkedin-icon.svg" alt="" width="18" height="18" loading="lazy">linkedin.com/company/stablefit</a></div><div class="foot-col"><p class="foot-h">Company details</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div><div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="/en/privacy-policy/">Privacy Policy</a><a href="/en/terms-and-conditions/">Terms of Use</a></span></div></div></footer>
+  <script src="/script/main.js?v=20261214n"></script>
+  <script src="/script/winter.js?v=20261214n" defer></script>
+</body>
+</html>
