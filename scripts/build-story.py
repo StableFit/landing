@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214f"
+V = "20261214h"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -404,6 +404,11 @@ CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"),
             ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
 
 
+VS_LINK = {"ua": "Порівняння додатків", "en": "App comparisons", "pl": "Porównanie aplikacji", "ru": "Сравнение приложений (укр.)"}  # /vs/ hub
+VS_IN_PRICING = {  # SEO 13.12: the pricing article links to the comparison hub
+    "ua": 'Ціни інших додатків поруч: <a href="/vs/">StableFit, Trainerize, TrueCoach і Everfit - порівняння</a>.',
+    "en": 'Other apps\' prices side by side: <a href="/en/vs/">StableFit, Trainerize, TrueCoach and Everfit compared</a>.',
+    "pl": 'Ceny innych aplikacji obok siebie: <a href="/pl/vs/">StableFit, Trainerize, TrueCoach i Everfit - porównanie</a>.'}
 USEFUL = {  # SEO audit 13.12 (M1): pillar articles linked from every page
     "ua": ("Корисне", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Що має бути в додатку"),
                        ("how-trainers-track-client-progress", "Як відстежувати прогрес"), ("personal-trainer-app-pricing", "Скільки коштує додаток"))),
@@ -423,7 +428,7 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
             f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{home}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
-            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + '</div>'
+            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + f'<a href="{up}{d}vs/">{e(VS_LINK[lang])}</a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
             f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
@@ -521,6 +526,9 @@ def restyle_pages():
         h = h.replace("</body>", f'  <script src="/script/winter.js?v={V}" defer></script>\n</body>', 1)
         if base == "blog/":
             h = og_blog(h, lang)
+        if base == "blog/personal-trainer-app-pricing/":
+            h = re.sub(r'\s*<p data-vs>.*?</p>', "", h)
+            h = re.sub(r'(\s*)(<a\s+href="/(?:en/|pl/)?#download-app")', lambda m: f'{m.group(1)}<p data-vs>{VS_IN_PRICING[lang]}</p>{m.group(1)}{m.group(2)}', h, count=1)
         m = re.fullmatch(r"blog/([\w-]+)/", base)
         if m:
             h = re.sub(r'\s*<aside class="related" data-related>.*?</aside>', "", h, flags=re.S)

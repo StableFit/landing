@@ -59,3 +59,21 @@ main.doc-page{padding-top:56px}
 .related li a:hover{color:#b9a6ff}
 .related p{margin:0;color:rgba(255,255,255,.64);font-size:15px;line-height:1.5}
 .related p a{color:#b9a6ff}
+/* /vs/ comparison pages (SEO 13.12) */
+.page-vs .doc-content .vs-table{overflow-x:auto;margin:16px 0 8px;border-radius:24px;background:var(--card);-webkit-overflow-scrolling:touch}
+.page-vs .doc-content table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px;line-height:1.45}
+.page-vs .doc-content th,.page-vs .doc-content td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
+.page-vs .doc-content thead th{color:#fff;font-weight:600;background:rgba(255,255,255,.03)}
+.page-vs .doc-content thead th:nth-child(2),.page-vs .doc-content td:nth-child(2){background:rgba(124,92,255,.10)}
+.page-vs .doc-content tbody th{color:#fff;font-weight:500;white-space:nowrap}
+.page-vs .doc-content td{color:rgba(255,255,255,.72)}
+.page-vs .doc-content tr:last-child>*{border-bottom:0}
+.page-vs .vs-note{font-size:14px;color:rgba(255,255,255,.55)}
+.page-vs .vs-faq{background:var(--card);border-radius:20px;padding:16px 20px;margin:0 0 12px}
+.page-vs .vs-faq summary{cursor:pointer;color:#fff;font-weight:600;list-style:none}
+.page-vs .vs-faq summary::-webkit-details-marker{display:none}
+.page-vs .vs-faq p{margin:12px 0 0}
+.page-vs .vs-cta-lead{color:#fff;font-size:20px;font-weight:600;margin-top:40px}
+.page-vs .vs-under{font-size:14px;color:rgba(255,255,255,.55);margin-top:8px}
+.page-vs .vs-fine{font-size:13px;color:rgba(255,255,255,.45);margin-top:32px}
+@media (max-width:700px){.page-vs .doc-content tbody th{white-space:normal;min-width:120px}.page-vs .doc-content table{font-size:14px}.page-vs .doc-content th,.page-vs .doc-content td{padding:10px 12px}}

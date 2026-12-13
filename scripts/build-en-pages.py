@@ -846,6 +846,10 @@ def write_sitemap() -> None:
         f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}/"/>\n'
         "  </url>"
     )
+    import importlib.util  # /vs/ comparison pages (SEO 13.12) are built by build-vs.py from content/vs
+    spec = importlib.util.spec_from_file_location("build_vs", ROOT / "scripts" / "build-vs.py")
+    vs = importlib.util.module_from_spec(spec); spec.loader.exec_module(vs)
+    blocks.extend(vs.sitemap_blocks(lastmod))
     for extra in UA_ONLY_SITEMAP:
         loc = ORIGIN + extra["uk"]
         blocks.append(

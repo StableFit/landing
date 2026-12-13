@@ -22,7 +22,7 @@ Not a gym booking system. Not a studio front desk. Not a group class timetable. 
 - A gym CRM sells slots, memberships, and group classes. A trainer CRM holds the client as a process: card, program on their phone, body stats, nutrition, payments, one chat.
 - Consumer fitness apps (Strava, generic workout trackers) are for the person training themselves. StableFit is the coach's system plus an optional client app.
 
-Comparisons with other trainer apps (Trainerize, TrueCoach, Everfit, Fitebo) are fine when they stick to public facts. StableFit's own strengths: free forever for up to 3 clients, the client app is optional, Ukrainian, English and Polish, payments tracking built in.
+Comparisons with other trainer apps (Trainerize, TrueCoach, Everfit, Fitebo) are fine when they stick to public facts. StableFit's own strengths: free forever for up to 3 clients, the client app is optional, the app in Ukrainian and English, payments tracking built in. Fact-checked comparison pages are listed under Comparisons.
 
 ## What the product does today
 
@@ -70,11 +70,23 @@ Article, same slug in Ukrainian, English, and Polish:
 
 ## Languages
 
-The website and blog exist as full pages in Ukrainian, English, and Polish:
+The apps (coach and client) are in Ukrainian and English. The website and blog exist as full pages in Ukrainian, English, and Polish:
 
 - https://stable-fit.com/
 - https://stable-fit.com/en/
 - https://stable-fit.com/pl/
+
+## Comparisons
+
+Public facts with sources and the date checked (13.12.2026) on each page:
+
+- https://stable-fit.com/vs/ (UA hub), https://stable-fit.com/en/vs/, https://stable-fit.com/pl/vs/
+- Trainerize: https://stable-fit.com/vs/trainerize/, https://stable-fit.com/en/vs/trainerize/, https://stable-fit.com/pl/vs/trainerize/
+- TrueCoach: https://stable-fit.com/vs/truecoach/, https://stable-fit.com/en/vs/truecoach/, https://stable-fit.com/pl/vs/truecoach/
+- Everfit: https://stable-fit.com/vs/everfit/, https://stable-fit.com/en/vs/everfit/, https://stable-fit.com/pl/vs/everfit/
+- Fitebo (PL): https://stable-fit.com/pl/vs/fitebo/
+- Trainer apps in Ukraine: https://stable-fit.com/vs/trainer-apps-ukraine/
+- Excel, Telegram, Bitrix24 or an app as a trainer CRM: https://stable-fit.com/vs/excel-telegram-crm/
 
 ## Coach landing
 
