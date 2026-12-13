@@ -6,12 +6,12 @@ open on stable-fit.com and in a preview. Copy: docs/marketing/proposals/landing-
 Screens: assets/story/*.webp (UA site = app in UA, EN/PL = app in EN; owner 07.12).
 Re-run after editing:  python3 scripts/build-story.py
 """
-import html, json, re
+import html, json, re, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261213z"
+V = "20261214b"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -20,6 +20,26 @@ CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="cur
 DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
 IOS = "https://apps.apple.com/app/stable-fit-pro-crm-%D1%82%D1%80%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/id6755842178"
 AND = "https://play.google.com/store/apps/details?id=com.fit.stable.pro"
+PLAY_RATING = None  # (average, count) from Play Console by hand; Play has no public API. None = App Store only
+
+
+def store_rating():
+    """Real store ratings for aggregateRating (owner 13.12): App Store via the public iTunes Lookup API + PLAY_RATING.
+    Network failure or no ratings -> None, and the block is left out."""
+    parts = [PLAY_RATING] if PLAY_RATING else []
+    for cc in ("ua", "pl", "us", "gb"):
+        try:
+            with urllib.request.urlopen(f"https://itunes.apple.com/lookup?id=6755842178&country={cc}", timeout=10) as r:
+                res = json.load(r)["results"]
+        except Exception:
+            continue
+        if res and res[0].get("userRatingCount"):
+            parts.append((res[0]["averageUserRating"], res[0]["userRatingCount"]))
+    n = sum(c for _, c in parts)
+    if not n:
+        return None
+    return {"@type": "AggregateRating", "ratingValue": round(sum(a * c for a, c in parts) / n, 1), "ratingCount": n,
+            "bestRating": 5, "worstRating": 1}
 SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
 SEND = SVG + '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>'
 MAIL = SVG + '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>'
@@ -56,12 +76,12 @@ T = {
   dir="", html_lang="uk", og="uk_UA", schema="uk-UA", page_url=f"{ORIGIN}/",
   cta="Спробувати безкоштовно", you="Ти бачиш", cl="Клієнт бачить", startl="Старт", clock="Час дня", instead="Замість:",
   review=("Що кажуть тренери", "2 000+ тренерів · ★ 5.0 в App Store", "Не міг вести більше 20 клієнтів у Телеграм і таблицях, постійно щось губив. Зараз тренування, заміри, фото, харчування - все в StableFit! Дуже зручно, рекомендую", "Роман Коростенський", "тренер, Варшава", "Фото Романа Коростенського"),
-  title="StableFit - застосунок для персональних тренерів",
-  desc="Усі клієнти в одному застосунку, а не в 30 чатах: тренування, їжа, заміри й оплати. До 3 клієнтів - безкоштовно, назавжди і без картки.",
+  title="StableFit - додаток і CRM для персонального тренера",
+  desc="Додаток для персонального тренера: усі клієнти в одному місці, а не в 30 чатах. Тренування, їжа, заміри й оплати. До 3 клієнтів - безкоштовно, назавжди і без картки.",
   offer="До 3 клієнтів - безкоштовно, назавжди і без картки",
-  hero=("Перший український застосунок для тренерів і клієнтів", "Усі клієнти&nbsp;- в одному застосунку, а не в 30&nbsp;чатах",
+  hero=("Перший український додаток для тренерів і клієнтів", "Усі клієнти&nbsp;- в одному застосунку, а не в 30&nbsp;чатах",
         "Тренування, їжа, заміри й оплати - там, де ти все бачиш.", "До 3 клієнтів - безкоштовно, без картки · клієнту застосунок не обовʼязковий",
-        "Список клієнтів у StableFit"),
+        "Список клієнтів у додатку для тренера StableFit"),
   after=("Тепер усе - в одному місці.", "Подивись, як минає твій день, коли все в StableFit."),
   junk=("Іра - присід 40×8?? не забути!", ("Клієнт", "Оплата", "Олена", "1500", "Андрій", "?", "Макс", "борг"),
         "Дарина", ("скинула фото обіду", "а вага сьогодні?", "забула зважитись"), "Нагадати про оплату<br>(незручно)"),
@@ -132,12 +152,12 @@ T = {
   dir="en/", html_lang="en", og="en_US", schema="en-US", page_url=f"{ORIGIN}/en/",
   cta="Try it free", you="You see", cl="Your client sees", startl="Start", clock="Time of day", instead="Instead of:",
   review=("What trainers say", "2,000+ trainers · ★ 5.0 on the App Store", "I couldn't handle more than 20 clients in Telegram and spreadsheets, I kept losing things. Now workouts, measurements, photos, nutrition - it's all in StableFit! Very convenient, I recommend it", "Roman Korostenskyi", "personal trainer, Warsaw · translated from Ukrainian", "Photo of Roman Korostenskyi"),
-  title="StableFit - the app for personal trainers",
+  title="StableFit - app & CRM for personal trainers",
   desc="All your clients in one app, not in 30 chats: workouts, food, measurements and payments. Up to 3 clients free forever, no card needed.",
   offer="Up to 3 clients - free forever, no card needed",
   hero=("Personal trainer app", "All your clients in one app, not in 30&nbsp;chats",
         "Workouts, food, measurements and payments - all in one place.", "Up to 3 clients free, no card · your client doesn't need the app",
-        "The client list in StableFit"),
+        "The client list in the StableFit personal trainer app"),
   after=("Now it's all in one place.", "See how your day goes when everything is in StableFit."),
   junk=("Ira - squat 40×8?? don't forget!", ("Client", "Paid", "Emma", "120", "James", "?", "Max", "owes"),
         "Sophie", ("sent a photo of lunch", "and your weight today?", "forgot to weigh in"), "Remind about payment<br>(awkward)"),
@@ -208,12 +228,12 @@ T = {
   dir="pl/", html_lang="pl", og="pl_PL", schema="pl-PL", page_url=f"{ORIGIN}/pl/",
   cta="Wypróbuj za darmo", you="Ty widzisz", cl="Klient widzi", startl="Start", clock="Pora dnia", instead="Zamiast:",
   review=("Co mówią trenerzy", "2 000+ trenerów · ★ 5.0 w App Store", "Nie dawałem rady prowadzić więcej niż 20 klientów w Telegramie i arkuszach, ciągle coś gubiłem. Teraz treningi, pomiary, zdjęcia, żywienie - wszystko w StableFit! Bardzo wygodne, polecam", "Roman Korostenskyi", "trener, Warszawa · tłumaczenie z ukraińskiego", "Zdjęcie Romana Korostenskyiego"),
-  title="StableFit - aplikacja dla trenerów personalnych",
+  title="StableFit - aplikacja i CRM dla trenera personalnego",
   desc="Wszyscy klienci w jednej aplikacji, a nie w 30 czatach: treningi, jedzenie, pomiary i płatności. Do 3 klientów za darmo, na zawsze i bez karty.",
   offer="Do 3 klientów - za darmo, na zawsze i bez karty",
   hero=("Aplikacja dla trenerów personalnych", "Wszyscy klienci w jednej aplikacji, a nie w 30&nbsp;czatach",
         "Treningi, jedzenie, pomiary i płatności - wszystko w jednym miejscu.", "Do 3 klientów za darmo, bez karty · klient nie musi mieć aplikacji",
-        "Lista klientów w StableFit"),
+        "Lista klientów w aplikacji dla trenera StableFit"),
   after=("Teraz wszystko w jednym miejscu.", "Zobacz, jak mija twój dzień, gdy wszystko jest w StableFit."),
   junk=("Ira - przysiad 40×8?? nie zapomnieć!", ("Klient", "Płatność", "Ola", "150", "Kuba", "?", "Marek", "dług"),
         "Kasia", ("wysłała zdjęcie obiadu", "a waga dzisiaj?", "zapomniałam się zważyć"), "Przypomnieć o płatności<br>(niezręcznie)"),
@@ -301,6 +321,16 @@ CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"),
             ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
 
 
+USEFUL = {  # SEO audit 13.12 (M1): pillar articles linked from every page
+    "ua": ("Корисне", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Що має бути в додатку"),
+                       ("how-trainers-track-client-progress", "Як відстежувати прогрес"), ("personal-trainer-app-pricing", "Скільки коштує додаток"))),
+    "en": ("Useful", (("crm-for-personal-trainers", "CRM for personal trainers"), ("app-for-personal-trainers", "What a coaching app needs"),
+                      ("how-trainers-track-client-progress", "Tracking client progress"), ("personal-trainer-app-pricing", "Coaching app pricing"))),
+    "pl": ("Przydatne", (("crm-for-personal-trainers", "CRM dla trenera"), ("app-for-personal-trainers", "Co ma mieć aplikacja"),
+                         ("how-trainers-track-client-progress", "Jak śledzić postępy"), ("personal-trainer-app-pricing", "Ile kosztuje aplikacja"))),
+}
+
+
 def site_footer(lang, up, d, switch, cls=""):
     """The site footer; also stamped on the secondary pages by restyle_pages (up="/")."""
     F = FOOT[lang]; home = (up + d) or "./"
@@ -308,12 +338,52 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
             f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{home}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
+            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + '</div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
             f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
 
 SITE_SKIP = {"index.html", "en/index.html", "pl/index.html"}  # the story pages build their own frame
+
+
+CLUSTERS = (  # SEO audit 13.12 (M1): "read next" stays inside the article's topic cluster (same lists as llms.txt)
+    ("crm-for-personal-trainers", "excel-and-telegram-are-not-a-crm-for-coaches", "app-for-personal-trainers",
+     "workout-program-on-the-clients-phone", "how-trainers-track-client-progress", "online-personal-training-without-excel",
+     "client-app-for-personal-training", "move-clients-from-excel-in-a-week", "nutrition-tracking-for-personal-trainer-clients",
+     "personal-trainer-app-pricing"),
+    ("skills-clients-pay-more-in-2026", "just-training-is-not-enough", "five-sales-techniques-for-coaches", "why-coaches-burn-out",
+     "five-autumn-content-topics-for-coaches", "why-clients-quit-training-even-with-results", "secret-principle-of-finding-clients",
+     "is-coaching-not-for-you", "why-potential-clients-dont-stay", "should-a-coach-grow-social-media",
+     "free-consultations-and-workouts-ok-or-not", "why-a-coach-needs-a-system", "where-to-find-time-to-attract-new-clients",
+     "official-launch", "stablefit-on-censuus"),
+)
+RELATED = {
+    "ua": ("Читайте також", "StableFit - {}: клієнти, тренування, харчування, заміри й оплати в одному місці. До 3 клієнтів - безкоштовно.", "додаток для персонального тренера"),
+    "en": ("Read next", "StableFit is a {}: clients, workouts, food, measurements and payments in one place. Up to 3 clients free.", "personal trainer app"),
+    "pl": ("Czytaj także", "StableFit to {}: klienci, treningi, jedzenie, pomiary i płatności w jednym miejscu. Do 3 klientów za darmo.", "aplikacja dla trenera personalnego"),
+}
+
+
+def related_block(lang, d, slug):
+    """3 articles from the same cluster (the ones after this one, wrapping) + a keyword link to the home page."""
+    cl = next((c for c in CLUSTERS if slug in c), None)
+    if not cl:
+        return ""
+    i, items = cl.index(slug), []
+    for other in cl[i + 1:] + cl[:i]:
+        f = ROOT / d / "blog" / other / "index.html"
+        if not f.exists():
+            continue
+        m = re.search(r"<title[^>]*>\s*(.*?)\s*</title>", f.read_text(), re.S)
+        if not m or "Redirect" in m.group(1):
+            continue
+        items.append(f'<li><a href="/{d}blog/{other}/">{m.group(1).rsplit(" - StableFit", 1)[0]}</a></li>')
+        if len(items) == 3:
+            break
+    h2, line, kw = RELATED[lang]
+    link = '<a href="/' + d + '">' + kw + "</a>"
+    return f'<aside class="related" data-related><h2>{h2}</h2><ul>{"".join(items)}</ul><p>{line.format(link)}</p></aside>'
 
 
 def restyle_pages():
@@ -350,6 +420,12 @@ def restyle_pages():
         h = re.sub(r'\s*<script src="/script/winter\.js[^"]*" defer></script>', "", h)
         h = re.sub(r'/script/main\.js\?v=[0-9a-z]+', f"/script/main.js?v={V}", h)  # main.js skips the hreflang links now
         h = h.replace("</body>", f'  <script src="/script/winter.js?v={V}" defer></script>\n</body>', 1)
+        m = re.fullmatch(r"blog/([\w-]+)/", base)
+        if m:
+            h = re.sub(r'\s*<aside class="related" data-related>.*?</aside>', "", h, flags=re.S)
+            rb = related_block(lang, d, m.group(1))
+            if rb:
+                h = h.replace("</article>", f"  {rb}\n      </article>", 1)
         f.write_text(h); done += 1
     return done
 
@@ -464,7 +540,7 @@ def build(lang, t):
     fq_h, fq = t["faq"]
     faq = (f'<section class="band" id="faq"><div class="wrap"><h2 class="center">{e(fq_h)}</h2><div class="faq">'
            + "".join(f'<details><summary><span class="fq-i">{SVG}{FAQ_ICONS[i]}</svg></span><span class="fq-q">{e(q)}</span><span class="fq-c">{DOWN}</span></summary><p>{links(e(a))}</p></details>' for i, (q, a) in enumerate(fq)) + "</div></div></section>")
-    dl = f'''<section class="band dl" id="download"><div class="wrap">
+    dl = f'''<section class="band dl" id="download"><span id="download-app"></span><div class="wrap">
 <h2>{e(t["final"])}</h2>
 <p>{e(t["offer"])}.</p>
 <div class="mob-only">{store_btn("final")}</div>
@@ -486,12 +562,16 @@ def build(lang, t):
     alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}">' for _, _, hl, d in langs) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": "StableFit", "url": f"{ORIGIN}/",
-         "logo": {"@type": "ImageObject", "url": f"{ORIGIN}/assets/images/Logo.svg"}, "email": "support@stable-fit.com",
+         "logo": {"@type": "ImageObject", "url": f"{ORIGIN}/assets/images/logo.png", "width": 180, "height": 180}, "email": "support@stable-fit.com",
          "sameAs": ["https://t.me/stable_fit", "https://www.instagram.com/stablefit.app/", "https://www.threads.com/@stablefit.app",
                     "https://www.linkedin.com/company/stablefit", "https://apps.apple.com/app/id6755842178", AND]},
-        {"@type": "WebPage", "@id": f"{t['page_url']}#webpage", "url": t["page_url"], "name": t["title"], "description": t["desc"], "inLanguage": t["schema"]},
-        {"@type": "SoftwareApplication", "name": "StableFit Pro", "applicationCategory": "HealthApplication", "operatingSystem": "iOS, Android",
-         "description": t["desc"], "offers": {"@type": "AggregateOffer", "lowPrice": "0", "highPrice": "99.99", "priceCurrency": "USD"}, "downloadUrl": [IOS, AND]},
+        {"@type": "WebPage", "@id": f"{t['page_url']}#webpage", "url": t["page_url"], "name": t["title"], "description": t["desc"], "inLanguage": t["schema"], "isPartOf": {"@id": f"{ORIGIN}/#website"}},
+        {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/", "name": "StableFit", "publisher": {"@id": f"{ORIGIN}/#organization"},
+         "inLanguage": ["uk-UA", "en-US", "pl-PL"]},
+        {"@type": "SoftwareApplication", "@id": f"{ORIGIN}/#app", "name": "StableFit PRO", "applicationCategory": "BusinessApplication",
+         "operatingSystem": "iOS, Android", "publisher": {"@id": f"{ORIGIN}/#organization"},
+         "description": t["desc"], "offers": {"@type": "AggregateOffer", "lowPrice": "0", "highPrice": "99.99", "priceCurrency": "USD"}, "downloadUrl": [IOS, AND],
+         **({"aggregateRating": RATING} if RATING else {})},
         {"@type": "FAQPage", "@id": f"{t['page_url']}#faq", "inLanguage": t["schema"],
          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
     head = f'''<!DOCTYPE html>
@@ -525,6 +605,8 @@ def build(lang, t):
 
 
 if __name__ == "__main__":
+    RATING = store_rating()
+    print("rating", RATING)
     for lang, t in T.items():
         print("ok", build(lang, t).relative_to(ROOT))
     print("restyled", restyle_pages(), "pages")

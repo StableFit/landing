@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://stable-fit.com/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
@@ -32,38 +32,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/"/>
   </url>
   <url>
-    <loc>https://stable-fit.com/for-clients/</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/for-clients/"/>
-  </url>
-  <url>
-    <loc>https://stable-fit.com/en/for-clients/</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/for-clients/"/>
-  </url>
-  <url>
-    <loc>https://stable-fit.com/pl/for-clients/</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/for-clients/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/for-clients/"/>
-  </url>
-  <url>
     <loc>https://stable-fit.com/support/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/support/"/>
@@ -73,7 +43,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/support/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/support/"/>
@@ -83,7 +53,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/support/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/support/"/>
@@ -93,7 +63,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/privacy-policy/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/privacy-policy/"/>
@@ -103,7 +73,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/privacy-policy/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/privacy-policy/"/>
@@ -113,7 +83,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/privacy-policy/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/privacy-policy/"/>
@@ -123,7 +93,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/terms-and-conditions/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/terms-and-conditions/"/>
@@ -133,7 +103,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/terms-and-conditions/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/terms-and-conditions/"/>
@@ -143,7 +113,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/terms-and-conditions/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/terms-and-conditions/"/>
@@ -153,7 +123,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/"/>
@@ -163,7 +133,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/"/>
@@ -173,7 +143,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/"/>
@@ -182,8 +152,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/"/>
   </url>
   <url>
+    <loc>https://stable-fit.com/blog/stablefit-on-censuus/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+  </url>
+  <url>
+    <loc>https://stable-fit.com/en/blog/stablefit-on-censuus/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+  </url>
+  <url>
+    <loc>https://stable-fit.com/pl/blog/stablefit-on-censuus/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
+  </url>
+  <url>
     <loc>https://stable-fit.com/blog/where-to-find-time-to-attract-new-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/where-to-find-time-to-attract-new-clients/"/>
@@ -193,7 +193,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/where-to-find-time-to-attract-new-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/where-to-find-time-to-attract-new-clients/"/>
@@ -203,7 +203,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/where-to-find-time-to-attract-new-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/where-to-find-time-to-attract-new-clients/"/>
@@ -213,7 +213,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/why-a-coach-needs-a-system/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-a-coach-needs-a-system/"/>
@@ -223,7 +223,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/why-a-coach-needs-a-system/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-a-coach-needs-a-system/"/>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/why-a-coach-needs-a-system/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-a-coach-needs-a-system/"/>
@@ -243,7 +243,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/free-consultations-and-workouts-ok-or-not/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/free-consultations-and-workouts-ok-or-not/"/>
@@ -253,7 +253,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/free-consultations-and-workouts-ok-or-not/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/free-consultations-and-workouts-ok-or-not/"/>
@@ -263,7 +263,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/free-consultations-and-workouts-ok-or-not/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/free-consultations-and-workouts-ok-or-not/"/>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/should-a-coach-grow-social-media/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/should-a-coach-grow-social-media/"/>
@@ -283,7 +283,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/should-a-coach-grow-social-media/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/should-a-coach-grow-social-media/"/>
@@ -293,7 +293,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/should-a-coach-grow-social-media/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/should-a-coach-grow-social-media/"/>
@@ -303,7 +303,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/why-potential-clients-dont-stay/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-potential-clients-dont-stay/"/>
@@ -313,7 +313,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/why-potential-clients-dont-stay/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-potential-clients-dont-stay/"/>
@@ -323,7 +323,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/why-potential-clients-dont-stay/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-potential-clients-dont-stay/"/>
@@ -333,7 +333,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/is-coaching-not-for-you/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/is-coaching-not-for-you/"/>
@@ -343,7 +343,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/is-coaching-not-for-you/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/is-coaching-not-for-you/"/>
@@ -353,7 +353,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/is-coaching-not-for-you/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/is-coaching-not-for-you/"/>
@@ -363,7 +363,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/secret-principle-of-finding-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/secret-principle-of-finding-clients/"/>
@@ -373,7 +373,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/secret-principle-of-finding-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/secret-principle-of-finding-clients/"/>
@@ -383,7 +383,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/secret-principle-of-finding-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/secret-principle-of-finding-clients/"/>
@@ -393,7 +393,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/why-clients-quit-training-even-with-results/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-clients-quit-training-even-with-results/"/>
@@ -403,7 +403,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/why-clients-quit-training-even-with-results/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-clients-quit-training-even-with-results/"/>
@@ -413,7 +413,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/why-clients-quit-training-even-with-results/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-clients-quit-training-even-with-results/"/>
@@ -423,7 +423,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/five-sales-techniques-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-sales-techniques-for-coaches/"/>
@@ -433,7 +433,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/five-sales-techniques-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-sales-techniques-for-coaches/"/>
@@ -443,7 +443,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/five-sales-techniques-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-sales-techniques-for-coaches/"/>
@@ -453,7 +453,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/excel-and-telegram-are-not-a-crm-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/excel-and-telegram-are-not-a-crm-for-coaches/"/>
@@ -463,7 +463,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/excel-and-telegram-are-not-a-crm-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/excel-and-telegram-are-not-a-crm-for-coaches/"/>
@@ -473,7 +473,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/excel-and-telegram-are-not-a-crm-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/excel-and-telegram-are-not-a-crm-for-coaches/"/>
@@ -483,7 +483,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/skills-clients-pay-more-in-2026/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/skills-clients-pay-more-in-2026/"/>
@@ -493,7 +493,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/skills-clients-pay-more-in-2026/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/skills-clients-pay-more-in-2026/"/>
@@ -503,7 +503,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/skills-clients-pay-more-in-2026/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/skills-clients-pay-more-in-2026/"/>
@@ -513,7 +513,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/just-training-is-not-enough/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/just-training-is-not-enough/"/>
@@ -523,7 +523,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/just-training-is-not-enough/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/just-training-is-not-enough/"/>
@@ -533,7 +533,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/just-training-is-not-enough/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/just-training-is-not-enough/"/>
@@ -543,7 +543,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/client-app-for-personal-training/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/client-app-for-personal-training/"/>
@@ -553,7 +553,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/client-app-for-personal-training/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/client-app-for-personal-training/"/>
@@ -563,7 +563,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/client-app-for-personal-training/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/client-app-for-personal-training/"/>
@@ -573,7 +573,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/move-clients-from-excel-in-a-week/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/move-clients-from-excel-in-a-week/"/>
@@ -583,7 +583,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/move-clients-from-excel-in-a-week/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/move-clients-from-excel-in-a-week/"/>
@@ -593,7 +593,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/move-clients-from-excel-in-a-week/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/move-clients-from-excel-in-a-week/"/>
@@ -603,7 +603,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/nutrition-tracking-for-personal-trainer-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/nutrition-tracking-for-personal-trainer-clients/"/>
@@ -613,7 +613,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/nutrition-tracking-for-personal-trainer-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/nutrition-tracking-for-personal-trainer-clients/"/>
@@ -623,7 +623,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/nutrition-tracking-for-personal-trainer-clients/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/nutrition-tracking-for-personal-trainer-clients/"/>
@@ -633,7 +633,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/personal-trainer-app-pricing/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/personal-trainer-app-pricing/"/>
@@ -643,7 +643,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/personal-trainer-app-pricing/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/personal-trainer-app-pricing/"/>
@@ -653,7 +653,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/personal-trainer-app-pricing/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/personal-trainer-app-pricing/"/>
@@ -663,7 +663,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/app-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/app-for-personal-trainers/"/>
@@ -673,7 +673,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/app-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/app-for-personal-trainers/"/>
@@ -683,7 +683,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/app-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/app-for-personal-trainers/"/>
@@ -693,7 +693,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/workout-program-on-the-clients-phone/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/workout-program-on-the-clients-phone/"/>
@@ -703,7 +703,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/workout-program-on-the-clients-phone/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/workout-program-on-the-clients-phone/"/>
@@ -713,7 +713,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/workout-program-on-the-clients-phone/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/workout-program-on-the-clients-phone/"/>
@@ -723,7 +723,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/how-trainers-track-client-progress/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/how-trainers-track-client-progress/"/>
@@ -733,7 +733,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/how-trainers-track-client-progress/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/how-trainers-track-client-progress/"/>
@@ -743,7 +743,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/how-trainers-track-client-progress/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/how-trainers-track-client-progress/"/>
@@ -753,7 +753,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/online-personal-training-without-excel/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/online-personal-training-without-excel/"/>
@@ -763,7 +763,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/online-personal-training-without-excel/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/online-personal-training-without-excel/"/>
@@ -773,7 +773,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/online-personal-training-without-excel/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/online-personal-training-without-excel/"/>
@@ -783,7 +783,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/crm-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/crm-for-personal-trainers/"/>
@@ -793,7 +793,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/crm-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/crm-for-personal-trainers/"/>
@@ -803,7 +803,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/crm-for-personal-trainers/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/crm-for-personal-trainers/"/>
@@ -813,7 +813,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/official-launch/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/official-launch/"/>
@@ -823,7 +823,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/official-launch/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/official-launch/"/>
@@ -833,7 +833,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/official-launch/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/official-launch/"/>
@@ -843,7 +843,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/why-coaches-burn-out/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-coaches-burn-out/"/>
@@ -853,7 +853,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/why-coaches-burn-out/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-coaches-burn-out/"/>
@@ -863,7 +863,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/why-coaches-burn-out/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/why-coaches-burn-out/"/>
@@ -873,7 +873,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/"/>
@@ -883,7 +883,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/en/blog/five-autumn-content-topics-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/"/>
@@ -893,7 +893,7 @@
   </url>
   <url>
     <loc>https://stable-fit.com/pl/blog/five-autumn-content-topics-for-coaches/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/"/>
@@ -901,34 +901,4 @@
     <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/five-autumn-content-topics-for-coaches/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/"/>
   </url>
-<url>
-  <loc>https://stable-fit.com/blog/stablefit-on-censuus/</loc>
-  <lastmod>2026-10-02</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
-  <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-</url>
-<url>
-  <loc>https://stable-fit.com/en/blog/stablefit-on-censuus/</loc>
-  <lastmod>2026-10-02</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
-  <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-</url>
-<url>
-  <loc>https://stable-fit.com/pl/blog/stablefit-on-censuus/</loc>
-  <lastmod>2026-10-02</lastmod>
-  <changefreq>monthly</changefreq>
-  <priority>0.5</priority>
-  <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/stablefit-on-censuus/"/>
-  <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/stablefit-on-censuus/"/>
-</url>
 </urlset>

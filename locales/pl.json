@@ -1235,13 +1235,13 @@
         "p13": "W StableFit do 3 klientów można prowadzić za darmo. Tyle wystarczy, żeby sprawdzić proces, a nie uwierzyć w prezentację."
       },
       "excelAndTelegramAreNotACrm": {
-        "title": "Excel i Telegram to nie CRM dla trenera",
-        "metaTitle": "Excel i Telegram to nie CRM dla trenera - StableFit",
+        "title": "Excel i Telegram dla trenera: gdzie się psują",
+        "metaTitle": "Excel i Telegram dla trenera: gdzie się psują - StableFit",
         "description": "Dlaczego arkusze i czaty nie udźwigną prowadzenia klientów i co ma być w jednym miejscu, jeśli jesteś trenerem personalnym.",
         "dateLabel": "21 września 2026",
         "cover": "/assets/images/blog/excel-and-telegram-are-not-a-crm-for-coaches.pl.jpg",
         "ogImage": "https://stable-fit.com/assets/images/blog/excel-and-telegram-are-not-a-crm-for-coaches.pl.jpg",
-        "coverAlt": "Banner StableFit: Excel i Telegram to nie CRM dla trenera",
+        "coverAlt": "Banner StableFit: Excel i Telegram dla trenera: gdzie się psują",
         "cta": "Pobierz w App Store lub Google Play",
         "p1": "Jeśli masz więcej niż pięciu klientów, prowadzisz już mini-biznes. Programy, pomiary, żywienie, płatności, «dziś nie mogę», zdjęcie z lustra o 23:40. Excel i Telegram wytrzymują to tydzień. Potem zaczyna się szukanie: w którym czacie była kontuzja kolana, w której zakładce - ciężary robocze z marca.",
         "p2": "To nie lenistwo i nie «brak systemu». To narzędzia nie do tej pracy. Arkusz umie liczyć. Komunikator umie pisać. Żaden nie umie trzymać klienta jako procesu.",
@@ -1281,8 +1281,8 @@
         "p26": "StableFit to aplikacja mobilna, która ułatwia życie trenerom, a treningi klientów robi przyjemniejszymi. Do 3 klientów możesz prowadzić za darmo."
       },
       "appForPersonalTrainers": {
-        "title": "Aplikacja dla trenera personalnego: co ma być w środku",
-        "metaTitle": "Aplikacja dla trenera personalnego: co ma być w środku - StableFit",
+        "title": "Co powinna mieć aplikacja dla trenera: karta, plan, postępy i jedzenie",
+        "metaTitle": "Co powinna mieć aplikacja dla trenera: karta, plan, postępy i jedzenie - StableFit",
         "description": "Nie licznik kroków i nie kasa siłowni. Aplikacja trenera trzyma kartę klienta, program w jego telefonie, postępy i czat w jednym miejscu.",
         "dateLabel": "21 września 2026",
         "cover": "/assets/images/blog/app-for-personal-trainers.pl.jpg",

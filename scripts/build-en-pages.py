@@ -47,6 +47,7 @@ LOCALES = {
 UA_ONLY_SITEMAP = []
 
 BLOG_POST_TITLE_KEYS = {
+    "stablefit-on-censuus": "blog.posts.stablefitOnCensuus.title",
     "where-to-find-time-to-attract-new-clients": "blog.posts.whereToFindTime.title",
     "why-a-coach-needs-a-system": "blog.posts.whyACoachNeedsASystem.title",
     "free-consultations-and-workouts-ok-or-not": "blog.posts.freeConsultsAndWorkouts.title",
@@ -98,14 +99,6 @@ PAGES = [
         "priority": "1.0",
     },
     {
-        "src": "for-clients/index.html",
-        "uk": "/for-clients/",
-        "title_key": "client.meta.title",
-        "desc_key": "client.meta.description",
-        "changefreq": "weekly",
-        "priority": "0.9",
-    },
-    {
         "src": "support/index.html",
         "uk": "/support/",
         "title_key": "support.meta.title",
@@ -136,6 +129,16 @@ PAGES = [
         "desc_key": "blog.meta.description",
         "changefreq": "weekly",
         "priority": "0.6",
+    },
+    {
+        "src": "blog/stablefit-on-censuus/index.html",
+        "uk": "/blog/stablefit-on-censuus/",
+        "title_key": "blog.posts.stablefitOnCensuus.metaTitle",
+        "desc_key": "blog.posts.stablefitOnCensuus.description",
+        "headline_key": "blog.posts.stablefitOnCensuus.title",
+        "cover_key": "blog.posts.stablefitOnCensuus.cover",
+        "changefreq": "monthly",
+        "priority": "0.5",
     },
     {
         "src": "blog/where-to-find-time-to-attract-new-clients/index.html",
@@ -744,7 +747,7 @@ def lang_switch_markup(page: dict, active: str) -> str:
 def replace_lang_switchers(html: str, page: dict, active: str) -> str:
     markup = lang_switch_markup(page, active)
     updated, count = LANG_SWITCH.subn(markup, html)
-    if count == 0:
+    if count == 0 and "data-site" not in html:  # restyled pages: build-story.py stamps the switcher
         raise SystemExit(f"No language switchers found in {page['src']}")
     return updated
 
@@ -795,6 +798,15 @@ def patch_source_pages() -> None:
         print(f"patched source {page['src']}")
 
 
+def lastmod(rel: str) -> str:
+    """Last change date of the served file: today if it has uncommitted edits, else its last commit (SEO audit 13.12)."""
+    import datetime, subprocess
+    run = lambda *a: subprocess.run(["git", *a, "--", rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if run("status", "--porcelain"):
+        return datetime.date.today().isoformat()
+    return run("log", "-1", "--format=%cs") or datetime.date.today().isoformat()
+
+
 def write_sitemap() -> None:
     blocks = []
     for page in PAGES:
@@ -813,7 +825,7 @@ def write_sitemap() -> None:
             blocks.append(
                 "  <url>\n"
                 f"    <loc>{loc}</loc>\n"
-                "    <lastmod>2026-09-21</lastmod>\n"
+                f"    <lastmod>{lastmod(dest_for(page['uk'], dict_lang))}</lastmod>\n"
                 f"    <changefreq>{page['changefreq']}</changefreq>\n"
                 f"    <priority>{page['priority']}</priority>\n"
                 + "\n".join(links)

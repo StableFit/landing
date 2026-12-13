@@ -393,7 +393,7 @@ footer nav a:hover{color:#fff}
 .qrc-img img{width:108px;height:108px;display:block}
 .qrc-foot{font-size:10px;line-height:14px;text-transform:uppercase;color:var(--mute)}
 footer{text-align:left}
-footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:32px;align-items:start}
+footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr 1.1fr;gap:32px;align-items:start}
 .foot-brand{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .foot-brand p{margin:0;max-width:300px}
 .foot-col{display:flex;flex-direction:column;gap:2px}
@@ -404,6 +404,7 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1.1fr;gap:3
 .foot-under{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
 .foot-under span{display:flex;gap:20px;flex-wrap:wrap}
 .foot-under a{color:var(--mute);text-decoration:none}
+@media (min-width:900px) and (max-width:1199px){footer .wrap.foot{grid-template-columns:1fr 1fr 1fr}footer .wrap.foot .foot-brand{grid-column:1/-1}}
 @media (max-width:899px){footer .wrap.foot{grid-template-columns:1fr 1fr;gap:24px}.foot-brand,.foot-under{grid-column:1/-1}.foot-col a{min-height:44px}}
 @media (max-width:480px){footer .wrap.foot{grid-template-columns:1fr}}
 /* owner 12.12: lighter chapters - no repeated check icons, one accent line per list */
