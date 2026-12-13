@@ -27,7 +27,7 @@ const IMG_EN = {
   stats: "en5_stats", exstats: "en5_exstats", cnorm: "en5_cnorm", mremind: "en5_mremind", premind: "en5_premind",
   tabata: "en5_tabata", addmenu: "en5_addmenu", addpick: "en5_addpick", addsets: "en5_addsets", addset: "en5_addset", adddone: "en5_adddone",
 };
-let IMG = document.documentElement.lang === "uk" ? IMG_UA : IMG_EN; // EN and PL pages show the English app
+let IMG = /^(uk|ru)$/.test(document.documentElement.lang) ? IMG_UA : IMG_EN; // /ru/ shows the Ukrainian app // EN and PL pages show the English app
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const desk = matchMedia("(min-width: 900px)");
 const track = (e, p) => window.sfTrack && window.sfTrack(e, p); // script/analytics.js

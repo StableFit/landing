@@ -470,15 +470,4 @@ footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop
 .faq details:hover .fq-c{color:#fff}
 @media (min-width:900px){.faq{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}}
 @media (max-width:480px){.faq details p{padding-left:0}}
-/* /ru/ lite page (SEO 13.12): static hero, pains, feature cards - same tokens as the story page */
-main.lite .hero-lite{padding-top:120px}
-main.lite .hero-lite .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-main.lite .hero-lite .hero-copy{position:static;transform:none;max-width:560px;opacity:1}
-main.lite .hero-lite .hero-phone{display:block;position:relative;justify-self:center;width:min(300px,70vw);inset:auto;transform:none;opacity:1}
-main.lite .pain-l{list-style:none;margin:24px auto;padding:0;max-width:640px;display:grid;gap:12px}
-main.lite .pain-l li{background:var(--card);border-radius:16px;padding:16px 20px}
-main.lite .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
-main.lite .feats .card h3{margin:0 0 8px}
-main.lite .feats .card p{margin:0}
-main.lite .narrow{max-width:760px}
-@media (max-width:899px){main.lite .hero-lite{padding-top:96px}main.lite .hero-lite .wrap{grid-template-columns:1fr;gap:32px}main.lite .feats{grid-template-columns:1fr}}
+main .narrow{max-width:760px}
