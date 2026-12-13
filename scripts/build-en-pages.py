@@ -850,6 +850,7 @@ def write_sitemap() -> None:
     spec = importlib.util.spec_from_file_location("build_vs", ROOT / "scripts" / "build-vs.py")
     vs = importlib.util.module_from_spec(spec); spec.loader.exec_module(vs)
     blocks.extend(vs.sitemap_blocks(lastmod))
+    blocks.extend(vs.article_sitemap_blocks(lastmod))
     for extra in UA_ONLY_SITEMAP:
         loc = ORIGIN + extra["uk"]
         blocks.append(

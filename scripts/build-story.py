@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214h"
+V = "20261214k"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -404,6 +404,7 @@ CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"),
             ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
 
 
+PRICING_LINK = {"ua": "Ціни StableFit", "en": "StableFit pricing", "pl": "Cennik StableFit", "ru": "Цены StableFit (укр.)"}
 VS_LINK = {"ua": "Порівняння додатків", "en": "App comparisons", "pl": "Porównanie aplikacji", "ru": "Сравнение приложений (укр.)"}  # /vs/ hub
 VS_IN_PRICING = {  # SEO 13.12: the pricing article links to the comparison hub
     "ua": 'Ціни інших додатків поруч: <a href="/vs/">StableFit, Trainerize, TrueCoach і Everfit - порівняння</a>.',
@@ -428,7 +429,7 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
             f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{home}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
-            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + f'<a href="{up}{d}vs/">{e(VS_LINK[lang])}</a></div>'
+            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + f'<a href="{up}{d}vs/">{e(VS_LINK[lang])}</a><a href="{up}{d}pricing/">{e(PRICING_LINK[lang])}</a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
             f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')

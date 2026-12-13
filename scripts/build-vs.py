@@ -67,7 +67,7 @@ def render(body):
                 i += 1
             head = "".join(f"<th>{inline(c)}</th>" for c in rows[0])
             trs = "".join("<tr>" + "".join((f'<th scope="row">{inline(c)}</th>' if k == 0 else f"<td>{inline(c)}</td>") for k, c in enumerate(r)) + "</tr>" for r in rows[1:])
-            out.append(f'<div class="vs-table" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>')
+            out.append(f'<div class="vs-table{" vs-table--3" if len(rows[0]) <= 3 else ""}" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{trs}</tbody></table></div>')
             continue
         if re.match(r"(- |\d+\. )", ln):
             tag = "ol" if ln[0].isdigit() else "ul"
@@ -209,3 +209,220 @@ if __name__ == "__main__":
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(new)
         print("ok", out.relative_to(ROOT))
+
+
+# ---- SEO articles and /pricing/ (SEO 13.12, package 1) ---------------------------------------------------------
+# Source: content/articles/{ua,en,pl}/<slug>.md (copied from docs/marketing/seo/articles). Only texts marked
+# "отпр." (sent to the landing) in its README are listed here; drafts in progress stay out.
+ART_SRC = ROOT / "content" / "articles"
+ARTICLES = {
+    "pricing": ("ua", "en", "pl"),
+    "free-app-for-personal-trainers": ("ua", "en", "pl"),
+    "personal-training-prices": ("ua",),
+    "how-much-personal-trainers-earn": ("ua",),
+    "best-apps-for-personal-trainers-2026": ("ua",),
+}
+FAQ_H = ("Часті питання", "FAQ", "Najczęstsze pytania")
+DIR = {"ua": "", "en": "en/", "pl": "pl/"}
+BLOG = {"ua": "Блог", "en": "Blog", "pl": "Blog"}
+READ = {"ua": "Читати", "en": "Read", "pl": "Czytaj"}
+MONTHS = {"ua": "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
+          "en": "January February March April May June July August September October November December",
+          "pl": "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia"}
+
+
+def date_label(iso, lang):
+    y, m, d = iso.split("-")
+    mon = MONTHS[lang].split()[int(m) - 1]
+    return f"{mon} {int(d)}, {y}" if lang == "en" else f"{int(d)} {mon} {y}"
+
+
+def article(lang, slug):
+    text = (ART_SRC / lang / f"{slug}.md").read_text()
+    fm, body = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S).groups()
+    meta = {k: v.strip().strip('"') for k, v in re.findall(r"^(\w+):\s*(.*)$", fm, re.M)}
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S).strip()
+    faq, cur = [], None
+    in_faq = False
+    for ln in body.split("\n"):  # questions and answers for FAQPage, same words as the page
+        if ln.startswith("## "):
+            in_faq = ln[3:].strip() in FAQ_H
+        elif in_faq and ln.startswith("### "):
+            cur = [ln[4:].strip(), []]; faq.append(cur)
+        elif in_faq and cur and ln.strip():
+            cur[1].append(ln.strip())
+    strip = lambda s: re.sub(r"<[^>]+>", "", inline(s))
+    faq = [(strip(q), strip(" ".join(a))) for q, a in faq]
+    page_type = meta.get("type") == "page"
+    path = f"/{DIR[lang]}{slug}/" if page_type else f"/{DIR[lang]}blog/{slug}/"
+    return dict(lang=lang, slug=slug, meta=meta, body=body, faq=faq, page=page_type, path=path)
+
+
+def render_article(body):
+    """Like render(), plus: ### under the FAQ heading become <details> questions; > quotes; links kept."""
+    out, lines, i, in_faq = [], body.split("\n"), 0, False
+    while i < len(lines):
+        ln = lines[i]
+        if not ln.strip():
+            i += 1; continue
+        if ln.startswith("## "):
+            in_faq = ln[3:].strip() in FAQ_H
+            out.append(f"<h2>{inline(ln[3:])}</h2>"); i += 1; continue
+        if ln.startswith("### "):
+            if in_faq:
+                q = ln[4:]; i += 1; a = []
+                while i < len(lines) and not lines[i].startswith("#"):
+                    if lines[i].strip():
+                        a.append(lines[i].strip())
+                    i += 1
+                out.append(f'<details class="vs-faq"><summary>{inline(q)}</summary><p>{inline(" ".join(a))}</p></details>')
+                continue
+            out.append(f"<h3>{inline(ln[4:])}</h3>"); i += 1; continue
+        if ln.startswith("> "):
+            out.append(f"<blockquote><p>{inline(ln[2:])}</p></blockquote>"); i += 1; continue
+        if ln.startswith("|") or re.match(r"(- |\d+\. )", ln):
+            j = i
+            while j < len(lines) and lines[j].strip() and (lines[j].startswith("|") == ln.startswith("|")) and (ln.startswith("|") or re.match(r"(- |\d+\. )", lines[j])):
+                j += 1
+            out.append(render("\n".join(lines[i:j]))[1]); i = j; continue
+        para = []
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |\d+\. |> )", lines[i]):
+            para.append(lines[i]); i += 1
+        out.append(f"<p>{inline(' '.join(para))}</p>")
+    return "\n          ".join(out)
+
+
+def article_page(a, langs):
+    lang, m = a["lang"], a["meta"]
+    url = ORIGIN + a["path"]
+    alts = {HL[l]: ORIGIN + article(l, a["slug"])["path"] for l in langs}
+    alt_links = ""
+    if len(alts) > 1:
+        alt_links = "".join(f'\n  <link rel="alternate" hreflang="{c}" href="{u}">' for c, u in alts.items())
+        alt_links += f'\n  <link rel="alternate" hreflang="x-default" href="{alts.get("uk", url)}">'
+    og = f"{ORIGIN}/assets/images/og/{'blog' if not a['page'] else 'home'}.{HL[lang]}.jpg"  # shortcut: section images until og-images draws per-article covers
+    title = m["title"] if "StableFit" in m["title"] else m["title"] + " - StableFit"
+    e = lambda s: html.escape(s, quote=True)
+    graph = [{"@type": "WebPage" if a["page"] else "BlogPosting", "@id": url + "#page", "url": url, "inLanguage": HL[lang],
+              ("name" if a["page"] else "headline"): m["title"], "description": m["description"], "image": og,
+              "isPartOf": {"@id": f"{ORIGIN}/#website"}, "publisher": {"@id": f"{ORIGIN}/#organization"},
+              **({} if a["page"] else {"datePublished": m["date"], "dateModified": m["date"], "author": {"@type": "Organization", "name": "StableFit", "url": ORIGIN + "/"}}),
+              "about": {"@id": f"{ORIGIN}/#app"} if a["page"] else None}]
+    graph[0] = {k: v for k, v in graph[0].items() if v is not None}
+    crumbs = [("StableFit", f"{ORIGIN}/{DIR[lang]}")] + ([] if a["page"] else [(BLOG[lang], f"{ORIGIN}/{DIR[lang]}blog/")]) + [(m["title"], url)]
+    graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": nm, "item": u} for n, (nm, u) in enumerate(crumbs)]})
+    if a["faq"]:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": t}} for q, t in a["faq"]]})
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    crumb = "" if a["page"] else f'<p class="blog-meta"><a href="/{DIR[lang]}blog/">{BLOG[lang]}</a> · <time datetime="{m["date"]}">{date_label(m["date"], lang)}</time></p>'
+    content = render_article(a["body"]).replace('href="/#download"', f'href="/{DIR[lang]}#download"')
+    cls = "page-doc page-vs" + ("" if a["page"] else " page-blog")
+    return f"""<!DOCTYPE html>
+<html lang="{HL[lang]}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="StableFit">
+  <meta name="description" content="{e(m['description'])}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{url}">{alt_links}
+  <meta property="og:type" content="{'website' if a['page'] else 'article'}">
+  <meta property="og:site_name" content="StableFit">
+  <meta property="og:url" content="{url}">
+  <meta property="og:title" content="{e(m['title'])}">
+  <meta property="og:description" content="{e(m['description'])}">
+  <meta property="og:image" content="{og}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="{OGL[lang]}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{og}">
+  <title>{e(title)}</title>
+  <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style/normalize.css">
+  <link rel="stylesheet" href="/style/style.css">
+  <link rel="stylesheet" href="/style/adaptive.css">
+  <script type="application/ld+json">{ld}</script>
+</head>
+<body class="{cls}">
+  <header class="top" data-site></header>
+
+  <main class="doc-page">
+    <div class="doc-container">
+      <article class="doc-section" aria-labelledby="doc-main-title">
+        <header class="doc-hero">
+          <h1 id="doc-main-title" class="doc-title">{inline(m['title'])}</h1>
+          {crumb}
+        </header>
+        <div class="doc-content">
+          {content}
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site"></footer>
+  <script src="/script/main.js?v=0"></script>
+</body>
+</html>
+"""
+
+
+def all_articles():
+    return [article(l, s) for s, ls in ARTICLES.items() for l in ls]
+
+
+def article_sitemap_blocks(lastmod):
+    blocks = []
+    for a in all_articles():
+        langs = ARTICLES[a["slug"]]
+        links = ""
+        if len(langs) > 1:
+            alts = {HL[l]: ORIGIN + article(l, a["slug"])["path"] for l in langs}
+            links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{c}" href="{u}"/>' for c, u in alts.items())
+            links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{alts["uk"]}"/>'
+        blocks.append(f"  <url>\n    <loc>{ORIGIN + a['path']}</loc>\n    <lastmod>{lastmod(a['path'].strip('/') + '/index.html')}</lastmod>\n"
+                      f"    <changefreq>monthly</changefreq>\n    <priority>{'0.8' if a['page'] else '0.7'}</priority>{links}\n  </url>")
+    return blocks
+
+
+def blog_cards(lang):
+    """Cards for the new articles on top of the blog index (no cover yet: the plain card style)."""
+    cards = []
+    for a in sorted((x for x in all_articles() if x["lang"] == lang and not x["page"]), key=lambda x: x["meta"]["date"], reverse=True):
+        m = a["meta"]
+        cards.append(f'<a class="blog-index-card" href="{a["path"]}" data-md><span class="blog-index-card-body">'
+                     f'<h2 class="blog-index-card-title">{html.escape(m["title"])}</h2><p class="blog-index-card-lead">{html.escape(m["description"])}</p>'
+                     f'<span class="blog-index-card-foot"><time class="blog-index-card-meta" datetime="{m["date"]}">{date_label(m["date"], lang)}</time>'
+                     f'<span class="blog-index-card-action"><span>{READ[lang]}</span></span></span></span></a>')
+    return "".join(cards)
+
+
+def build_articles():
+    for a in all_articles():
+        out = ROOT / a["path"].strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        page = article_page(a, ARTICLES[a["slug"]])
+        assert "—" not in page, a["path"]
+        out.write_text(page)
+        print("ok", out.relative_to(ROOT))
+    for a in all_articles():  # links to articles not written yet stay plain text until those pages exist
+        f = ROOT / a["path"].strip("/") / "index.html"
+        live = lambda u: u == "/" or (ROOT / u.strip("/") / "index.html").is_file() or (ROOT / u.strip("/")).is_file()
+        f.write_text(re.sub(r'<a href="(/[^"#?]*)[^"]*">(.*?)</a>', lambda m: m.group(0) if live(m.group(1)) else m.group(2), f.read_text()))
+    for lang in ("ua", "en", "pl"):
+        f = ROOT / DIR[lang] / "blog" / "index.html"
+        h = re.sub(r'<a class="blog-index-card" href="[^"]*" data-md>.*?</a>\n\s*', "", f.read_text(), flags=re.S)
+        first = h.find("<a\n", h.find("blog-index-card") - 300)
+        assert first > 0, f
+        f.write_text(h[:first] + blog_cards(lang) + "\n            " + h[first:])
+
+
+if __name__ == "__main__":
+    build_articles()

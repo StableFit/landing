@@ -65,7 +65,7 @@ main.doc-page{padding-top:56px}
 .page-vs .doc-content th,.page-vs .doc-content td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.06)}
 .page-vs .doc-content thead th{color:#fff;font-weight:600;background:rgba(255,255,255,.03)}
 .page-vs .doc-content thead th:nth-child(2),.page-vs .doc-content td:nth-child(2){background:rgba(124,92,255,.10)}
-.page-vs .doc-content tbody th{color:#fff;font-weight:500;white-space:nowrap}
+.page-vs .doc-content tbody th{color:#fff;font-weight:500;width:32%}
 .page-vs .doc-content td{color:rgba(255,255,255,.72)}
 .page-vs .doc-content tr:last-child>*{border-bottom:0}
 .page-vs .vs-note{font-size:14px;color:rgba(255,255,255,.55)}
@@ -77,3 +77,5 @@ main.doc-page{padding-top:56px}
 .page-vs .vs-under{font-size:14px;color:rgba(255,255,255,.55);margin-top:8px}
 .page-vs .vs-fine{font-size:13px;color:rgba(255,255,255,.45);margin-top:32px}
 @media (max-width:700px){.page-vs .doc-content tbody th{white-space:normal;min-width:120px}.page-vs .doc-content table{font-size:14px}.page-vs .doc-content th,.page-vs .doc-content td{padding:10px 12px}}
+.page-vs .doc-content .vs-table--3 table{min-width:0}
+@media (max-width:700px){.page-vs .doc-content .vs-table--3 th,.page-vs .doc-content .vs-table--3 td{padding:10px 8px;font-size:13px;overflow-wrap:anywhere}}
