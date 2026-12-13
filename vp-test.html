@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>viewport test</title>
+<style>body{font:18px/1.5 system-ui;background:#111;color:#eee;padding:16px}b{color:#9f8bff}pre{white-space:pre-wrap;font-size:16px}</style>
+</head>
+<body>
+<h1>Тест ширини</h1>
+<pre id="out"></pre>
+<script>
+// shortcut: throwaway test page for the Xiaomi desktop-mode check, not committed
+var log = function (label) {
+  document.getElementById("out").textContent += label + "\n"
+    + "innerWidth: " + innerWidth + "\nscreen.width: " + screen.width
+    + "\ntouch: " + navigator.maxTouchPoints + "\nmobile UA: " + /Android|Mobile/.test(navigator.userAgent)
+    + "\nUA: " + navigator.userAgent + "\n\n";
+};
+log("1) як є");
+if (navigator.maxTouchPoints > 0 && screen.width < 900 && innerWidth >= 900) {
+  document.getElementById("vp").setAttribute("content", "width=" + screen.width + ",initial-scale=1");
+  setTimeout(function () { log("2) після виправлення meta viewport"); }, 500);
+}
+</script>
+</body>
+</html>
