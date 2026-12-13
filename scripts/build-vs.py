@@ -21,7 +21,7 @@ def inline(s):
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + (' target="_blank" rel="noopener nofollow"' if m.group(2).startswith("http") else "") + f">{m.group(1)}</a>", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<i>\1</i>", s)
-    return re.sub(r"`([^`]+)`", r"\1", s)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
 
 
 def parse(path):
@@ -221,6 +221,10 @@ ARTICLES = {
     "personal-training-prices": ("ua",),
     "how-much-personal-trainers-earn": ("ua",),
     "best-apps-for-personal-trainers-2026": ("ua",),
+    "fop-for-personal-trainer": ("ua",),  # package 2
+    "client-payments-for-trainers": ("ua",),
+    "personal-trainer-client-tracking-template": ("ua",),
+    "client-intake-form-for-personal-trainers": ("ua",),
 }
 FAQ_H = ("Часті питання", "FAQ", "Najczęstsze pytania")
 DIR = {"ua": "", "en": "en/", "pl": "pl/"}
@@ -278,6 +282,11 @@ def render_article(body):
                 out.append(f'<details class="vs-faq"><summary>{inline(q)}</summary><p>{inline(" ".join(a))}</p></details>')
                 continue
             out.append(f"<h3>{inline(ln[4:])}</h3>"); i += 1; continue
+        if ln.startswith("```"):  # formulas in the spreadsheet article
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append("<pre><code>" + html.escape("\n".join(lines[i + 1:j]), quote=False) + "</code></pre>"); i = j + 1; continue
         if ln.startswith("> "):
             out.append(f"<blockquote><p>{inline(ln[2:])}</p></blockquote>"); i += 1; continue
         if ln.startswith("|") or re.match(r"(- |\d+\. )", ln):
@@ -286,7 +295,7 @@ def render_article(body):
                 j += 1
             out.append(render("\n".join(lines[i:j]))[1]); i = j; continue
         para = []
-        while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |\d+\. |> )", lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |\d+\. |> |```)", lines[i]):
             para.append(lines[i]); i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
     return "\n          ".join(out)
@@ -404,6 +413,20 @@ def blog_cards(lang):
     return "".join(cards)
 
 
+VS_BLOCK = {  # owner 13.12: comparison pages get their own block on the blog index
+    "ua": ("Порівняння", ("/vs/", "/vs/excel-telegram-crm/", "/vs/trainer-apps-ukraine/", "/vs/trainerize/")),
+    "en": ("Comparisons", ("/en/vs/", "/en/vs/trainerize/", "/en/vs/truecoach/", "/en/vs/everfit/")),
+    "pl": ("Porównania", ("/pl/vs/", "/pl/vs/trainerize/", "/pl/vs/everfit/", "/pl/vs/fitebo/")),
+}
+
+
+def vs_block(lang):
+    by = {p["slug"]: p for p in pages()}
+    cards = "".join(f'<a class="vs-card" href="{u}"><b>{html.escape(re.sub(r" - StableFit$", "", by[u]["title"]))}</b>'
+                    f'<span>{html.escape(by[u]["desc"])}</span></a>' for u in VS_BLOCK[lang][1])
+    return f'<section class="vs-block" data-vsblock><h2>{VS_BLOCK[lang][0]}</h2><div class="vs-cards">{cards}</div></section>'
+
+
 def build_articles():
     for a in all_articles():
         out = ROOT / a["path"].strip("/") / "index.html"
@@ -419,6 +442,8 @@ def build_articles():
     for lang in ("ua", "en", "pl"):
         f = ROOT / DIR[lang] / "blog" / "index.html"
         h = re.sub(r'<a class="blog-index-card" href="[^"]*" data-md>.*?</a>\n\s*', "", f.read_text(), flags=re.S)
+        h = re.sub(r'\s*<section class="vs-block" data-vsblock>.*?</section>', "", h, flags=re.S)
+        h = h.replace('<div class="blog-index-list">', vs_block(lang) + '\n          <div class="blog-index-list">', 1)
         first = h.find("<a\n", h.find("blog-index-card") - 300)
         assert first > 0, f
         f.write_text(h[:first] + blog_cards(lang) + "\n            " + h[first:])

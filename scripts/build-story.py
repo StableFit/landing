@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214k"
+V = "20261214n"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -410,6 +410,11 @@ VS_IN_PRICING = {  # SEO 13.12: the pricing article links to the comparison hub
     "ua": 'Ціни інших додатків поруч: <a href="/vs/">StableFit, Trainerize, TrueCoach і Everfit - порівняння</a>.',
     "en": 'Other apps\' prices side by side: <a href="/en/vs/">StableFit, Trainerize, TrueCoach and Everfit compared</a>.',
     "pl": 'Ceny innych aplikacji obok siebie: <a href="/pl/vs/">StableFit, Trainerize, TrueCoach i Everfit - porównanie</a>.'}
+VS_IN_ARTICLE = {  # owner 13.12: articles about choosing an app link to the comparisons
+    "ua": 'Конкретні додатки поруч: <a href="/vs/">StableFit, Trainerize, TrueCoach і Everfit - порівняння</a>.',
+    "en": 'Specific apps side by side: <a href="/en/vs/">StableFit, Trainerize, TrueCoach and Everfit compared</a>.',
+    "pl": 'Konkretne aplikacje obok siebie: <a href="/pl/vs/">StableFit, Trainerize, TrueCoach i Everfit - porównanie</a>.'}
+VS_LINKED = {"blog/personal-trainer-app-pricing/", "blog/app-for-personal-trainers/", "blog/crm-for-personal-trainers/"}
 USEFUL = {  # SEO audit 13.12 (M1): pillar articles linked from every page
     "ua": ("Корисне", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Що має бути в додатку"),
                        ("how-trainers-track-client-progress", "Як відстежувати прогрес"), ("personal-trainer-app-pricing", "Скільки коштує додаток"))),
@@ -527,9 +532,10 @@ def restyle_pages():
         h = h.replace("</body>", f'  <script src="/script/winter.js?v={V}" defer></script>\n</body>', 1)
         if base == "blog/":
             h = og_blog(h, lang)
-        if base == "blog/personal-trainer-app-pricing/":
+        if base in VS_LINKED:
             h = re.sub(r'\s*<p data-vs>.*?</p>', "", h)
-            h = re.sub(r'(\s*)(<a\s+href="/(?:en/|pl/)?#download-app")', lambda m: f'{m.group(1)}<p data-vs>{VS_IN_PRICING[lang]}</p>{m.group(1)}{m.group(2)}', h, count=1)
+            txt = VS_IN_PRICING[lang] if base == "blog/personal-trainer-app-pricing/" else VS_IN_ARTICLE[lang]
+            h = re.sub(r'(\s*)(<a\s+href="/(?:en/|pl/)?#download-app")', lambda m: f'{m.group(1)}<p data-vs>{txt}</p>{m.group(1)}{m.group(2)}', h, count=1)
         m = re.fullmatch(r"blog/([\w-]+)/", base)
         if m:
             h = re.sub(r'\s*<aside class="related" data-related>.*?</aside>', "", h, flags=re.S)

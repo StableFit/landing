@@ -79,3 +79,13 @@ main.doc-page{padding-top:56px}
 @media (max-width:700px){.page-vs .doc-content tbody th{white-space:normal;min-width:120px}.page-vs .doc-content table{font-size:14px}.page-vs .doc-content th,.page-vs .doc-content td{padding:10px 12px}}
 .page-vs .doc-content .vs-table--3 table{min-width:0}
 @media (max-width:700px){.page-vs .doc-content .vs-table--3 th,.page-vs .doc-content .vs-table--3 td{padding:10px 8px;font-size:13px;overflow-wrap:anywhere}}
+.page-blog .vs-block{margin:0 0 40px}
+.page-blog .vs-block h2{margin:0 0 16px}
+.page-blog .vs-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.page-blog .doc-content a.vs-card{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:24px;background:var(--card);color:#fff;text-decoration:none}
+.page-blog .doc-content a.vs-card:hover{background:#1b1b1b}
+.page-blog .vs-card span{font-size:14px;line-height:1.45;color:rgba(255,255,255,.6)}
+@media (max-width:700px){.page-blog .vs-cards{grid-template-columns:1fr}}
+.page-vs .doc-content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.page-vs .doc-content pre{background:var(--card);border-radius:16px;padding:16px;overflow-x:auto;margin:12px 0 20px}
+.page-vs .doc-content pre code{background:none;padding:0;font-size:14px;line-height:1.5;white-space:pre}

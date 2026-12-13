@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk" class="winter">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="StableFit">
+  <meta name="description" content="Таблиця обліку клієнтів тренера в Google Sheets: 4 аркуші, робочі формули залишку занять і доходу за місяць, підсвітка і де таблиця перестає працювати.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://stable-fit.com/blog/personal-trainer-client-tracking-template/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StableFit">
+  <meta property="og:url" content="https://stable-fit.com/blog/personal-trainer-client-tracking-template/">
+  <meta property="og:title" content="Таблиця обліку клієнтів тренера: шаблон Google Sheets">
+  <meta property="og:description" content="Таблиця обліку клієнтів тренера в Google Sheets: 4 аркуші, робочі формули залишку занять і доходу за місяць, підсвітка і де таблиця перестає працювати.">
+  <meta property="og:image" content="https://stable-fit.com/assets/images/og/blog.uk.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://stable-fit.com/assets/images/og/blog.uk.jpg">
+  <title>Таблиця обліку клієнтів тренера: шаблон Google Sheets - StableFit</title>
+  <link rel="icon" href="/assets/favicon/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style/normalize.css">
+  <link rel="stylesheet" href="/style/style.css">
+  <link rel="stylesheet" href="/style/adaptive.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://stable-fit.com/blog/personal-trainer-client-tracking-template/#page", "url": "https://stable-fit.com/blog/personal-trainer-client-tracking-template/", "inLanguage": "uk", "headline": "Таблиця обліку клієнтів тренера: шаблон Google Sheets", "description": "Таблиця обліку клієнтів тренера в Google Sheets: 4 аркуші, робочі формули залишку занять і доходу за місяць, підсвітка і де таблиця перестає працювати.", "image": "https://stable-fit.com/assets/images/og/blog.uk.jpg", "isPartOf": {"@id": "https://stable-fit.com/#website"}, "publisher": {"@id": "https://stable-fit.com/#organization"}, "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "StableFit", "url": "https://stable-fit.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "StableFit", "item": "https://stable-fit.com/"}, {"@type": "ListItem", "position": 2, "name": "Блог", "item": "https://stable-fit.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Таблиця обліку клієнтів тренера: шаблон Google Sheets", "item": "https://stable-fit.com/blog/personal-trainer-client-tracking-template/"}]}, {"@type": "FAQPage", "@id": "https://stable-fit.com/blog/personal-trainer-client-tracking-template/#faq", "mainEntity": [{"@type": "Question", "name": "Як вести облік клієнтів тренеру в таблиці?", "acceptedAnswer": {"@type": "Answer", "text": "Зроби чотири аркуші: Клієнти, Тренування, Оплати і Заміри. Кожне тренування і кожна оплата - окремий рядок, імена клієнтів - з випадаючого списку. Залишок занять рахуй формулою SUMIFS мінус COUNTIFS, а не руками, і вноси дані в той самий день."}}, {"@type": "Question", "name": "Яка формула рахує залишок занять в абонементі?", "acceptedAnswer": {"@type": "Answer", "text": "У Google Таблиці з українською локаллю: =SUMIFS('Оплати'!D:D;'Оплати'!B:B;A2)-COUNTIFS('Тренування'!B:B;A2;'Тренування'!D:D;\"виконано\"). Перша частина складає всі куплені заняття клієнта, друга віднімає проведені. З англійською локаллю заміни крапку з комою на кому."}}, {"@type": "Question", "name": "Excel чи Google Таблиці для тренера?", "acceptedAnswer": {"@type": "Answer", "text": "Для соло-тренера зручніше Google Таблиці: безкоштовно, відкривається з телефону в залі і зберігається в хмарі. Формули зі статті працюють і в Excel (MAXIFS і MINIFS - з Excel 2019 або Microsoft 365). Excel без OneDrive живе на одному компʼютері, і з телефону після тренування його не заповниш."}}, {"@type": "Question", "name": "До скількох клієнтів вистачає таблиці?", "acceptedAnswer": {"@type": "Answer", "text": "Приблизно до 10, якщо дисципліновано вносити дані того ж дня. Далі таблиця все ще рахує правильно, але ти витрачаєш дедалі більше часу на перенесення даних з чатів, а клієнт не бачить ні програми, ні свого прогресу. Коли таблиця почне заважати, встанови додаток для персонального тренера і перенеси трьох клієнтів - безкоштовно, без картки. Залишок занять і дохід за місяць там рахуються самі. Спробувати безкоштовно"}}]}]}</script>
+  <link rel="stylesheet" href="/style/site.css?v=20261214n">
+</head>
+<body class="page-doc page-vs page-blog">
+  <header class="top" data-site><div class="wrap"><a class="logo" href="/"><img class="ny" src="/assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"></a><nav><div class="lang"><a href="/blog/personal-trainer-client-tracking-template/" hreflang="uk" lang="uk" aria-current=page>UA</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/pl/" hreflang="pl" lang="pl">PL</a></div><a class="btn" href="/#download">Спробувати безкоштовно</a></nav></div></header>
+
+  <main class="doc-page">
+    <div class="doc-container">
+      <article class="doc-section" aria-labelledby="doc-main-title">
+        <header class="doc-hero">
+          <h1 id="doc-main-title" class="doc-title">Таблиця обліку клієнтів тренера: шаблон Google Sheets</h1>
+          <p class="blog-meta"><a href="/blog/">Блог</a> · <time datetime="2026-12-13">13 грудня 2026</time></p>
+        </header>
+        <div class="doc-content">
+          <p>Таблиця обліку клієнтів тренера в Google Sheets - це чотири аркуші: Клієнти, Тренування, Оплати і Заміри. Тренування й оплати ти вносиш рядками, а формули самі рахують, скільки занять лишилось у пакеті, скільки ти заробив за місяць і кого давно не було. Нижче - структура кожного аркуша, формули, які можна скопіювати, і чесно про те, де така таблиця перестає справлятися.</p>
+          <p>Шаблон розрахований на соло-тренера в залі чи онлайн з кількома клієнтами. Його можна зібрати за вечір у безкоштовних Google Таблицях (Google Sheets) або в Excel.</p>
+          <h2>Структура таблиці: 4 аркуші</h2>
+          <p>Головне правило: одна подія - один рядок. Провів тренування - новий рядок у «Тренування». Клієнт заплатив - новий рядок в «Оплати». Не переписуй цифри руками в картці клієнта, хай їх рахують формули. Тоді таблиця не розʼїдеться через місяць.</p>
+          <p>Друге правило: імʼя клієнта всюди пишеться однаково. «Оля К.» і «Ольга К.» для формули - дві різні людини. Тому в аркушах «Тренування», «Оплати» і «Заміри» колонку «Клієнт» зроби випадаючим списком: <b>Дані → Перевірка даних</b>, правило «випадний список з діапазону», і вкажи <code>'Клієнти'!A2:A</code>.</p>
+          <h3>Аркуш «Клієнти»</h3>
+          <p>Один рядок - один клієнт. Колонки G і H - формули, решту заповнюєш сам.</p>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead><tbody><tr><th scope="row">1</th><td>Імʼя</td><td>Контакт</td><td>Ціль</td><td>Старт</td><td>Формат</td><td>Статус</td><td>Занять лишилось</td><td>Останнє тренування</td></tr><tr><th scope="row">2</th><td>Оля К.</td><td>@olya_k</td><td>мінус 5 кг, сила</td><td>01.09.2026</td><td>зал</td><td>активний</td><td>формула</td><td>формула</td></tr><tr><th scope="row">3</th><td>Максим Д.</td><td>+380…</td><td>підготовка до забігу</td><td>15.10.2026</td><td>онлайн</td><td>активний</td><td>формула</td><td>формула</td></tr></tbody></table></div>
+          <p>Для «Формат» і «Статус» теж зроби випадаючі списки: зал / онлайн / гібрид і активний / пауза / пішов. Це знадобиться для підсвітки нижче.</p>
+          <h3>Аркуш «Тренування»</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><th scope="row">1</th><td>Дата</td><td>Клієнт</td><td>Програма</td><td>Статус</td></tr><tr><th scope="row">2</th><td>02.12.2026</td><td>Оля К.</td><td>Ноги + кор, тиждень 3</td><td>виконано</td></tr><tr><th scope="row">3</th><td>03.12.2026</td><td>Максим Д.</td><td>Біг, інтервали</td><td>пропуск</td></tr></tbody></table></div>
+          <p>Статус - випадаючий список: виконано / пропуск / скасовано. «Програма» - коротка назва або посилання на окремий аркуш чи документ з вправами. Підходи й вагу в цей аркуш краще не писати: рядок на кожен підхід швидко перетворить файл на тисячі рядків.</p>
+          <h3>Аркуш «Оплати»</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><th scope="row">1</th><td>Дата</td><td>Клієнт</td><td>Сума, грн</td><td>Пакет, занять</td><td>Занять лишилось</td></tr><tr><th scope="row">2</th><td>01.12.2026</td><td>Оля К.</td><td>4800</td><td>8</td><td>формула</td></tr><tr><th scope="row">3</th><td>05.12.2026</td><td>Максим Д.</td><td>2400</td><td>4</td><td>формула</td></tr></tbody></table></div>
+          <p>Сума і кількість занять - тільки числа, без «грн» і «шт» у клітинці, інакше формула їх не порахує. Цифри в прикладі умовні, став свої.</p>
+          <h3>Аркуш «Заміри»</h3>
+          <div class="vs-table" tabindex="0"><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody><tr><th scope="row">1</th><td>Дата</td><td>Клієнт</td><td>Вага, кг</td><td>Талія, см</td><td>Стегна, см</td><td>Груди, см</td><td>Вага від старту</td></tr><tr><th scope="row">2</th><td>01.09.2026</td><td>Оля К.</td><td>68,4</td><td>74</td><td>101</td><td>92</td><td>формула</td></tr><tr><th scope="row">3</th><td>01.12.2026</td><td>Оля К.</td><td>65,9</td><td>71</td><td>98</td><td>90</td><td>формула</td></tr></tbody></table></div>
+          <h2>Формули: залишок занять, дохід за місяць, останнє тренування</h2>
+          <p>Формули нижче написані для Google Таблиці з українською локаллю: роздільник аргументів - крапка з комою, дробова частина - через кому. Якщо в <b>Файл → Налаштування</b> стоїть локаль США, заміни <code>;</code> на <code>,</code>. Назви функцій англійською працюють у будь-якій локалі.</p>
+          <h3>Скільки занять лишилось у пакеті (SUMIFS і COUNTIFS)</h3>
+          <p>У «Клієнти», клітинка G2:</p>
+          <pre><code>=SUMIFS('Оплати'!D:D;'Оплати'!B:B;A2)-COUNTIFS('Тренування'!B:B;A2;'Тренування'!D:D;"виконано")</code></pre>
+          <p>Як це працює: SUMIFS складає всі куплені заняття цього клієнта з аркуша «Оплати», COUNTIFS рахує проведені тренування зі статусом «виконано». Різниця - залишок. Якщо клієнт купив другий пакет, нічого не обнуляється: просто додається новий рядок в «Оплати».</p>
+          <p>Якщо пропуск без попередження в тебе згорає, рахуй і його:</p>
+          <pre><code>=SUMIFS('Оплати'!D:D;'Оплати'!B:B;A2)-COUNTIFS('Тренування'!B:B;A2;'Тренування'!D:D;"виконано")-COUNTIFS('Тренування'!B:B;A2;'Тренування'!D:D;"пропуск")</code></pre>
+          <p>Протягни формулу вниз на всіх клієнтів. В «Оплати», клітинка E2, та сама формула, тільки замість <code>A2</code> - <code>B2</code>: тоді залишок видно біля кожної оплати.</p>
+          <p>Відʼємне число означає, що клієнт тренується в борг.</p>
+          <h3>Останнє тренування (MAXIFS)</h3>
+          <p>У «Клієнти», клітинка H2:</p>
+          <pre><code>=MAXIFS('Тренування'!A:A;'Тренування'!B:B;A2;'Тренування'!D:D;"виконано")</code></pre>
+          <p>Постав колонці H формат <b>Формат → Число → Дата</b>. Якщо тренувань ще не було, формула поверне нуль і клітинка покаже 30.12.1899 - це нормально.</p>
+          <h3>Дохід за поточний місяць (SUMIFS з датами)</h3>
+          <p>В окремій клітинці, наприклад на аркуші «Оплати» в G1:</p>
+          <pre><code>=SUMIFS(C:C;A:A;"&gt;="&amp;EOMONTH(TODAY();-1)+1;A:A;"&lt;="&amp;EOMONTH(TODAY();0))</code></pre>
+          <p><code>EOMONTH(TODAY();-1)+1</code> - перше число поточного місяця, <code>EOMONTH(TODAY();0)</code> - останнє. Першого числа нічого міняти не треба, місяць зміниться сам.</p>
+          <p>Щоб подивитися будь-який місяць, введи в G2 перше число місяця (наприклад 01.11.2026), а в G3:</p>
+          <pre><code>=SUMIFS(C:C;A:A;"&gt;="&amp;G2;A:A;"&lt;"&amp;EDATE(G2;1))</code></pre>
+          <p>Важливо: дата в колонці A має бути датою, а не текстом. Перевір просто: дата притиснута до правого краю клітинки. Якщо до лівого - це текст, і формула її пропустить.</p>
+          <h3>Вага від старту (MINIFS)</h3>
+          <p>В «Заміри», клітинка G2:</p>
+          <pre><code>=C2-SUMIFS(C:C;B:B;B2;A:A;MINIFS(A:A;B:B;B2))</code></pre>
+          <p>MINIFS знаходить дату першого заміру цього клієнта, SUMIFS бере вагу з тієї дати. Результат - мінус 2,5 кг чи плюс 1 кг від старту. Для талії чи стегон заміни C на D або E. Формула розраховує, що першого дня в клієнта один замір.</p>
+          <h2>Умовне форматування: «пакет закінчується» і «давно не було»</h2>
+          <p>Виділи на аркуші «Клієнти» діапазон <code>A2:H</code>, відкрий <b>Формат → Умовне форматування</b> і в списку умов вибери останній пункт - власну формулу (в англійському інтерфейсі Custom formula is).</p>
+          <div class="vs-table vs-table--3" tabindex="0"><table><thead><tr><th>Правило</th><th>Формула</th><th>Колір</th></tr></thead><tbody><tr><th scope="row">Пакет закінчується (2 заняття або менше)</th><td><code>=AND($A2&lt;&gt;"";$G2&lt;=2)</code></td><td>жовтий</td></tr><tr><th scope="row">Давно не було (понад 10 днів)</th><td><code>=AND($A2&lt;&gt;"";$F2="активний";TODAY()-$H2&gt;10)</code></td><td>червоний</td></tr></tbody></table></div>
+          <p><code>$A2&lt;&gt;""</code> потрібне, щоб не фарбувати порожні рядки. Перевірку статусу «активний» у другому правилі додано, щоб не підсвічувати тих, хто на паузі. Число 10 зміни під свій графік: для клієнта, який ходить двічі на тиждень, тривожно вже після 7 днів.</p>
+          <p>Якщо рядок підпадає під обидва правила, колір береться з того, що вище в списку. Порядок міняється перетягуванням у панелі умовного форматування.</p>
+          <h2>Як вести облік клієнтів у таблиці щодня</h2>
+          <p>Таблиця працює, тільки якщо дані туди потрапляють у той самий день. Простий ритм:</p>
+          <ol><li><b>Після кожного тренування</b> - рядок у «Тренування». З телефону, у застосунку Google Таблиці, поки клієнт ще в залі.</li><li><b>Після кожної оплати</b> - рядок в «Оплати». Залишок у «Клієнти» перерахується сам.</li><li><b>Раз на тиждень</b> - відкрити «Клієнти» і пройтися по жовтих і червоних рядках: кому нагадати про оплату, кому написати «як ти?».</li><li><b>Раз на 2-4 тижні</b> - заміри в «Заміри».</li><li><b>Першого числа</b> - глянути дохід за минулий місяць.</li></ol>
+          <p>Перед стартом з новим клієнтом заповни анкету: цілі, травми, досвід, графік. Що туди включити - у статті <a href="/blog/client-intake-form-for-personal-trainers/">анкета нового клієнта для тренера</a>.</p>
+          <h2>Де таблиця перестає працювати</h2>
+          <p>Таблиця нормально тягне приблизно до 10 клієнтів. Trainerize у своєму гайді називає схожу межу - 10-15 клієнтів. Формули й далі рахують правильно. Ламається все навколо них:</p>
+          <ul><li><b>Клієнт не бачить свого рядка.</b> Відкрити йому файл не можна: там усі інші клієнти і їхні оплати. Окремий файл на кожного означає дублювати дані руками.</li><li><b>Немає нагадувань.</b> Таблиця підсвітить, що пакет закінчується, але тільки коли ти її відкриєш. Клієнту вона нічого не напише. Налаштувати сповіщення можна через Apps Script, але це вже програмування.</li><li><b>Фото і прогрес.</b> Фото до / після можна вставити в клітинку, але порівнювати їх у телефоні незручно, а файл важчає.</li><li><b>Програма не в телефоні клієнта.</b> Клієнт отримує скріншот чи посилання на документ, підходи записує в нотатки або в Telegram, а ти потім переносиш у таблицю. Або не переносиш.</li><li><b>Ламається від однієї помилки.</b> Інше написання імені, видалений рядок, дата як текст - і залишок занять показує неправду, а ти дізнаєшся про це від клієнта.</li></ul>
+          <p>Якщо в тебе троє клієнтів і всі в залі - таблиці може вистачити надовго. Якщо клієнтів більше 10 або половина онлайн, основний час іде на перенесення даних з чатів у клітинки. Детальніше про це - у статті <a href="/blog/excel-and-telegram-are-not-a-crm-for-coaches/">чому Excel і Telegram не CRM для тренера</a> і в порівнянні <a href="/vs/excel-telegram-crm/">Excel і Telegram проти CRM</a>.</p>
+          <h2>Коли таблиця заважає: як перенести клієнтів</h2>
+          <p>Перенесення не потребує вихідного: можна переносити по кілька клієнтів на день, поки таблиця ще працює. План по днях - у статті <a href="/blog/move-clients-from-excel-in-a-week/">як перенести клієнтів з Excel за тиждень</a>.</p>
+          <p>У StableFit те, що в шаблоні робили формули, рахується саме: скільки занять лишилось у пакеті кожного клієнта, дохід і неоплачені заняття за місяць, нагадування про оплату тобі і клієнту. Клієнт бачить свою програму в телефоні, сам вносить підходи, їжу і заміри, а ти бачиш кожен підхід після тренування. Тренування в застосунку клієнта працює і без інтернету. Якщо клієнт не хоче нічого встановлювати, ведеш його сам.</p>
+          <p>До 3 клієнтів - безкоштовно назавжди, без картки. Більше трьох - Plus від $8,33 на місяць (при оплаті за рік, $99.99) або $19.99 при оплаті щомісяця, через App Store чи Google Play (у магазині ціна в гривнях і може трохи відрізнятися).</p>
+          <h2>Часті питання</h2>
+          <details class="vs-faq"><summary>Як вести облік клієнтів тренеру в таблиці?</summary><p>Зроби чотири аркуші: Клієнти, Тренування, Оплати і Заміри. Кожне тренування і кожна оплата - окремий рядок, імена клієнтів - з випадаючого списку. Залишок занять рахуй формулою SUMIFS мінус COUNTIFS, а не руками, і вноси дані в той самий день.</p></details>
+          <details class="vs-faq"><summary>Яка формула рахує залишок занять в абонементі?</summary><p>У Google Таблиці з українською локаллю: <code>=SUMIFS('Оплати'!D:D;'Оплати'!B:B;A2)-COUNTIFS('Тренування'!B:B;A2;'Тренування'!D:D;"виконано")</code>. Перша частина складає всі куплені заняття клієнта, друга віднімає проведені. З англійською локаллю заміни крапку з комою на кому.</p></details>
+          <details class="vs-faq"><summary>Excel чи Google Таблиці для тренера?</summary><p>Для соло-тренера зручніше Google Таблиці: безкоштовно, відкривається з телефону в залі і зберігається в хмарі. Формули зі статті працюють і в Excel (MAXIFS і MINIFS - з Excel 2019 або Microsoft 365). Excel без OneDrive живе на одному компʼютері, і з телефону після тренування його не заповниш.</p></details>
+          <details class="vs-faq"><summary>До скількох клієнтів вистачає таблиці?</summary><p>Приблизно до 10, якщо дисципліновано вносити дані того ж дня. Далі таблиця все ще рахує правильно, але ти витрачаєш дедалі більше часу на перенесення даних з чатів, а клієнт не бачить ні програми, ні свого прогресу. Коли таблиця почне заважати, встанови <a href="/">додаток для персонального тренера</a> і перенеси трьох клієнтів - безкоштовно, без картки. Залишок занять і дохід за місяць там рахуються самі. <a href="/#download">Спробувати безкоштовно</a></p></details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site"><div class="wrap foot"><div class="foot-brand"><a class="logo" href="/"><img class="ny" src="/assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39" loading="lazy"></a><p class="mute">Платформа, що обʼєднує фітнес-тренерів та їхніх клієнтів для досягнення видатних результатів.</p><div class="lang"><a href="/blog/personal-trainer-client-tracking-template/" hreflang="uk" lang="uk" aria-current=page>UA</a><a href="/en/" hreflang="en" lang="en">EN</a><a href="/pl/" hreflang="pl" lang="pl">PL</a></div><a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div><div class="foot-col"><p class="foot-h">Платформа</p><a href="/">Для тренерів</a><a href="/support/">Підтримка</a><a href="/blog/">Блог</a></div><div class="foot-col"><p class="foot-h">Корисне</p><a href="/blog/crm-for-personal-trainers/">CRM для тренера</a><a href="/blog/app-for-personal-trainers/">Що має бути в додатку</a><a href="/blog/how-trainers-track-client-progress/">Як відстежувати прогрес</a><a href="/blog/personal-trainer-app-pricing/">Скільки коштує додаток</a><a href="/vs/">Порівняння додатків</a><a href="/pricing/">Ціни StableFit</a></div><div class="foot-col"><p class="foot-h">Контакти</p><a href="mailto:support@stable-fit.com"><img src="/assets/icons/mail-icon.svg" alt="" width="18" height="18" loading="lazy">support@stable-fit.com</a><a href="https://t.me/stable_fit" target=_blank rel=noopener><img src="/assets/icons/tg-icon.svg" alt="" width="18" height="18" loading="lazy">t.me/stable_fit</a><a href="https://www.instagram.com/stablefit.app/" target=_blank rel=noopener><img src="/assets/icons/instagram-icon.svg" alt="" width="18" height="18" loading="lazy">instagram.com/stablefit.app</a><a href="https://www.threads.com/@stablefit.app" target=_blank rel=noopener><img src="/assets/icons/threads-icon.svg" alt="" width="18" height="18" loading="lazy">threads.com/@stablefit.app</a><a href="https://www.linkedin.com/company/stablefit" target=_blank rel=noopener><img src="/assets/icons/linkedin-icon.svg" alt="" width="18" height="18" loading="lazy">linkedin.com/company/stablefit</a></div><div class="foot-col"><p class="foot-h">Деталі компанії</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div><div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="/privacy-policy/">Політика конфіденційності</a><a href="/terms-and-conditions/">Умови використання</a></span></div></div></footer>
+  <script src="/script/main.js?v=20261214n"></script>
+  <script src="/script/winter.js?v=20261214n" defer></script>
+</body>
+</html>

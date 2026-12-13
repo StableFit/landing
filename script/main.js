@@ -111,7 +111,7 @@
   function isLocalizedPath(pathname) {
     const stripped = stripLocalePrefix(pathname);
     if (stripped === "/" || stripped === "") return true;
-    return /^\/(for-clients|support|privacy-policy|terms-and-conditions|coach|blog(\/[\w-]+)?)\/?$/i.test(stripped);
+    return /^\/(for-clients|support|privacy-policy|terms-and-conditions|coach|pricing|blog(\/[\w-]+)?|vs(\/[\w-]+)?)\/?$/i.test(stripped); // /vs/ and /pricing/ (SEO 13.12) have UA/EN/PL copies
   }
 
   function withLocalePrefix(pathname, dictLang) {
