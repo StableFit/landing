@@ -25,7 +25,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:min(45vh,42
 footer.site{display:block;width:100%;overflow-wrap:anywhere;padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;line-height:1.55;text-align:left;
   background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.06)}
 footer.site p{margin:0}
-footer.site .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr 1.1fr;gap:32px;align-items:start}
+footer.site .wrap.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;align-items:start}
 .foot-brand{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .foot-brand p{max-width:300px}
 .foot-col{display:flex;flex-direction:column;gap:2px}
@@ -36,9 +36,8 @@ footer.site .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr 
 .foot-under{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
 .foot-under span{display:flex;gap:20px;flex-wrap:wrap}
 .foot-under a{color:var(--mute);text-decoration:none}
-@media (min-width:900px) and (max-width:1199px){footer.site .wrap.foot{grid-template-columns:1fr 1fr 1fr}footer.site .wrap.foot .foot-brand{grid-column:1/-1}}
+@media (min-width:900px) and (max-width:1199px){footer.site .wrap.foot{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}}
 @media (max-width:899px){footer.site .wrap.foot{grid-template-columns:1fr 1fr;gap:24px}.foot-brand,.foot-under{grid-column:1/-1}.foot-col a{min-height:44px}}
-@media (max-width:480px){footer.site .wrap.foot{grid-template-columns:1fr}}
 
 /* content: the header is in the flow now (was fixed at top:24px) */
 main.doc-page{padding-top:56px}
@@ -89,3 +88,21 @@ main.doc-page{padding-top:56px}
 .page-vs .doc-content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
 .page-vs .doc-content pre{background:var(--card);border-radius:16px;padding:16px;overflow-x:auto;margin:12px 0 20px}
 .page-vs .doc-content pre code{background:none;padding:0;font-size:14px;line-height:1.5;white-space:pre}
+.foot-col a{white-space:nowrap}.foot-under .foot-legal{display:block;font-size:13px;line-height:1.5;color:var(--mute);max-width:720px}
+@media (max-width:480px){footer .wrap.foot,footer.site .wrap.foot{grid-template-columns:1fr 1fr;column-gap:16px}footer .foot-brand,footer .foot-under,footer .foot-col:nth-child(4){grid-column:1/-1}}
+/* owner 13.12: FAQ on articles, /pricing/ and /vs/ - one list with an even gap and a round chevron like the home page */
+.doc-content .faq-list{display:flex;flex-direction:column;gap:10px}
+.doc-content .faq-list .vs-faq{margin:0;background:var(--card);border-radius:20px;padding:0}
+.doc-content .vs-faq summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none;color:#fff;font-weight:600}
+.doc-content .vs-faq summary::-webkit-details-marker{display:none}
+.doc-content .vs-faq .fq-q{flex:1}
+.doc-content .vs-faq .fq-c{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--mute);transition:transform .25s,border-color .25s,color .25s}
+.doc-content .vs-faq:hover .fq-c{color:#fff}
+.doc-content .vs-faq[open] .fq-c{transform:rotate(180deg);border-color:rgba(124,95,254,.6);color:#fff}
+.doc-content .vs-faq p{margin:0;padding:0 20px 18px}
+@media (prefers-reduced-motion:reduce){.doc-content .vs-faq .fq-c{transition:none}}
+/* owner 13.12 "header and footer flicker": opaque bars, no backdrop blur over the animated snow canvas */
+.top,footer.site{background:#0a0a0a;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* footer review 13.12: socials as one icon row on phones, legal segments never break inside, labels may wrap on narrow phones */
+.foot-soc{display:flex;flex-direction:column;gap:2px}.foot-col a:hover img{filter:brightness(2)}.foot-legal .nw{white-space:nowrap;display:inline}
+@media (max-width:480px){.foot-col a{white-space:normal;line-height:1.3}.foot-soc{flex-direction:row;gap:8px}.foot-soc a{width:44px;justify-content:center;font-size:0;gap:0}.foot-soc img{width:20px;height:20px}}

@@ -39,6 +39,11 @@ def parse(path):
                 title=meta["Title"].strip("`"), desc=meta["Description"].strip("`"))
 
 
+def faq_group(html_out):
+    """Owner 13.12: FAQ cards sit in one list with a small even gap (not the 40px gap of .doc-content)."""
+    return re.sub(r'(<details class="vs-faq">.*?</details>(?:\s*<details class="vs-faq">.*?</details>)*)', r'<div class="faq-list">\1</div>', html_out, flags=re.S)
+
+
 def render(body):
     """The small markdown the SEO texts use: ## / ###, paragraphs, tables, lists, **Q** + answer FAQ, the CTA block."""
     out, h1, lines, i = [], "", body.split("\n"), 0
@@ -92,7 +97,7 @@ def render(body):
             a = []
             while i < len(lines) and lines[i].strip() and not lines[i].startswith(("#", "**")):
                 a.append(lines[i]); i += 1
-            out.append(f'<details class="vs-faq"><summary>{inline(q)}</summary><p>{inline(" ".join(a))}</p></details>')
+            out.append(f'<details class="vs-faq"><summary><span class="fq-q">{inline(q)}</span><span class="fq-c" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p>{inline(" ".join(a))}</p></details>')
             continue
         para = []
         while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |\d+\. )", lines[i]):
@@ -100,7 +105,7 @@ def render(body):
         txt = " ".join(para)
         cls = ' class="vs-note"' if txt.startswith(("*", "Перевірено", "Checked", "Sprawdzono", "Sprawdzone")) else ""
         out.append(f"<p{cls}>{inline(txt)}</p>")
-    return h1, "\n          ".join(out)
+    return h1, faq_group("\n          ".join(out))
 
 
 def page(p, h1, content):
@@ -221,14 +226,16 @@ ARTICLES = {
     "personal-training-prices": ("ua", "en", "pl"),
     "how-much-personal-trainers-earn": ("ua", "en", "pl"),
     "best-apps-for-personal-trainers-2026": ("ua", "en", "pl"),
-    "fop-for-personal-trainer": ("ua",),  # package 2
+    "fop-for-personal-trainer": ("ua", "pl"),  # package 2
     "client-payments-for-trainers": ("ua", "en", "pl"),
     "personal-trainer-client-tracking-template": ("ua", "en", "pl"),
     "client-intake-form-for-personal-trainers": ("ua", "en", "pl"),
     "gym-vs-online-personal-training": ("ua", "en", "pl"),  # package 3-4
-    "how-to-become-a-personal-trainer": ("ua",),
-    "how-to-write-a-workout-program-for-clients": ("ua",),
-    "how-to-get-personal-training-clients": ("ua",),
+    "how-to-become-a-personal-trainer": ("ua", "en", "pl"),
+    "how-to-write-a-workout-program-for-clients": ("ua", "en", "pl"),
+    "how-to-get-personal-training-clients": ("ua", "en", "pl"),
+    "how-to-manage-personal-training-clients": ("ua", "en", "pl"),  # package 5
+    "how-to-start-online-coaching": ("ua", "en", "pl"),
     "trainer-during-blackouts": ("ua",),
 }
 FAQ_H = ("Часті питання", "FAQ", "Najczęstsze pytania")
@@ -290,7 +297,7 @@ def render_article(body):
                     if lines[i].strip():
                         a.append(lines[i].strip())
                     i += 1
-                out.append(f'<details class="vs-faq"><summary>{inline(q)}</summary><p>{inline(" ".join(a))}</p></details>')
+                out.append(f'<details class="vs-faq"><summary><span class="fq-q">{inline(q)}</span><span class="fq-c" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><p>{inline(" ".join(a))}</p></details>')
                 continue
             out.append(f"<h3>{inline(ln[4:])}</h3>"); i += 1; continue
         if ln.startswith("```"):  # formulas in the spreadsheet article
@@ -309,7 +316,7 @@ def render_article(body):
         while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||- |\d+\. |> |```)", lines[i]):
             para.append(lines[i]); i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
-    return "\n          ".join(out)
+    return faq_group("\n          ".join(out))
 
 
 def article_page(a, langs):

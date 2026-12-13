@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214o"
+V = "20261214t"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -135,7 +135,7 @@ T = {
           "Ціна в сторі у твоїй валюті може відрізнятися."),
   faq=("Питання", (
        ("Клієнту обовʼязково ставити застосунок?", "Ні. Можеш вести клієнта сам: тренування, їжа і заміри - у твоїй картці. Якщо поставить - вноситиме все сам, безкоштовно."),
-       ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: $19,99 на місяць або $99,99 на рік, з пробним періодом."),
+       ("Скільки це коштує?", "До 3 клієнтів - безкоштовно назавжди. Більше - Plus: від $8,33 на місяць при оплаті за рік ($99,99) або $19,99 щомісяця, з пробним періодом."),
        ("Хто бачить дані моїх клієнтів?", "Тільки ти і сам клієнт, якщо в нього є акаунт. Дані видаляються разом з акаунтом."),
        ("Що буде, якщо не продовжу Plus?", "Клієнти стають доступні тільки для перегляду, поки їх більше 3 і немає підписки. Додати більше 3 клієнтів без Plus не можна."),
        ("Підходить для онлайну і для залу?", "Так. У залі ведеш тренування з клієнтом, онлайн - клієнт тренується сам, а ти бачиш результат."),
@@ -211,7 +211,7 @@ T = {
           "The store price in your currency may differ."),
   faq=("Questions", (
        ("Does my client have to install the app?", "No. You can track a client yourself: workouts, food and measurements live in your client card. If they install it, they log everything themselves, for free."),
-       ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: $19.99 a month or $99.99 a year, with a free trial."),
+       ("How much does it cost?", "Up to 3 clients - free forever. More - Plus: from $8.33 a month billed yearly ($99.99) or $19.99 monthly, with a free trial."),
        ("Who can see my clients' data?", "Only you and the client, if they have an account. The data is deleted together with the account."),
        ("What if I don't renew Plus?", "Your clients become read-only while you have more than 3 and no subscription. Without Plus you can't add more than 3 clients."),
        ("Does it work for online and in-person training?", "Yes. In the gym you run the workout with your client; online your client trains alone and you see the result."),
@@ -287,7 +287,7 @@ T = {
           "Cena w sklepie w twojej walucie może się różnić."),
   faq=("Pytania", (
        ("Czy klient musi instalować aplikację?", "Nie. Możesz prowadzić klienta sam: treningi, jedzenie i pomiary są w twojej karcie klienta. Jeśli zainstaluje - wpisuje wszystko sam, za darmo."),
-       ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: $19,99 miesięcznie lub $99,99 rocznie, z okresem próbnym."),
+       ("Ile to kosztuje?", "Do 3 klientów - za darmo na zawsze. Więcej - Plus: od $8,33 miesięcznie przy płatności rocznej ($99,99) lub $19,99 co miesiąc, z okresem próbnym."),
        ("Kto widzi dane moich klientów?", "Tylko ty i klient, jeśli ma konto. Dane są usuwane razem z kontem."),
        ("Co się stanie, jeśli nie przedłużę Plus?", "Klienci są dostępni tylko do odczytu, dopóki jest ich więcej niż 3, a ty nie masz subskrypcji. Bez Plus nie dodasz więcej niż 3 klientów."),
        ("Czy działa online i na siłowni?", "Tak. Na siłowni prowadzisz trening z klientem, online klient trenuje sam, a ty widzisz wynik."),
@@ -369,7 +369,7 @@ T["ru"] = dict(
            "Отмени в любой момент в App Store или Google Play."),
           "Цена в сторе в твоей валюте может отличаться. Интерфейс приложения и поддержка - на украинском и английском."),
   faq=("Вопросы", (
-       ("Сколько стоит программа для тренера StableFit?", "До 3 клиентов - бесплатно навсегда. Больше - Plus: $19,99 в месяц или $99,99 в год, с пробным периодом до 14 дней."),
+       ("Сколько стоит программа для тренера StableFit?", "До 3 клиентов - бесплатно навсегда. Больше - Plus: от $8,33 в месяц при оплате за год ($99,99) или $19,99 ежемесячно, с пробным периодом до 14 дней."),
        ("Клиенту обязательно ставить приложение?", "Нет. Можешь вести клиента сам: тренировки, питание и замеры - в твоей карточке. Если поставит - будет вносить всё сам, бесплатно."),
        ("Можно ли вести оплаты и абонементы?", "Да. Видно доход и долги за месяц и сколько тренировок осталось в пакете у каждого клиента. Напоминание об оплате приложение отправляет само."),
        ("Кто видит данные моих клиентов?", "Только ты и сам клиент, если у него есть аккаунт. Данные удаляются вместе с аккаунтом."),
@@ -398,14 +398,12 @@ FOOT = {
                platform="Платформа", coaches="Для тренеров", support="Поддержка", blog="Блог", contacts="Контакты",
                company="Данные компании", privacy="Политика конфиденциальности", terms="Условия использования", scan="сканируй, чтобы скачать"),
 }
-CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"), ("tg", "https://t.me/stable_fit", "t.me/stable_fit"),
-            ("instagram", "https://www.instagram.com/stablefit.app/", "instagram.com/stablefit.app"),
-            ("threads", "https://www.threads.com/@stablefit.app", "threads.com/@stablefit.app"),
-            ("linkedin", "https://www.linkedin.com/company/stablefit", "linkedin.com/company/stablefit"))
+CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"), ("tg", "https://t.me/stable_fit", "Telegram"),
+            ("instagram", "https://www.instagram.com/stablefit.app/", "Instagram"),
+            ("threads", "https://www.threads.com/@stablefit.app", "Threads"),
+            ("linkedin", "https://www.linkedin.com/company/stablefit", "LinkedIn"))  # owner 13.12: short names, full URLs broke mid-word
 
 
-PRICING_LINK = {"ua": "Ціни StableFit", "en": "StableFit pricing", "pl": "Cennik StableFit", "ru": "Цены StableFit (укр.)"}
-VS_LINK = {"ua": "Порівняння додатків", "en": "App comparisons", "pl": "Porównanie aplikacji", "ru": "Сравнение приложений (укр.)"}  # /vs/ hub
 VS_IN_PRICING = {  # SEO 13.12: the pricing article links to the comparison hub
     "ua": 'Ціни інших додатків поруч: <a href="/vs/">StableFit, Trainerize, TrueCoach і Everfit - порівняння</a>.',
     "en": 'Other apps\' prices side by side: <a href="/en/vs/">StableFit, Trainerize, TrueCoach and Everfit compared</a>.',
@@ -415,15 +413,15 @@ VS_IN_ARTICLE = {  # owner 13.12: articles about choosing an app link to the com
     "en": 'Specific apps side by side: <a href="/en/vs/">StableFit, Trainerize, TrueCoach and Everfit compared</a>.',
     "pl": 'Konkretne aplikacje obok siebie: <a href="/pl/vs/">StableFit, Trainerize, TrueCoach i Everfit - porównanie</a>.'}
 VS_LINKED = {"blog/personal-trainer-app-pricing/", "blog/app-for-personal-trainers/", "blog/crm-for-personal-trainers/"}
-USEFUL = {  # SEO audit 13.12 (M1): pillar articles linked from every page
-    "ua": ("Корисне", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Що має бути в додатку"),
-                       ("how-trainers-track-client-progress", "Як відстежувати прогрес"), ("personal-trainer-app-pricing", "Скільки коштує додаток"))),
-    "en": ("Useful", (("crm-for-personal-trainers", "CRM for personal trainers"), ("app-for-personal-trainers", "What a coaching app needs"),
-                      ("how-trainers-track-client-progress", "Tracking client progress"), ("personal-trainer-app-pricing", "Coaching app pricing"))),
-    "pl": ("Przydatne", (("crm-for-personal-trainers", "CRM dla trenera"), ("app-for-personal-trainers", "Co ma mieć aplikacja"),
-                         ("how-trainers-track-client-progress", "Jak śledzić postępy"), ("personal-trainer-app-pricing", "Ile kosztuje aplikacja"))),
-    "ru": ("Полезное (укр.)", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Что должно быть в приложении"),
-                              ("how-trainers-track-client-progress", "Как отслеживать прогресс"), ("personal-trainer-app-pricing", "Сколько стоит приложение"))),
+USEFUL = {  # SEO audit 13.12 (M1) + owner 13.12: short one-line labels; paths from the language root
+    "ua": ("Корисне", (("blog/crm-for-personal-trainers/", "CRM для тренера"), ("blog/app-for-personal-trainers/", "Що має бути в додатку"),
+                       ("blog/how-trainers-track-client-progress/", "Прогрес клієнтів"), ("pricing/", "Ціни"), ("vs/", "Порівняння"))),
+    "en": ("Useful", (("blog/crm-for-personal-trainers/", "CRM for trainers"), ("blog/app-for-personal-trainers/", "What an app needs"),
+                      ("blog/how-trainers-track-client-progress/", "Client progress"), ("pricing/", "Pricing"), ("vs/", "Comparisons"))),
+    "pl": ("Przydatne", (("blog/crm-for-personal-trainers/", "CRM dla trenera"), ("blog/app-for-personal-trainers/", "Co ma mieć aplikacja"),
+                         ("blog/how-trainers-track-client-progress/", "Postępy klientów"), ("pricing/", "Cennik"), ("vs/", "Porównania"))),
+    "ru": ("Полезное", (("blog/crm-for-personal-trainers/", "CRM для тренера"), ("blog/app-for-personal-trainers/", "Что нужно в приложении"),
+                        ("blog/how-trainers-track-client-progress/", "Прогресс клиентов"), ("pricing/", "Цены"), ("vs/", "Сравнение"))),
 }
 
 
@@ -434,10 +432,10 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<p class="mute">{e(F["desc"])}</p><div class="lang">{switch}</div>'
             f'<a href="https://censuus.com/a/stablefit-pro-00c5?utm_source=badge&amp;utm_medium=badge" rel="noopener"><img src="https://censuus.com/badge/stablefit-pro-00c5.svg?theme=dark&amp;accent=violet&amp;radius=20" alt="StableFit PRO ranked on Censuus" width="200" height="60" loading="lazy"></a></div>'
             f'<div class="foot-col"><p class="foot-h">{e(F["platform"])}</p><a href="{home}">{e(F["coaches"])}</a><a href="{up}{d}support/">{e(F["support"])}</a><a href="{up}{d}blog/">{e(F["blog"])}</a></div>'
-            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}blog/{slug}/">{e(x)}</a>' for slug, x in USEFUL[lang][1]) + f'<a href="{up}{d}vs/">{e(VS_LINK[lang])}</a><a href="{up}{d}pricing/">{e(PRICING_LINK[lang])}</a></div>'
-            f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"{"" if k == "mail" else " target=_blank rel=noopener"}><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS) + '</div>'
-            f'<div class="foot-col"><p class="foot-h">{e(F["company"])}</p><p class="mute">SavvaDev - Ihor Savva<br>ul. Bobrowiecka 10/67<br>00-728 Warszawa, Poland<br>NIP: 5214103415<br>REGON: 540758121</p></div>'
-            f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
+            f'<div class="foot-col"><p class="foot-h">{e(USEFUL[lang][0])}</p>' + "".join(f'<a href="{up}{d}{path}">{e(x)}</a>' for path, x in USEFUL[lang][1]) + '</div>'
+            f'<div class="foot-col"><p class="foot-h">{e(F["contacts"])}</p>' + "".join(f'<a href="{h}"><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS[:1])
+            + '<div class="foot-soc">' + "".join(f'<a href="{h}" target=_blank rel=noopener aria-label="{x}"><img src="{up}assets/icons/{k}-icon.svg" alt="" width="18" height="18" loading="lazy">{x}</a>' for k, h, x in CONTACTS[1:]) + '</div></div>'
+            f'<div class="foot-under"><span class="foot-legal"><span class="nw">© 2026 SavvaDev - Ihor Savva</span> · <span class="nw">ul. Bobrowiecka 10/67,</span> <span class="nw">00-728 Warszawa, Poland</span> · <span class="nw">NIP 5214103415</span> · <span class="nw">REGON 540758121</span></span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
 
 SITE_SKIP = {"index.html", "en/index.html", "pl/index.html", "ru/index.html"}  # the story pages build their own frame

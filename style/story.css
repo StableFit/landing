@@ -275,10 +275,6 @@ footer{overflow-wrap:anywhere;padding:40px 0 calc(90px + env(safe-area-inset-bot
 .opt p{font-size:14px}
 .note{margin:20px auto 0;max-width:620px;font-size:14px}
 .hero-phone{display:none}
-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
-footer nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--mute)}
-footer nav a:hover{color:#fff}
 
 /* phones: the app is on the first screen; chaos cards peek from behind the phone */
 @media (max-width:899px){
@@ -336,7 +332,6 @@ footer nav a:hover{color:#fff}
 .quote a{color:var(--v2);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 @media (max-width:899px){.quote{padding:18px;border-radius:20px}.quote blockquote{font-size:17px}}
 .save{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:40px;background:rgba(130,91,252,.18);color:#c9b8ff;font-size:12px;font-weight:700;vertical-align:2px}
-@media (max-width:899px){footer .wrap{gap:12px}footer nav{gap:0 4px;max-width:340px}footer nav a{padding:0 6px;font-size:13px}}
 
 .reviews .support{margin-top:20px;font-size:15px}
 .reviews .support a{color:inherit;text-decoration:underline;text-underline-offset:3px}
@@ -393,7 +388,7 @@ footer nav a:hover{color:#fff}
 .qrc-img img{width:108px;height:108px;display:block}
 .qrc-foot{font-size:10px;line-height:14px;text-transform:uppercase;color:var(--mute)}
 footer{text-align:left}
-footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr 1.1fr;gap:32px;align-items:start}
+footer .wrap.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;align-items:start}
 .foot-brand{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .foot-brand p{margin:0;max-width:300px}
 .foot-col{display:flex;flex-direction:column;gap:2px}
@@ -404,9 +399,8 @@ footer .wrap.foot{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.3fr 1.1fr
 .foot-under{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
 .foot-under span{display:flex;gap:20px;flex-wrap:wrap}
 .foot-under a{color:var(--mute);text-decoration:none}
-@media (min-width:900px) and (max-width:1199px){footer .wrap.foot{grid-template-columns:1fr 1fr 1fr}footer .wrap.foot .foot-brand{grid-column:1/-1}}
+@media (min-width:900px) and (max-width:1199px){footer .wrap.foot{grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}}
 @media (max-width:899px){footer .wrap.foot{grid-template-columns:1fr 1fr;gap:24px}.foot-brand,.foot-under{grid-column:1/-1}.foot-col a{min-height:44px}}
-@media (max-width:480px){footer .wrap.foot{grid-template-columns:1fr}}
 /* owner 12.12: lighter chapters - no repeated check icons, one accent line per list */
 .step ul.pts{gap:12px;padding-left:16px;border-left:2px solid rgba(130,91,252,.6)}
 .step ul.pts li{display:block;color:#a9abb3;line-height:1.5}
@@ -471,3 +465,9 @@ footer{background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop
 @media (min-width:900px){.faq{max-width:1080px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}}
 @media (max-width:480px){.faq details p{padding-left:0}}
 main .narrow{max-width:760px}
+.foot-col a{white-space:nowrap}.foot-under .foot-legal{display:block;font-size:13px;line-height:1.5;color:var(--mute);max-width:720px}
+@media (max-width:480px){footer .wrap.foot,footer.site .wrap.foot{grid-template-columns:1fr 1fr;column-gap:16px}footer .foot-brand,footer .foot-under,footer .foot-col:nth-child(4){grid-column:1/-1}}
+.top,footer{background:#0a0a0a;backdrop-filter:none;-webkit-backdrop-filter:none}
+/* footer review 13.12: socials as one icon row on phones, legal segments never break inside, labels may wrap on narrow phones */
+.foot-soc{display:flex;flex-direction:column;gap:2px}.foot-col a:hover img{filter:brightness(2)}.foot-legal .nw{white-space:nowrap;display:inline}
+@media (max-width:480px){.foot-col a{white-space:normal;line-height:1.3}.foot-soc{flex-direction:row;gap:8px}.foot-soc a{width:44px;justify-content:center;font-size:0;gap:0}.foot-soc img{width:20px;height:20px}}

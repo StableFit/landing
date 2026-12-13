@@ -26,11 +26,13 @@ Nie od pierwszego klienta. Masz trzy drogi:
 
 Od 1 stycznia 2026 r. limit jest kwartalny: [225% minimalnego wynagrodzenia, czyli 10 813,50 zł](https://podatki.gov.pl/poradniki-i-informatory/dzialalnosc-nierejestrowana) przychodu należnego w kwartale (stan na 26.11.2026). Wcześniej był miesięczny i wynosił 3 499,50 zł. Warunek: w ciągu ostatnich 60 miesięcy nie prowadziłeś działalności gospodarczej.
 
-Nie płacisz składek ZUS z tego tytułu. Przychód minus udokumentowane koszty wpisujesz do PIT-36 i płacisz podatek według skali (12% i 32%) do 30 kwietnia następnego roku. Gdy przekroczysz limit, w ciągu 7 dni składasz wniosek do CEIDG.
+Bez składek ZUS. Przychód minus udokumentowane koszty wpisujesz do PIT-36 i płacisz podatek według skali (12% i 32%) do 30 kwietnia następnego roku. Gdy przekroczysz limit, w ciągu 7 dni składasz wniosek do CEIDG.
 
 Przykład: 8 treningów tygodniowo po 150 zł to około 5 200 zł miesięcznie, czyli ponad 15 000 zł w kwartale. To już nie jest działalność nierejestrowana. Jeśli masz stałych podopiecznych, ten próg mija szybko.
 
 ## Jaki kod PKD dla trenera personalnego (PKD 2025)
+
+Trener personalny wybiera jako kod główny PKD 85.51.Z. Jeśli otwierasz własne studio, dodajesz 93.13.Z.
 
 Od 1 stycznia 2025 r. obowiązuje nowa klasyfikacja PKD 2025 ([rozporządzenie Rady Ministrów, Dz.U. 2024 poz. 1936](https://eli.gov.pl/eli/DU/2024/1936/ogl)). Firmy zarejestrowane wcześniej mogą same zaktualizować kody w CEIDG do 31 grudnia 2026 r., potem system przypisze je automatycznie.
 
@@ -40,20 +42,20 @@ Od 1 stycznia 2025 r. obowiązuje nowa klasyfikacja PKD 2025 ([rozporządzenie R
 | 93.13.Z | Działalność klubów fitness | gdy prowadzisz własne studio lub klub |
 | 93.19.Z | Działalność sportowa, gdzie indziej niesklasyfikowana | raczej nie dla trenera personalnego |
 
-Wyjaśnienia GUS do PKD 2025 mówią to wprost: działalność profesjonalnych instruktorów, nauczycieli i trenerów sportowych to 85.51.Z. Podklasy 93.13.Z i 93.19.Z wyłączają działalność indywidualnych trenerów i odsyłają do 85.51.Z. Kod 93.19, który często pojawia się w starszych poradnikach, w PKD 2025 obejmuje m.in. sportowców i sędziów, a nie trenerów prowadzących podopiecznych.
+Wyjaśnienia GUS do PKD 2025 mówią to wprost: działalność profesjonalnych instruktorów, nauczycieli i trenerów sportowych to 85.51.Z. Podklasy 93.13.Z i 93.19.Z wyłączają działalność indywidualnych trenerów i odsyłają do 85.51.Z. Kod 93.19 ze starszych poradników obejmuje m.in. sportowców i sędziów.
 
 PKD to kod do rejestru. Stawkę ryczałtu wyznacza symbol PKWiU Twojej usługi, i o tym jest następna sekcja.
 
 ## Ryczałt dla trenera personalnego: 8,5% czy 15%
 
-Poradniki podają tu różne stawki, więc patrzymy w ustawę o zryczałtowanym podatku dochodowym ([tekst ujednolicony w ISAP](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19980930930), stan na 26.08.2026):
+Trener personalny na ryczałcie płaci zwykle 8,5% od przychodu, bo indywidualny trening to usługa edukacyjna (PKWiU 85.51.10.0). Stawka 15% grozi, gdy sprzedajesz usługi klubu fitness z działu 93. Poradniki podają tu różne stawki, więc patrzymy w ustawę o zryczałtowanym podatku dochodowym ([tekst ujednolicony w ISAP](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19980930930), stan na 26.08.2026):
 
 - **8,5%** - [art. 12 ust. 1 pkt 5 lit. c](https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19980930930): usługi w zakresie edukacji, PKWiU dział 85. Indywidualne treningi trenera to PKWiU 85.51.10.0.
 - **15%** - art. 12 ust. 1 pkt 2 lit. z: usługi związane ze sportem, rozrywką i rekreacją, PKWiU dział 93. Tu trafiają usługi klubów fitness i obiektów sportowych (PKWiU 93.13).
 
 Dyrektor KIS w interpretacji z 17 kwietnia 2026 r. (sygn. 0113-KDIPT2-1.4011.741.2022.14.MAP) przyjął stawkę 8,5% dla zajęć nauki pływania sklasyfikowanych w PKWiU 85.51.10.0 i powołał się na wyjaśnienia GUS: usługi indywidualnych instruktorów i trenerów to właśnie 85.51.10.0. Interpretacja dotyczy pływania i wiąże tylko wnioskodawcę, ale pokazuje tok rozumowania urzędu.
 
-Ryzyko 15% pojawia się, gdy sprzedajesz usługę klubu fitness, a nie swój trening: masz własną siłownię, sprzedajesz karnety wstępu albo usługa jest częścią pakietu obiektu. W razie wątpliwości możesz poprosić GUS w Łodzi o opinię klasyfikacyjną albo złożyć wniosek o własną interpretację.
+Ryzyko 15% pojawia się, gdy sprzedajesz usługę klubu fitness, a nie swój trening, np. karnety wstępu do własnej siłowni. Uwaga: w wiążących informacjach stawkowych VAT indywidualny trening w klubie fitness bywał klasyfikowany jako PKWiU 93.13, a trening u klienta w domu jako 85.5. W razie wątpliwości możesz poprosić GUS w Łodzi o opinię klasyfikacyjną albo złożyć wniosek o własną interpretację.
 
 Pozostałe zasady ryczałtu:
 
@@ -67,7 +69,7 @@ Pozostałe zasady ryczałtu:
 
 ## ZUS trenera personalnego w 2026 roku
 
-Składki społeczne przechodzą przez kilka etapów. Kwoty z [zus.pl](https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne) na 2026 r.:
+Trener na JDG przez pierwsze 6 miesięcy nie płaci składek społecznych, przez kolejne 24 płaci 456,18 zł, a potem 1 926,76 zł miesięcznie (z chorobowym). Składkę zdrowotną płaci od pierwszego dnia. Kwoty z [zus.pl](https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/skladki/wysokosc-skladek-na-ubezpieczenia-spoleczne) na 2026 r.:
 
 | Etap | Jak długo | Składki społeczne / mies. |
 |---|---|---|
@@ -104,24 +106,26 @@ Ile realnie zostaje trenerom po wszystkich kosztach, liczymy w tekście [ile zar
 
 ## Kasa fiskalna dla trenera personalnego
 
+Trener personalny potrzebuje kasy fiskalnej dopiero wtedy, gdy sprzedaż dla osób prywatnych przekroczy 20 000 zł w roku. Płatności przelewem na konto firmowe z opisem usługi są zwolnione z kasy niezależnie od kwoty.
+
 Usługi trenera nie są na liście czynności, które zawsze wymagają kasy. Ale nie dostajesz też zwolnienia, które ma edukacja: [rozporządzenie MF z 17 grudnia 2024 r.](https://eli.gov.pl/eli/DU/2024/1902/ogl) zwalnia usługi z działu 85, z wyłączeniem właśnie PKWiU 85.51.10.0. Zostają Ci dwa zwolnienia (oba obowiązują do 31 grudnia 2027 r.):
 
 1. **Limit 20 000 zł.** Bez kasy, dopóki sprzedaż dla osób prywatnych w roku nie przekroczy 20 000 zł. W pierwszym roku limit liczysz proporcjonalnie do okresu działalności.
 2. **Przelew na konto firmowe.** Usługi dla osób prywatnych są zwolnione z kasy, jeśli całą zapłatę dostajesz za pośrednictwem banku na swój rachunek, a z ewidencji i potwierdzenia przelewu jasno wynika, za co klient zapłacił (poz. 42 załącznika).
 
-W praktyce: przelew z opisem "Pakiet 8 treningów, marzec" nie wymaga kasy. Gotówka po treningu wymaga kasy, gdy przekroczysz 20 000 zł. Płatności BLIK-iem, kartą przez terminal albo bramkę płatniczą omów z księgową, bo pieniądze nie zawsze trafiają na konto prosto od klienta. Faktury dla klubu czy firmy nie liczą się do limitu kasowego.
+W praktyce przelew z opisem "Pakiet 8 treningów, marzec" nie wymaga kasy, a gotówka po przekroczeniu limitu - tak. Płatności BLIK-iem, kartą przez terminal albo bramkę płatniczą omów z księgową, bo pieniądze nie zawsze trafiają na konto prosto od klienta. Faktury dla klubu czy firmy nie liczą się do limitu kasowego.
 
 ## VAT dla trenera personalnego
 
 Od 1 stycznia 2026 r. [limit zwolnienia podmiotowego z VAT](https://www.biznes.gov.pl/pl/portal/00246) to 240 000 zł sprzedaży w roku (wcześniej 200 000 zł). Jeśli zaczynasz w trakcie roku, limit liczysz proporcjonalnie.
 
-Treningi personalne z reguły nie korzystają ze zwolnienia przedmiotowego dla edukacji, więc po przekroczeniu limitu doliczasz VAT. W wiążących informacjach stawkowych z ostatnich lat trening personalny dostawał stawkę 23%. Dla większości solo trenerów 240 000 zł rocznie to dużo, więc na starcie zostajesz bez VAT.
+Treningi personalne z reguły nie korzystają ze zwolnienia przedmiotowego dla edukacji, więc po przekroczeniu limitu doliczasz VAT. W wiążących informacjach stawkowych z ostatnich lat trening personalny dostawał stawkę 23%.
 
 ## Umowa z klubem: etat, zlecenie czy B2B
 
 Trener w klubie zwykle pracuje w jednym z trzech układów:
 
-- **Umowa o pracę lub zlecenie.** Klub płaci stawkę za godzinę, rozlicza podatki i składki. Mało papierów, ale klub decyduje o cenie.
+- **Umowa o pracę lub zlecenie.** Klub płaci stawkę za godzinę, rozlicza podatki i składki.
 - **B2B.** Wystawiasz klubowi fakturę za prowadzone treningi. Klient płaci klubowi, klub płaci Tobie.
 - **Wynajem strefy.** Płacisz klubowi za wejście albo abonament, a klient płaci bezpośrednio Tobie. Ty ustalasz cenę i Ty odpowiadasz za kasę fiskalną.
 
@@ -131,7 +135,7 @@ Faktury dla firm podlegają KSeF. Według [podatki.gov.pl](https://podatki.gov.p
 
 ## Jak widzieć przychód w miesiącu
 
-Do podatku liczysz przychód z konta firmowego i z kasy. Ale żeby wiedzieć, czy nie zbliżasz się do limitu działalności nierejestrowanej albo 20 000 zł bez kasy, przyda się bieżąca ewidencja w narzędziu, w którym i tak prowadzisz podopiecznych.
+Żeby wiedzieć, czy nie zbliżasz się do limitu działalności nierejestrowanej albo 20 000 zł bez kasy, przyda się bieżąca ewidencja w narzędziu, w którym i tak prowadzisz podopiecznych.
 
 W StableFit, [aplikacji dla trenera personalnego](/pl/), jest sekcja płatności: przychód i nieopłacone treningi w miesiącu, ile treningów zostało w pakiecie każdego klienta, automatyczne przypomnienia o płatności dla Ciebie i podopiecznego. Pieniądze nie przechodzą przez aplikację, trafiają prosto na Twoje konto. Podatków aplikacja nie liczy. Interfejs jest po angielsku i ukraińsku. Do 3 klientów za darmo, na zawsze i bez karty. Jak sprzedawać pakiety i nie gubić wpłat, piszemy w tekście [płatności od klientów trenera](/pl/blog/client-payments-for-trainers/).
 
