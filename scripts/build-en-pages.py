@@ -819,6 +819,8 @@ def write_sitemap() -> None:
                 links.append(
                     f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}"/>'
                 )
+            if page["uk"] == "/":  # /ru/ (SEO 13.12): one RU page, an alternate of the home pages only
+                links.append(f'    <xhtml:link rel="alternate" hreflang="ru-UA" href="{ORIGIN}/ru/"/>')
             links.append(
                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN + page["uk"]}"/>'
             )
@@ -831,6 +833,19 @@ def write_sitemap() -> None:
                 + "\n".join(links)
                 + "\n  </url>"
             )
+    home_links = "\n".join(
+        f'    <xhtml:link rel="alternate" hreflang="{LOCALES[l]["hreflang"]}" href="{ORIGIN + localized_path("/", l)}"/>' for l in ("ua", "en", "pl"))
+    blocks.append(
+        "  <url>\n"
+        f"    <loc>{ORIGIN}/ru/</loc>\n"
+        f"    <lastmod>{lastmod('ru/index.html')}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>0.8</priority>\n"
+        f"{home_links}\n"
+        f'    <xhtml:link rel="alternate" hreflang="ru-UA" href="{ORIGIN}/ru/"/>\n'
+        f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}/"/>\n'
+        "  </url>"
+    )
     for extra in UA_ONLY_SITEMAP:
         loc = ORIGIN + extra["uk"]
         blocks.append(

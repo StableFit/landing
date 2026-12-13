@@ -9,6 +9,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru-UA" href="https://stable-fit.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/"/>
   </url>
   <url>
@@ -19,6 +20,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru-UA" href="https://stable-fit.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/"/>
   </url>
   <url>
@@ -29,6 +31,7 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru-UA" href="https://stable-fit.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/"/>
   </url>
   <url>
@@ -900,5 +903,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/blog/five-autumn-content-topics-for-coaches/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/blog/five-autumn-content-topics-for-coaches/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/blog/five-autumn-content-topics-for-coaches/"/>
+  </url>
+  <url>
+    <loc>https://stable-fit.com/ru/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://stable-fit.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stable-fit.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://stable-fit.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru-UA" href="https://stable-fit.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stable-fit.com/"/>
   </url>
 </urlset>

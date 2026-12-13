@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214c"
+V = "20261214e"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -54,7 +54,7 @@ FAQ_ICONS = [
     '<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>',  # arrow-right-left
     '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',  # circle-help
 ]
-QO = {"ua": ("«", "»"), "en": ("“", "”"), "pl": ("„", "”")}
+QO = {"ua": ("«", "»"), "en": ("“", "”"), "pl": ("„", "”"), "ru": ("«", "»")}
 PLUS = '<span class="plus"><span>PLUS</span></span>'
 
 # Screens per chapter, the same in every language: id, sky, [(coach screen, client screen, who acts, pulse, extra screens)]
@@ -304,6 +304,53 @@ T = {
 
 # The client list opens the page on phones (design review 12.12: the first phone screen must show the app)
 # Footer and QR cards as on the live site (owner 12.12), without the client-page link
+# /ru/ (owner 13.12, SEO): one commercial page in Russian, indexed, no language switcher, no menu links.
+# Text: docs/marketing/seo/ru/landing.ru.md. Lighter than the story pages: no "day" story. Review left in Ukrainian (option A).
+T["ru"] = {**T["ua"], **dict(  # story-only keys stay UA: built but not used on the lite page
+  lite=True, dir="ru/", html_lang="ru", og="ru_UA", schema="ru-UA", page_url=f"{ORIGIN}/ru/",
+  cta="Попробовать бесплатно",
+  review=("Что говорят тренеры", "2 000+ тренеров · ★ 5.0 в App Store", T["ua"]["review"][2], "Роман Коростенский", "тренер, Варшава · отзыв на украинском", "Фото Романа Коростенского"),
+  title="Программа и CRM для персонального тренера - StableFit",
+  desc="Приложение для тренера: все клиенты в одном месте, а не в 30 чатах. Тренировки, питание, замеры и оплаты. До 3 клиентов - бесплатно, навсегда и без карты.",
+  offer="До 3 клиентов - бесплатно, навсегда и без карты",
+  hero=("Первое украинское приложение для тренеров и клиентов", "Приложение и CRM для персонального тренера",
+        "Все клиенты - в одном приложении, а не в 30 чатах. Тренировки, питание, замеры и оплаты - там, где ты всё видишь.",
+        "До 3 клиентов - бесплатно, без карты · клиенту приложение не обязательно",
+        "Приложение для персонального тренера StableFit: список клиентов"),
+  pain=("Знакомо?", ("Вес «с прошлого раза» ищешь в блокноте.", "Фото обедов и «я ел нормально» - в Telegram.",
+                     "Кто заплатил, а кто должен - в отдельной таблице.", "Напомнить про оплату неудобно, и ты не напоминаешь."),
+        "StableFit собирает это в одном месте: программа для тренера, где у каждого клиента своя карточка."),
+  feats=("Программа для персонального тренера: что внутри", (
+    ("Клиенты и анкеты", "Новый клиент - за минуту: имя и формат работы, приглашение готово. Нужна дополнительная информация - создай свою анкету, клиент заполнит в приложении. Утром видишь сводку: кто что внёс за вчера, кто пропал, у кого оплата."),
+    ("Программа тренировок", "База упражнений с видео и свои упражнения с собственным видео. Конструктор: обычные упражнения, суперсеты, табата, секции, подходы, вес, RIR и темп. Сохрани как шаблон и назначь следующему клиенту."),
+    ("Тренировка в зале", "План и факт рядом, подход - одним тапом. «Прошлый раз» подсказывает вес и повторы. Можно вести нескольких клиентов одновременно и переключаться между ними."),
+    ("Клиент тренируется сам", "Тренировка от тебя - в его приложении, с таймером отдыха. Работает и без интернета - подходы отправятся сами. Ты сразу видишь каждый подход, рекорды, тоннаж и шаги со сном из Health."),
+    ("Питание", "Клиент фотографирует тарелку, сканирует штрихкод или говорит голосом - КБЖУ считаются сами. Норму КБЖУ и воды задаёшь ты, для каждого клиента."),
+    ("Прогресс и замеры", "Графики замеров, разница от старта и с прошлого раза, процент жира из замеров, прогноз, когда клиент дойдёт до цели. Фото «до / после» - в одной позе, рядом на одном экране."),
+    ("Чат", "Голосовые и видеокружочки, комментарий к блюду или технике упражнения - карточка прямо в сообщении. История не теряется."),
+    ("Оплаты", "Доход и долги за месяц, остаток тренировок в пакете у каждого клиента. Напоминание об оплате приложение отправляет само - тебе и клиенту."))),
+  crm=("Чем это отличается от обычной CRM", "Обычная CRM для тренера - это база клиентов, записи и оплаты. В StableFit это тоже есть, но главное другое: программа тренировок, питание и прогресс клиента живут в той же карточке, а клиент видит своё в своём приложении. Рабочее место соло-тренера - в зале и онлайн."),
+  start=("Как начать за 3 шага", "Начни с демо-клиента - за минуту поймёшь, как всё работает.",
+         (("Скачай StableFit", "iPhone или Android."), ("Открой демо-клиента", "Гайд покажет, что где."), ("Добавь своего клиента", "Отправь приглашение или веди сам."))),
+  prices=("Начни бесплатно. Plus - когда клиентов станет больше",
+          ("Бесплатно", "$0", "навсегда", ("До 3 клиентов", "Клиенту приложение бесплатно", "Клиента можно вести самому", "Без карты"), "Начать бесплатно", "Чтобы начать с первыми клиентами"),
+          ("Plus", ("от", "$8,33", "/ мес", "$99,99 за год или $19,99 в месяц · пробный период до 14 дней"), "Попробовать Plus бесплатно",
+           ("Клиенты без лимита", "«Прошлый раз» - вес с прошлой тренировки возле каждого подхода", "Прогноз, когда клиент дойдёт до цели", "Процент жира из замеров", "Анкеты в PDF и CSV"),
+           "Отмени в любой момент в App Store или Google Play."),
+          "Цена в сторе в твоей валюте может отличаться. Интерфейс приложения - на украинском и английском, поддержка отвечает на украинском."),
+  faq=("Вопросы", (
+    ("Сколько стоит программа для тренера StableFit?", "До 3 клиентов - бесплатно навсегда. Больше - Plus: $19,99 в месяц или $99,99 в год, с пробным периодом до 14 дней."),
+    ("Есть ли бесплатная версия?", "Да. Бесплатный тариф - навсегда и без карты: до 3 клиентов со всеми основными функциями. Клиентам приложение бесплатно всегда."),
+    ("Клиенту обязательно ставить приложение?", "Нет. Можешь вести клиента сам: тренировки, питание и замеры - в твоей карточке. Если поставит - будет вносить всё сам, бесплатно."),
+    ("Можно ли вести оплаты и абонементы?", "Да. Видно доход и долги за месяц и сколько тренировок осталось в пакете у каждого клиента. Напоминание об оплате приложение отправляет само."),
+    ("Подходит для онлайна и для зала?", "Да. В зале ведёшь тренировку с клиентом, онлайн - клиент тренируется сам, а ты видишь результат. Работает на iPhone и Android, у тебя и у клиента."),
+    ("Есть ли приложение на русском?", "Интерфейс - на украинском и английском, для тебя и для клиента. Поддержка отвечает на украинском: чат тренеров в Telegram или support@stable-fit.com."))),
+  support=("Поддержка на украинском", "Чат тренеров в Telegram", None),
+  final="Твой следующий рабочий день - уже в StableFit",
+  qr=("QR-код StableFit в App Store", "QR-код StableFit в Google Play"),
+  more_n="Ещё {}", qrhint="Наведи камеру телефона - откроется стор",
+)}
+
 FOOT = {
     "ua": dict(desc="Платформа, що обʼєднує фітнес-тренерів та їхніх клієнтів для досягнення видатних результатів.",
                platform="Платформа", coaches="Для тренерів", support="Підтримка", blog="Блог", contacts="Контакти",
@@ -314,6 +361,9 @@ FOOT = {
     "pl": dict(desc="Platforma, która łączy trenerów fitness i ich klientów, aby osiągać wyjątkowe wyniki.",
                platform="Platforma", coaches="Dla trenerów", support="Wsparcie", blog="Blog", contacts="Kontakt",
                company="Dane firmy", privacy="Polityka prywatności", terms="Warunki korzystania", scan="zeskanuj, aby pobrać"),
+    "ru": dict(desc="Платформа, которая объединяет фитнес-тренеров и их клиентов для выдающихся результатов.",
+               platform="Платформа", coaches="Для тренеров", support="Поддержка", blog="Блог", contacts="Контакты",
+               company="Данные компании", privacy="Политика конфиденциальности", terms="Условия использования", scan="сканируй, чтобы скачать"),
 }
 CONTACTS = (("mail", "mailto:support@stable-fit.com", "support@stable-fit.com"), ("tg", "https://t.me/stable_fit", "t.me/stable_fit"),
             ("instagram", "https://www.instagram.com/stablefit.app/", "instagram.com/stablefit.app"),
@@ -328,6 +378,8 @@ USEFUL = {  # SEO audit 13.12 (M1): pillar articles linked from every page
                       ("how-trainers-track-client-progress", "Tracking client progress"), ("personal-trainer-app-pricing", "Coaching app pricing"))),
     "pl": ("Przydatne", (("crm-for-personal-trainers", "CRM dla trenera"), ("app-for-personal-trainers", "Co ma mieć aplikacja"),
                          ("how-trainers-track-client-progress", "Jak śledzić postępy"), ("personal-trainer-app-pricing", "Ile kosztuje aplikacja"))),
+    "ru": ("Полезное (укр.)", (("crm-for-personal-trainers", "CRM для тренера"), ("app-for-personal-trainers", "Что должно быть в приложении"),
+                              ("how-trainers-track-client-progress", "Как отслеживать прогресс"), ("personal-trainer-app-pricing", "Сколько стоит приложение"))),
 }
 
 
@@ -344,7 +396,7 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<div class="foot-under"><span>© 2026 SavvaDev - Ihor Savva</span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
 
-SITE_SKIP = {"index.html", "en/index.html", "pl/index.html"}  # the story pages build their own frame
+SITE_SKIP = {"index.html", "en/index.html", "pl/index.html", "ru/index.html"}  # the story pages build their own frame
 
 
 CLUSTERS = (  # SEO audit 13.12 (M1): "read next" stays inside the article's topic cluster (same lists as llms.txt)
@@ -386,7 +438,7 @@ def related_block(lang, d, slug):
     return f'<aside class="related" data-related><h2>{h2}</h2><ul>{"".join(items)}</ul><p>{line.format(link)}</p></aside>'
 
 
-OGL = {"ua": "uk", "en": "en", "pl": "pl"}  # og images per language (SEO 13.12, docs/marketing/seo/og)
+OGL = {"ua": "uk", "en": "en", "pl": "pl", "ru": "uk"}  # og images per language (SEO 13.12, docs/marketing/seo/og)
 OG_BLOG_ALT = {"ua": "Блог StableFit", "en": "StableFit blog", "pl": "Blog StableFit"}
 
 
@@ -445,7 +497,7 @@ def restyle_pages():
         f.write_text(h); done += 1
     return done
 
-HERO_SHOT = {"ua": "v2_clients", "en": "en_01_coach_clients_live", "pl": "en_01_coach_clients_live"}
+HERO_SHOT = {"ru": "v2_clients", "ua": "v2_clients", "en": "en_01_coach_clients_live", "pl": "en_01_coach_clients_live"}
 
 
 def build(lang, t):
@@ -568,6 +620,8 @@ def build(lang, t):
     switch = "".join(f'<a href="{up}{d or "./"}" hreflang="{hl}" lang="{hl}"{" aria-current=page" if k == lang else ""}>{n}</a>' for k, n, hl, d in langs)
     d = t["dir"]
     footer = site_footer(lang, up, d, switch)
+    if t.get("lite"):  # /ru/: no switcher, links go to the UA pages (there are no RU ones)
+        footer = site_footer(lang, up, "", "").replace('<div class="lang"></div>', "")
 
     body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}{t["dir"] or "./"}">' + LOGO.format(up=up) + f'></a>'
             f'<nav><div class="lang">{switch}</div>{store_btn("header", "btn sm")}</nav></div></header>\n<main>'
@@ -575,7 +629,23 @@ def build(lang, t):
             + f'<section class="band more" id="more"><div class="wrap"><h2>{e(more_h)}</h2>{items(more)}</div></section>'
             + start + "</div>" + review + prices + faq + dl + f'</main>{footer}<div class="sticky-cta off">{store_btn("sticky")}</div>')
 
-    alt = "".join(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}">' for _, _, hl, d in langs) + f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}/">'
+    if t.get("lite"):
+        ph_h, ph_l, ph_t = t["pain"]
+        fe_h, fe = t["feats"]
+        hero_lite = (f'<section class="band hero-lite"><div class="wrap"><div class="hero-copy"><div class="eyebrow">{e(eb)}</div><h1>{h1}</h1><p>{e(sub)}</p>{cta("hero")}'
+                     f'<p class="fine">{"".join(f"<span>{e(x[0].upper() + x[1:])}</span>" for x in fine.split(" · "))}</p></div>'
+                     f'<div class="phone hero-phone"><div class="scr"><img class="on" src="{A}{HERO_SHOT[lang]}.webp" alt="{e(shot_alt)}" width="600" height="1304" fetchpriority="high" decoding="async"></div></div></div></section>')
+        pain = (f'<section class="band pain"><div class="wrap"><h2 class="center">{e(ph_h)}</h2><ul class="pain-l">' + "".join(f"<li>{e(x)}</li>" for x in ph_l)
+                + f'</ul><p class="mute center lead">{e(ph_t)}</p></div></section>')
+        feats = (f'<section class="band" id="features"><div class="wrap"><h2 class="center">{e(fe_h)}</h2><div class="feats">'
+                 + "".join(f'<div class="card"><h3>{e(a)}</h3><p class="mute">{e(b)}</p></div>' for a, b in fe) + "</div></div></section>")
+        crm = f'<section class="band"><div class="wrap narrow"><h2 class="center">{e(t["crm"][0])}</h2><p class="mute center lead">{e(t["crm"][1])}</p></div></section>'
+        start_lite = start.replace('<div class="time center"><b>21:00</b></div>', "")
+        body = (f'<header class="top"><div class="wrap"><a class="logo" href="{up}ru/">' + LOGO.format(up=up) + f'></a>'
+                f'<nav>{store_btn("header", "btn sm")}</nav></div></header>\n<main class="lite">'
+                + hero_lite + pain + feats + crm + start_lite + review + prices + faq + dl + f'</main>{footer}<div class="sticky-cta off">{store_btn("sticky")}</div>')
+    alt = ("".join(f'<link rel="alternate" hreflang="{hl}" href="{ORIGIN}/{d}">' for _, _, hl, d in langs)
+           + f'<link rel="alternate" hreflang="ru-UA" href="{ORIGIN}/ru/"><link rel="alternate" hreflang="x-default" href="{ORIGIN}/">')
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": "StableFit", "url": f"{ORIGIN}/",
          "logo": {"@type": "ImageObject", "url": f"{ORIGIN}/assets/images/logo.png", "width": 180, "height": 180}, "email": "support@stable-fit.com",
