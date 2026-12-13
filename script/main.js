@@ -964,7 +964,7 @@
 // Analytics, cookie consent and store-link attribution live in script/analytics.js (shared with the home page).
 (() => {
   const s = document.createElement("script");
-  s.src = new URL("analytics.js?v=20261212", document.currentScript.src).href;
+  s.src = new URL("analytics.js?v=20261214u", document.currentScript.src).href;
   s.defer = true;
   document.head.appendChild(s);
 })();

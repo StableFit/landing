@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://stable-fit.com"
-V = "20261214t"
+V = "20261214u"
 # owner 13.12: winter look (hat logo from the app icon, snow) - set False after ~10.01 like the app icon
 WINTER = True
 LOGO = ('<img class="ny" src="{up}assets/images/Logo-ny.svg" alt="StableFit" width="129" height="39"' if WINTER else '<img src="{up}assets/images/Logo.svg" alt="StableFit" width="129" height="27"')
@@ -438,6 +438,9 @@ def site_footer(lang, up, d, switch, cls=""):
             f'<div class="foot-under"><span class="foot-legal"><span class="nw">© 2026 SavvaDev - Ihor Savva</span> · <span class="nw">ul. Bobrowiecka 10/67,</span> <span class="nw">00-728 Warszawa, Poland</span> · <span class="nw">NIP 5214103415</span> · <span class="nw">REGON 540758121</span></span><span><a href="{up}{d}privacy-policy/">{e(F["privacy"])}</a><a href="{up}{d}terms-and-conditions/">{e(F["terms"])}</a></span></div></div></footer>')
 
 
+FB_DOMAIN_VERIFICATION = ""  # Meta Business > Brand safety > Domains > meta-tag content; owner gives it. Empty = no tag.
+
+
 SITE_SKIP = {"index.html", "en/index.html", "pl/index.html", "ru/index.html"}  # the story pages build their own frame
 
 
@@ -548,6 +551,7 @@ HERO_SHOT = {"ru": "v2_clients", "ua": "v2_clients", "en": "en_01_coach_clients_
 
 def build(lang, t):
     up = "../" if t["dir"] else ""
+    fb_verify = f'<meta name="facebook-domain-verification" content="{e(FB_DOMAIN_VERIFICATION)}">' if FB_DOMAIN_VERIFICATION else ""
     A = f"{up}assets/story/"
     def qr_card(href, icon, store, dev, img, alt, place):
         return (f'<a class="qrc" href="{href}" data-place="{place}" target="_blank" rel="noopener"><span class="qrc-top"><span class="qrc-store">'
@@ -700,7 +704,7 @@ def build(lang, t):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A0A0A"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0A0A0A"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">{fb_verify}
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <meta name="robots" content="index, follow, max-image-preview:large">

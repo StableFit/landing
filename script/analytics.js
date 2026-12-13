@@ -6,6 +6,10 @@
   const POSTHOG_HOST = "https://eu.i.posthog.com";
   // App Store Connect > Apps > App Analytics > Campaigns > provider token. Empty = App Store links stay untagged.
   const APPSTORE_PROVIDER_TOKEN = "";
+  // Ad pixels (owner 13.12: Meta + Google, collect audiences before campaigns). Empty = nothing loads.
+  const META_PIXEL_ID = "";           // Meta Events Manager > Data sources > Pixel ID (digits)
+  const GOOGLE_TAG_ID = "";           // Google Ads > Tools > Google tag, "AW-XXXXXXXXX"
+  const GOOGLE_CONVERSION_LABEL = ""; // Google Ads > Goals > conversion action "store click" > label after the slash
   const CONSENT_KEY = "sf-consent"; // "yes" | "no" - the visitor's own choice, strictly necessary to remember it
   const LIVE = location.hostname === "stable-fit.com" || /[?&]ph_debug=1/.test(location.search);
 
@@ -44,14 +48,56 @@
     document.head.appendChild(s);
     ph().register({ site_lang: lang, site_os: os });
   }
-  const track = (event, props) => { if (LIVE) ph().capture(event, props); };
+  // Ads load only after "Accept" (GDPR): no request to facebook.com / googletagmanager.com before that or after "Decline".
+  // Google gets Consent Mode v2 defaults "denied" first, then "granted" - the tag never runs without a recorded choice.
+  let adsOn = false;
+  const page = location.pathname.replace(/^\/(en|pl|ru)\//, "/");
+  const contentPage = /^\/(pricing|vs)(\/|$)/.test(page);
+  const loadAds = () => {
+    if (adsOn || !LIVE) return;
+    adsOn = true;
+    if (META_PIXEL_ID) {
+      const f = (window.fbq = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); });
+      if (!window._fbq) window._fbq = f;
+      f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+      fbq("init", META_PIXEL_ID);
+      fbq("track", "PageView");
+      if (contentPage) fbq("track", "ViewContent", { content_name: page });
+    }
+    if (GOOGLE_TAG_ID) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" });
+      gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" });
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${GOOGLE_TAG_ID}`;
+      document.head.appendChild(s);
+      gtag("js", new Date());
+      gtag("config", GOOGLE_TAG_ID); // sends page_view
+      if (contentPage) gtag("event", "view_item", { items: [{ item_name: page }] });
+    }
+  };
+  const adsTrack = (event, props) => {
+    if (!adsOn) return;
+    if (event === "cta_store_click") {
+      if (window.fbq) fbq("track", "Lead", { store: props.store, place: props.place });
+      if (window.gtag && GOOGLE_CONVERSION_LABEL) gtag("event", "conversion", { send_to: `${GOOGLE_TAG_ID}/${GOOGLE_CONVERSION_LABEL}`, store: props.store, place: props.place });
+    }
+  };
+  if (consent === "yes") loadAds();
+  const track = (event, props) => { if (LIVE) ph().capture(event, props); adsTrack(event, props); };
   window.sfTrack = track; // used by script/story.js
 
   // Cookie banner: only until the visitor chooses.
   const COPY = {
-    ua: ["Ми використовуємо cookie PostHog, щоб розуміти, що на сайті працює. Без згоди рахуємо лише анонімні відвідування без cookie.", "Прийняти", "Відхилити", "Детальніше", "/privacy-policy/#analytics"],
-    en: ["We use PostHog cookies to see what works on the site. Without consent we only count anonymous visits, no cookies.", "Accept", "Decline", "Details", "/en/privacy-policy/#analytics"],
-    pl: ["Używamy plików cookie PostHog, żeby wiedzieć, co działa na stronie. Bez zgody liczymy tylko anonimowe wizyty, bez cookie.", "Akceptuję", "Odrzucam", "Szczegóły", "/pl/privacy-policy/#analytics"],
+    ua: ["Ми використовуємо cookie PostHog, щоб розуміти, що на сайті працює, і рекламні cookie Meta і Google, щоб показувати рекламу StableFit. Без згоди - лише анонімні відвідування, без cookie і реклами.", "Прийняти", "Відхилити", "Детальніше", "/privacy-policy/#ads"],
+    en: ["We use PostHog cookies to see what works on the site, and Meta and Google ad cookies to show StableFit ads. Without consent - only anonymous visits, no cookies or ads.", "Accept", "Decline", "Details", "/en/privacy-policy/#ads"],
+    pl: ["Używamy plików cookie PostHog, żeby wiedzieć, co działa na stronie, oraz reklamowych cookie Meta i Google, żeby pokazywać reklamy StableFit. Bez zgody - tylko anonimowe wizyty, bez cookie i reklam.", "Akceptuję", "Odrzucam", "Szczegóły", "/pl/privacy-policy/#ads"],
   }[lang];
   if (consent !== "yes" && consent !== "no") {
     const bar = document.createElement("div");
@@ -69,7 +115,7 @@
     actions.className = "consent-bar-actions";
     const choose = (value) => {
       try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
-      if (LIVE && value === "yes") ph().set_config({ persistence: "localStorage+cookie" });
+      if (LIVE && value === "yes") { ph().set_config({ persistence: "localStorage+cookie" }); loadAds(); }
       track("cookie_consent", { choice: value });
       bar.remove();
     };
