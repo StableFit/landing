@@ -112,7 +112,7 @@ More in [why coaches burn out](/en/blog/why-coaches-burn-out/).
 
 With two or three clients, notes and WhatsApp feel like enough. By client five you no longer know who did what last Tuesday, who has paid, and who is due for measurements.
 
-StableFit is an [app for personal trainers](/en/) that keeps everything in one client card: the workout plan your client sees on their phone, measurements and progress charts, nutrition, chat, and payments with sessions left in each package. Clients can train on their own and you see every set right after the workout. The client app is free and optional: you can track a client yourself without inviting them.
+StableFit is an [app for personal trainers](/en/) that keeps everything in the client profile: the workout plan your client sees on their phone, measurements and progress charts, nutrition, chat, and payments with sessions left in each package. Clients can train on their own and you see every set right after the workout. The client app is free and optional: you can track a client yourself without inviting them.
 
 Up to 3 clients are free forever, no card needed. With more clients there is Plus: from $8.33 a month, billed yearly ($99.99), or $19.99 month to month.
 

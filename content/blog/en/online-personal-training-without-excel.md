@@ -14,7 +14,7 @@ You can run people without a gym. Not without a system. The client should open t
 
 The program goes stale in a file. You do not see completion. Progress is a 11:40 p.m. photo in chat. Questions drown in life admin.
 
-A video call does not replace a card. It replaces the gym session. The other days the person is alone with a screenshot.
+A video call does not replace a client profile. It replaces the gym session. The other days the person is alone with a screenshot.
 
 ## The minimum for remote work
 
@@ -30,7 +30,7 @@ Nutrition, if you coach it, will not survive in a third tracker either: the clie
 
 ## How to move a few people without a drama
 
-Start with those who already train outside your gym. The screenshot hurts them most. Card, program, measurements, chat in the app.
+Start with those who already train outside your gym. The screenshot hurts them most. Client profile, program, measurements, chat in the app.
 
 Life admin can stay where it is convenient for a while. Training and progress cannot. In two weeks you will know if you still open Excel "just in case".
 

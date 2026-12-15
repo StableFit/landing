@@ -117,7 +117,7 @@ Online frees you from the gym but takes away its walk-in clients. Selling online
 
 Hybrid breaks on admin, not on training: gym clients in a notebook, online clients in WhatsApp and spreadsheets, payments in notes. What helps:
 
-- **All clients in one list, sorted into folders** such as "gym", "online", "12-pack". Each client has one card with the program, measurements, nutrition, chat and payments.
+- **All clients in one list, sorted into folders** such as "gym", "online", "12-pack". Each client has one profile with the program, measurements, nutrition, chat and payments.
 - **The program on the client's phone.** An online client opens today's workout and sees exercises with video, sets, weight and RIR. The workout works without internet: sets are saved on the phone and sent when the connection is back.
 - **The client trains alone, and you see every set** right after the workout. That kind of feedback helps you keep online clients.
 - **In the gym, plan and actual side by side**, and you can run several clients at once, each on their own program. That is how you sell more in the same hour.

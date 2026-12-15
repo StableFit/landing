@@ -95,7 +95,7 @@ It breaks on the weekly routine: to find who didn't train or went quiet, you ope
 
 - **A morning digest** shows what your clients logged.
 - **Notifications** cover payments, measurements, filled-in intake forms and clients who went quiet.
-- **The client card** keeps the intake, program, every set, measurements with charts, nutrition, chat and payments together.
+- **The client profile** keeps the intake, program, every set, measurements with charts, nutrition, chat and payments together.
 - **Payments:** income and unpaid sessions for the month, sessions left in each client's package, and automatic payment reminders to you and the client. The app doesn't take money, the client pays you directly.
 - **Folders** split clients, for example, into "gym" and "online".
 
@@ -124,7 +124,7 @@ Move three clients into StableFit and run your first weekly check-in from the mo
 - Retention / check-in pages (trainerize.com, truecoach.co, mindbodyonline.com, fitbudd.com) quote retention rates and "5-10x cost of a new client" without independent sources; not used (13.12.2026)
 - "20-30 minutes for 10-20 clients" is our estimate for the routine with data in one place, marked as such in the text; not research
 - Measurement frequency (weight weekly, circumferences / photos every 2-4 weeks) - example, same as UA version and how-trainers-track-client-progress
-- Product: morning digest, notifications (payments, measurements, intake forms, quiet clients), folders, client card, payments (income, unpaid, sessions left, reminders to trainer and client, money goes around the app), offline workouts, client app optional, app in English and Ukrainian, Free up to 3 clients no card, Plus $99.99 / year (from $8.33) or $19.99 / month, trial up to 14 days - docs/marketing/seo/articles/_brief.md, landing_wt_story/llms.txt (13.12.2026)
+- Product: morning digest, notifications (payments, measurements, intake forms, quiet clients), folders, client profile, payments (income, unpaid, sessions left, reminders to trainer and client, money goes around the app), offline workouts, client app optional, app in English and Ukrainian, Free up to 3 clients no card, Plus $99.99 / year (from $8.33) or $19.99 / month, trial up to 14 days - docs/marketing/seo/articles/_brief.md, landing_wt_story/llms.txt (13.12.2026)
 seo:
 - primary: how to manage personal training clients; secondary: personal trainer client management, client management for personal trainers, how to keep track of clients as a personal trainer, client retention personal training, how to manage online personal training clients, client check-in
 - internal links: /en/blog/client-intake-form-for-personal-trainers/, /en/blog/how-to-write-a-workout-program-for-clients/, /en/blog/workout-program-on-the-clients-phone/, /en/blog/gym-vs-online-personal-training/, /en/blog/how-trainers-track-client-progress/, /en/blog/nutrition-tracking-for-personal-trainer-clients/, /en/blog/client-payments-for-trainers/, /en/blog/why-clients-quit-training-even-with-results/, /en/blog/personal-trainer-client-tracking-template/, /en/ ("app for personal trainers"), /en/#download

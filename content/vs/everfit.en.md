@@ -25,7 +25,7 @@
 | Workouts | Library with videos, own exercises with video, supersets, tabata, RIR, tempo, templates, "Last time" weight by every set | Drag-and-drop builder, supersets, AMRAP, %1RM progression, RPE, 1,000+ exercise videos |
 | Nutrition | Calorie, macro and water targets; client logs by photo, barcode or voice; on every plan | Food journal and macros on Pro / Studio; MacroSnap photo, barcode and label logging; AI meal plans as an add-on |
 | Progress | Measurements with charts, photos, reminders, workout stats, steps and sleep from Health | Body metrics, progress photos, exercise history, custom metrics |
-| Chat | Voice, video notes, media, meal or exercise card in the message | Text and voice notes, scheduled and group messages, broadcasts, AI Smart Response |
+| Chat | Voice, video notes, media, meal or exercise right in the message | Text and voice notes, scheduled and group messages, broadcasts, AI Smart Response |
 | Client payments | Tracking: income, unpaid sessions, packages, reminders. No card processing | Recurring and one-time payments, packages, reminders (add-on) |
 | Branded app | No | Custom branding on Pro / Studio; white label on Enterprise |
 | Built for | One trainer and their clients | Coaches, gyms and studios, nutrition and sport coaches |
@@ -50,7 +50,7 @@ StableFit focuses on logging and targets: you set calories, macros and water for
 
 Everfit covers coaches, teams, studios and gyms: team members, group chats, broadcasts, communities, challenges, on-demand libraries, automation flows.
 
-StableFit is built around one trainer's day: a morning summary of what clients logged, who is training right now, a client card with goals and injuries, one chat next to that data. Payments are a ledger of income, unpaid sessions and package balances with reminders to you and the client; StableFit doesn't charge cards.
+StableFit is built around one trainer's day: a morning summary of what clients logged, who is training right now, a client profile with goals and injuries, one chat next to that data. Payments are a ledger of income, unpaid sessions and package balances with reminders to you and the client; StableFit doesn't charge cards.
 
 ### 4. Where Everfit is ahead
 

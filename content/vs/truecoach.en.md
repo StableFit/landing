@@ -25,7 +25,7 @@
 | Workouts | Library with videos, own exercises with video, supersets, tabata, RIR, tempo, templates, "Last time" weight by every set | Program and workout builder, 3,000+ exercise videos, own videos or YouTube / Vimeo |
 | Nutrition | Calorie, macro and water targets; client logs by photo, barcode or voice | MyFitnessPal integration; own food log not listed on public pages |
 | Progress | Measurements with charts, photos, reminders, workout stats, steps and sleep from Health | Custom metrics and goals, exercise history, 7 / 30 / 90-day compliance, wearables (Standard / Pro) |
-| Chat | Voice, video notes, media, meal or exercise card in the message | In-app messaging with photos, videos, GIFs |
+| Chat | Voice, video notes, media, meal or exercise right in the message | In-app messaging with photos, videos, GIFs |
 | Client payments | Tracking: income, unpaid sessions, packages, reminders. No card processing | Built-in Stripe payments in the US, UK, Canada and Australia |
 | Branding | No | Logo and themes for the client web app (Standard / Pro) |
 | Built for | One trainer and their clients | From individual trainers to established fitness businesses; team accounts |

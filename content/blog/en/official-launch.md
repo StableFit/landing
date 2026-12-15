@@ -18,7 +18,7 @@ Audio and video messages, photo editing, pinning, replies and reactions - talkin
 
 ## Exercise stats
 
-We added stats in the Workouts section: a training calendar, tonnage by muscle group and working-weight trends. Open any exercise card and you will see the full history: working weight, reps and tonnage.
+We added stats in the Workouts section: a training calendar, tonnage by muscle group and working-weight trends. Open any exercise and you will see the full history: working weight, reps and tonnage.
 
 A client's progress shows up in the details, not just in the numbers.
 

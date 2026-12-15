@@ -20,7 +20,7 @@ If they download "something for themselves", you are back to two worlds: your sh
 
 Today. The exercises. The sets. No Excel screenshot, no waiting for your reply at 10 p.m.
 
-If you coach nutrition, the log sits next to that, not in a third tracker. Measurements and photos live on a card you both see.
+If you coach nutrition, the log sits next to that, not in a third tracker. Measurements and photos live in a profile you both see.
 
 ## Chat next to the data
 

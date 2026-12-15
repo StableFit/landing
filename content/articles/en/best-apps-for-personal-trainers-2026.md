@@ -59,7 +59,7 @@ Trainerize and Everfit price higher client counts with a slider on their pricing
 
 ### StableFit
 
-**For:** a solo trainer who coaches in the gym, online or both, and wants the client to see the program on their phone, log food and measurements, while you see everything in one client card.
+**For:** a solo trainer who coaches in the gym, online or both, and wants the client to see the program on their phone, log food and measurements, while you see everything in one place.
 
 The client app is free and optional, so you can also track a client yourself. Workouts in the client app work offline: sets are saved on the phone and sync when there's signal. On the gym floor you see plan and actual side by side and can run several clients at once. With Plus you also get "Last time", the weight from the previous workout next to every set. Payments are tracked: monthly income, unpaid sessions, sessions left in each package, and reminders to you and the client. Money goes through whatever you already use, such as cash, Venmo, PayPal or Stripe.
 
@@ -136,7 +136,7 @@ Trainerize suits online trainers who want programs, nutrition and Stripe payment
 
 ### Do clients pay for these apps?
 
-In most coaching apps the coach pays and the client app is free, including StableFit, Trainerize, TrueCoach and Everfit. In StableFit the client app is also optional: you can track a client yourself in their card.
+In most coaching apps the coach pays and the client app is free, including StableFit, Trainerize, TrueCoach and Everfit. In StableFit the client app is also optional: you can track a client yourself in their profile.
 
 Want to test it on your own clients? Move your first three into the [app for personal trainers](/en/), free forever with no card, and a demo client is waiting inside. [Try it for free](/en/#download)
 

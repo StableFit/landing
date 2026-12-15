@@ -106,10 +106,10 @@ Reminders only work if you know who to remind. Without tracking you won't rememb
 | | Spreadsheet (Google Sheets, Excel) | Trainer app |
 |---|---|---|
 | Price | free | StableFit: free forever for up to 3 clients |
-| Sessions left in a package | a formula, if you remembered to tick the session | shown in each client's card |
+| Sessions left in a package | a formula, if you remembered to tick the session | shown in each client's profile |
 | Reminders to the client | you write them yourself | automatic reminders to you and the client |
 | Income for the month | formula or pivot table | shown right away |
-| Link to the training itself | separate from your schedule and programs | in the same card as workouts |
+| Link to the training itself | separate from your schedule and programs | in the same profile as workouts |
 
 A spreadsheet works while you have 3-5 clients and good discipline. After that, the same thing tends to break: you ran the session but didn't tick it in the sheet.
 
@@ -121,7 +121,7 @@ StableFit **tracks** payments, but doesn't take the money: your client pays you 
 - how many sessions are left in each client's package;
 - automatic payment reminders, to you and to the client.
 
-Payments live in the same client card as the program, measurements and chat. So you see together that a client is training well and that their package is about to run out. How to set up the whole process, from the first questionnaire to payment, is in [how to manage personal training clients](/en/blog/how-to-manage-personal-training-clients/). And if you want to see how packages add up to a yearly income, read [how much personal trainers earn](/en/blog/how-much-personal-trainers-earn/).
+Payments live in the same client profile as the program, measurements and chat. So you see together that a client is training well and that their package is about to run out. How to set up the whole process, from the first questionnaire to payment, is in [how to manage personal training clients](/en/blog/how-to-manage-personal-training-clients/). And if you want to see how packages add up to a yearly income, read [how much personal trainers earn](/en/blog/how-much-personal-trainers-earn/).
 
 Up to 3 clients are free forever, no card needed. With more clients, you need Plus: from $8.33 a month, billed yearly ($99.99), or $19.99 billed monthly, with a free trial of up to 14 days.
 

@@ -10,9 +10,9 @@ Search "what a personal trainer app costs" and you often land on a gym till or a
 
 In StableFit you start with no card. Up to three clients free. Then a subscription in the store where Pro lives.
 
-## The free start is three live cards
+## The free start is three live profiles
 
-Three clients is enough to test the process, not to believe a store screenshot. Client card, program on their phone, progress, chat.
+Three clients is enough to test the process, not to believe a store screenshot. Client profile, program on their phone, progress, chat.
 
 If three people already mean Excel chaos, the problem is not the plan. It is the tool.
 

@@ -135,11 +135,11 @@ Wherever you work:
 
 ## A personal trainer intake form template in StableFit
 
-In Google Forms, answers sit in one spreadsheet and clients in another. In StableFit, the questionnaire is part of the client's card.
+In Google Forms, answers sit in one spreadsheet and clients in another. In StableFit, the questionnaire is part of the client's profile.
 
 - **The form builder is free.** 7 answer types: text field, date, time, dropdown, multiple choice, single choice and toggle. You can mark any question as required.
 - **Ready-made forms are included.** Copy one and edit it, or build your own from the 25 questions above.
-- **The client fills it in on their own phone,** in the free client app. You get a notification, and the answers show up in the client's card marked as new.
+- **The client fills it in on their own phone,** in the free client app. You get a notification, and the answers show up in the client's profile marked as new.
 - **The client app is optional.** Without it, ask the questions at the meeting and write the answers in the client's notes.
 - **Export to PDF and CSV** is part of Plus: from $8.33 a month, billed yearly ($99.99), or $19.99 a month. StableFit is free forever for up to 3 clients.
 
@@ -163,7 +163,7 @@ Not always. Under the PAR-Q+, if a client answers "no" to all seven health quest
 
 Every 3 months, and after any injury, illness, surgery or pregnancy. An updated form shows whether the goal, sleep or schedule has changed and the program needs to follow.
 
-Build your 25-question intake form in the [app for personal trainers](/en/), send it to three clients and read their answers in their cards. Free, no card needed. [Create your intake form](/en/#download)
+Build your 25-question intake form in the [app for personal trainers](/en/), send it to three clients and read their answers in their profiles. Free, no card needed. [Create your intake form](/en/#download)
 
 <!-- sources:
 - https://eparmedx.com/ - PAR-Q+ maintained by the PAR-Q+ Collaboration, fillable form PARQPlus 2025, "always use the official versions" (13.12.2026)
@@ -174,7 +174,7 @@ Build your 25-question intake form in the [app for personal trainers](/en/), sen
 - https://www.paubox.com/blog/does-hipaa-apply-to-personal-trainers - most independent trainers not covered; exceptions: business associate, wellness programs tied to group health plans (13.12.2026)
 - https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-are-the-rules-on-special-category-data/ - health data special category, Article 6 basis + Article 9 condition, gym example: explicit consent (13.12.2026)
 - https://www.trainerize.com/blog/physical-activity-readiness-questionnaire/ and https://www.insure4sport.co.uk/blog/?p=689 - no law requires a PAR-Q, accepted best practice; insurance angle (13.12.2026)
-- coach_app/docs/clean_architecture/APP.md (via UA article sources) - 7 question types, required flag, system forms copyable, Surveys tab in the client card, "new" status (13.12.2026)
+- coach_app/docs/clean_architecture/APP.md (via UA article sources) - 7 question types, required flag, system forms copyable, Surveys tab in the client profile, "new" status (13.12.2026)
 - docs/marketing/seo/articles/_brief.md, docs/subscription.md, landing_wt_story/llms.txt - forms free, PDF / CSV export in Plus, Plus prices, Free up to 3 clients, client app optional (13.12.2026)
 seo:
 - primary: personal trainer intake form; secondary: personal training client questionnaire, PAR-Q form personal trainer, new client consultation form, health history questionnaire personal trainer

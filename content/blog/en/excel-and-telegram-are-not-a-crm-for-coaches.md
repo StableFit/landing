@@ -20,7 +20,7 @@ The main problem is not even chaos in the file. The main problem is the client d
 
 Excel will not remind the client to take measurements. It will not show a six-month chart. It will not put today's program in front of them. It is an archive. An archive does not coach people.
 
-## Telegram is not a client card
+## Telegram is not a client profile
 
 Telegram is convenient for agreeing. It is inconvenient to return to a fact two months later.
 
@@ -36,7 +36,7 @@ A corporate sales CRM is beside the point. You do not need a lead funnel. You ne
 
 The minimum without which the work falls apart:
 
-- a client card: goal, health, injuries, notes;
+- a client profile: goal, health, injuries, notes;
 - a program the client opens on the phone, not a screenshot of a sheet;
 - what was done: which weight, what was skipped;
 - progress in numbers and photos, not "I think it looks better";
@@ -59,7 +59,7 @@ Admin shrinks. Not to zero - a coach still thinks with their head. But the hour 
 
 You do not have to migrate everyone on Friday. Take three people you message the most in Telegram.
 
-Create the cards. Drop in current programs. Ask for measurements and a current photo - once, calmly, as a new agreement on how you work. Keep training and progress chat in the app; everyday stuff can stay where it is for a while. In two weeks you will see whether you still hunt for anything in the old chat.
+Add them to the app. Drop in current programs. Ask for measurements and a current photo - once, calmly, as a new agreement on how you work. Keep training and progress chat in the app; everyday stuff can stay where it is for a while. In two weeks you will see whether you still hunt for anything in the old chat.
 
 In StableFit you can work with up to three clients for free. That is enough to test the process, not to "believe the pitch". The client signs up by coach invite: you add the person, they enter their app, the data syncs.
 
@@ -69,7 +69,7 @@ If you still need Excel after that - let it be a report, not the workplace.
 
 Excel stores numbers. Telegram delivers messages. A coach needs a third thing: a place where the client, the program, progress, and the conversation do not scatter across apps.
 
-Start with three cards, not a perfect system for 40 people. The rest of the tools will follow if the process lives in one place.
+Start with three clients, not a perfect system for 40 people. The rest of the tools will follow if the process lives in one place.
 
 StableFit is a mobile app that makes coaches' lives easier and clients' training nicer. You can work with up to 3 clients for free.
 

@@ -32,7 +32,7 @@ Do you spend too long writing programs? Hunt for client data across chats? Reply
 
 Or you just procrastinate, because there is already so much work you do not even want to start?
 
-StableFit takes a chunk of that routine. But the other point matters more: **without a system, any new task just adds more mess.** A new reel will not help if the client card is still split between a chat, a spreadsheet, and the camera roll.
+StableFit takes a chunk of that routine. But the other point matters more: **without a system, any new task just adds more mess.** A new reel will not help if everything about the client is still split between a chat, a spreadsheet, and the camera roll.
 
 ## 3. Make finding clients part of the job
 

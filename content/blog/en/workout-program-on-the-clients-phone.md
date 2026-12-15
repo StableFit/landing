@@ -26,7 +26,7 @@ If they train without you in the gym or at home, that screen is the coach in the
 
 Completion, not a legend. You adjust load from facts. You see a week drop while chat still said "all good".
 
-The client card sits next to it: goal, injuries, notes. A program without context is a file again.
+The client profile sits next to it: goal, injuries, notes. A program without context is a file again.
 
 ## How to stop sending screenshots
 

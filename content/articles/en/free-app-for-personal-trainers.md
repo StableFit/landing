@@ -35,7 +35,7 @@ No card to start. Install "StableFit PRO" from the App Store or Google Play, add
 
 The client app, "StableFit: for clients", is free on every plan, including when you are on Plus. Only the coach pays.
 
-It is also optional. If a client doesn't want to install anything, you track them yourself: program, measurements and notes live in your client card. If they do install it, they see the program on their phone, log sets, food and measurements themselves, and you see every set right after the workout.
+It is also optional. If a client doesn't want to install anything, you track them yourself: program, measurements and notes live in your app. If they do install it, they see the program on their phone, log sets, food and measurements themselves, and you see every set right after the workout.
 
 The client app works offline during a workout. Sets are saved on the phone and sync on their own once there is signal, which matters in basement gyms.
 
@@ -109,7 +109,7 @@ For a wider look at paid apps too, see [the best apps for personal trainers in 2
 ## How to pick a free app for your setup
 
 - **You want the most free clients and you work in English:** Everfit's 5-client free plan is the largest here. Check what you'll pay at 10 and 20 clients.
-- **You want the client to see the program on their phone, log sets, food and measurements, and you see everything in one card:** StableFit. You also get payment tracking: who paid, how much, and how many sessions are left in each client's package. Money goes through whatever you use already (cash, Venmo, PayPal, Stripe), and the app keeps the records and sends payment reminders.
+- **You want the client to see the program on their phone, log sets, food and measurements, and you see everything in one place:** StableFit. You also get payment tracking: who paid, how much, and how many sessions are left in each client's package. Money goes through whatever you use already (cash, Venmo, PayPal, Stripe), and the app keeps the records and sends payment reminders.
 - **You need booking, classes or in-app card payments:** look at Trainerize Grow or a paid Everfit plan. StableFit doesn't do group booking or take card payments.
 
 The simplest test is the same everywhere: move three real clients and work for a week. StableFit and Everfit cover it on the free plan. On Trainerize, My PT Hub and TrueCoach, use the trial, since their free plans hold fewer than three clients or don't exist.
@@ -130,7 +130,7 @@ You add the fourth client with Plus: from $8.33 a month billed yearly ($99.99), 
 
 ### Do my clients pay for the app?
 
-No. The StableFit client app is free on any coach plan, and installing it is optional: you can track a client yourself in their card.
+No. The StableFit client app is free on any coach plan, and installing it is optional: you can track a client yourself in their profile.
 
 Install the [app for personal trainers](/en/) and move three clients for free, no card needed. In a week you'll know whether you need Plus. [Try it for free](/en/#download)
 

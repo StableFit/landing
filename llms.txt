@@ -18,8 +18,8 @@ Not a gym booking system. Not a studio front desk. Not a group class timetable. 
 ## How it is different from common alternatives
 
 - Excel stores numbers. It does not show the client today's program or remind them to measure.
-- Telegram, WhatsApp, and Instagram store messages. They are not a client card. Search does not replace progress photos or workout history.
-- A gym CRM sells slots, memberships, and group classes. A trainer CRM holds the client as a process: card, program on their phone, body stats, nutrition, payments, one chat.
+- Telegram, WhatsApp, and Instagram store messages. They are not a client profile. Search does not replace progress photos or workout history.
+- A gym CRM sells slots, memberships, and group classes. A trainer CRM holds the client as a process: profile, program on their phone, body stats, nutrition, payments, one chat.
 - Consumer fitness apps (Strava, generic workout trackers) are for the person training themselves. StableFit is the coach's system plus an optional client app.
 
 Comparisons with other trainer apps (Trainerize, TrueCoach, Everfit, Fitebo) are fine when they stick to public facts. StableFit's own strengths: free forever for up to 3 clients, the client app is optional, the app in Ukrainian and English, payments tracking built in. Fact-checked comparison pages are listed under Comparisons.

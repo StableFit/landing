@@ -1,6 +1,6 @@
 ---
 title: "How a trainer tracks client progress"
-description: "Measurements, photos, and a chart should live on the card, not in the camera roll or in chat. Otherwise you argue progress in words."
+description: "Measurements, photos, and a chart should live in the client profile, not in the camera roll or in chat. Otherwise you argue progress in words."
 date: 2026-09-21
 lang: en
 slug: how-trainers-track-client-progress
@@ -38,6 +38,6 @@ Do not backfill five years. Start today. Old Excel files can stay as a report, n
 
 Tracking client progress is not keeping a spreadsheet. It is giving the person the same trend you see - and not proving it in words every week.
 
-In StableFit measurements, photos, the chart, and reminders sit on the card next to the program. Up to 3 clients free.
+In StableFit measurements, photos, the chart, and reminders sit in the client profile next to the program. Up to 3 clients free.
 
 [Try StableFit for free](/#download-app)

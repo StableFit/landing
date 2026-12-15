@@ -33,7 +33,7 @@ The free plan doesn't expire and has no cap on workouts. More on what you can do
 
 Only the trainer. Your client downloads "StableFit: for clients" for free and never pays.
 
-The client app is also optional. You can run a client yourself and log their workouts and measurements in their card, no invite needed. If the client installs the app, they see the day's program on their phone, and you see every set right after the session. You and your client can be on different platforms, iOS and Android.
+The client app is also optional. You can run a client yourself and log their workouts and measurements in their profile, no invite needed. If the client installs the app, they see the day's program on their phone, and you see every set right after the session. You and your client can be on different platforms, iOS and Android.
 
 ## How Plus is billed and cancelled
 

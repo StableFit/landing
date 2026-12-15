@@ -26,7 +26,7 @@
 | Workouts | Library with videos, own exercises with video, supersets, tabata, RIR, tempo, templates, "Last time" weight by every set | Workout builder, AI Workout Builder, exercise library |
 | Nutrition | Calorie, macro and water targets; client logs by photo, barcode or voice | Meal tracking by photo, barcode or search; meal planner (add-on); MyFitnessPal sync |
 | Progress | Measurements with charts, photos, reminders, workout stats, steps and sleep from Health | Weekly progress report, body stats via Withings, compliance tracking |
-| Chat | Voice, video notes, media, meal or exercise card in the message | 1-1 and group chat, voice messages, video calls (add-on) |
+| Chat | Voice, video notes, media, meal or exercise right in the message | 1-1 and group chat, voice messages, video calls (add-on) |
 | Client payments | Tracking: income, unpaid sessions, packages, reminders. No card processing | Stripe card payments (add-on), session packs, 40+ countries |
 | Branded app | No | Yes (Pro: $169 setup; Studio: own store listing) |
 | Built for | One trainer and their clients | Independent trainers, studios, gyms, clubs and franchises |
@@ -47,7 +47,7 @@ StableFit has two options. Free covers up to 3 clients with no time limit and no
 
 Trainerize serves independent trainers, but also studios, gyms and franchises: locations, classes, appointments, branded store listings, API access. That breadth is useful if you run a business with staff.
 
-StableFit is built for one trainer and their clients. A morning summary of what every client logged yesterday, a client card with goals and injuries, a program on the client's phone, one chat next to that data. No front desk, no class timetable, no staff accounts. If you work alone, you skip the setup a studio tool asks for.
+StableFit is built for one trainer and their clients. A morning summary of what every client logged yesterday, a client profile with goals and injuries, a program on the client's phone, one chat next to that data. No front desk, no class timetable, no staff accounts. If you work alone, you skip the setup a studio tool asks for.
 
 ### 3. Nutrition and payments without add-ons
 
